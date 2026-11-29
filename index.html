@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F3">
+<title>나의 서재 · 읽기와 수업 노트</title>
+<meta name="description" content="인문·사유 매거진과 국어 수업 노트를 한 곳에서 여는 개인 서재입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F3; --paper-2:#F3EFE5; --card:#FFFDF8;
+    --ink:#2B2721; --ink-2:#544D42; --ink-3:#7A7264;
+    --line:#E2DAC9; --line-2:#EDE7DB;
+    --olive:#54664A; --clay:#9E6647; --plum:#77566A; --sage:#2F5241; --wood:#8B6F4E;
+    --serif:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif;
+    --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-weight:400;line-height:1.75;
+    -webkit-font-smoothing:antialiased;min-height:100vh;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(120% 55% at 50% -10%, rgba(84,102,74,.06), transparent 60%),
+      radial-gradient(90% 50% at 100% 100%, rgba(158,102,71,.05), transparent 65%);
+  }
+  .wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:56px 20px 64px}
+
+  .masthead{text-align:center}
+  .mast-label{font-size:10.5px;letter-spacing:.34em;color:var(--ink-3);text-transform:uppercase;margin:0 0 16px}
+  .masthead h1{
+    font-family:var(--serif);font-weight:600;font-size:clamp(26px,7.6vw,36px);
+    line-height:1.34;letter-spacing:-.02em;margin:0;
+  }
+  .mast-sub{font-size:13.5px;color:var(--ink-3);font-weight:300;margin:14px 0 0;letter-spacing:.01em}
+  .mast-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:28px auto 0;color:var(--line);max-width:420px}
+  .mast-rule::before,.mast-rule::after{content:"";height:1px;flex:1;background:var(--line)}
+  .mast-rule span{color:var(--olive);opacity:.8;font-size:13px}
+
+  .cards{display:grid;gap:16px;margin:34px 0 0}
+  .card{
+    display:block;text-decoration:none;color:inherit;position:relative;
+    background:var(--card);border:1px solid var(--line);border-radius:4px;
+    padding:24px 22px 22px;
+    box-shadow:0 1px 0 rgba(43,39,33,.03), 0 14px 30px -26px rgba(43,39,33,.5);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card:hover,.card:focus-visible{
+    transform:translateY(-2px);border-color:#D8CDB8;
+    box-shadow:0 2px 0 rgba(43,39,33,.03), 0 20px 38px -28px rgba(43,39,33,.55);
+    outline:none;
+  }
+  .card .tag{
+    display:inline-block;font-size:10.5px;letter-spacing:.2em;color:var(--ink-3);
+    text-transform:uppercase;margin-bottom:12px;
+  }
+  .card h2{
+    font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.4;
+    letter-spacing:-.015em;margin:0 0 8px;
+  }
+  .card p{margin:0;font-size:13.5px;color:var(--ink-2);font-weight:300;line-height:1.72}
+  .card .meta{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:18px;padding-top:14px;border-top:1px solid var(--line-2);
+    font-size:12px;color:var(--ink-3);letter-spacing:.02em;
+  }
+  .card .go{color:var(--olive);font-weight:500;white-space:nowrap}
+  .card .go::after{content:" →"}
+  .card.magazine{border-top:2px solid var(--olive)}
+  .card.notes{border-top:2px solid var(--sage)}
+
+  .note{
+    margin:32px 0 0;padding:16px 18px;background:var(--paper-2);
+    border:1px solid var(--line-2);border-radius:3px;
+    font-size:12.5px;color:var(--ink-3);line-height:1.8;
+  }
+  .note b{color:var(--ink-2);font-weight:500}
+
+  footer{margin:40px 0 0;text-align:center;font-size:11.5px;color:var(--ink-3);letter-spacing:.06em}
+  footer .dot{color:var(--line);margin:0 8px}
+
+  @media (max-width:420px){
+    .wrap{padding:40px 16px 52px}
+    .card{padding:20px 18px 18px}
+    .card h2{font-size:19.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="mast-label">My Reading Room</p>
+    <h1>나의 서재</h1>
+    <p class="mast-sub">하루 한 편의 사유, 그리고 수업 전 오 분</p>
+    <div class="mast-rule"><span>❦</span></div>
+  </header>
+
+  <main class="cards">
+    <a class="card magazine" href="./magazine.html">
+      <span class="tag">읽기 · 인문 · 철학 · 정치경제 · 역사</span>
+      <h2>인문 · 사유 매거진</h2>
+      <p>통제 테스트, 정치·경제의 흐름, AI와 미래, 심리·뇌과학, 역사 속 장면까지. 하루 한 편씩 골라 읽는 글 모음.</p>
+      <div class="meta"><span>분야별 골라 읽기 · 오늘의 한 편</span><span class="go">열기</span></div>
+    </a>
+
+    <a class="card notes" href="./notes.html">
+      <span class="tag">수업 · 국어</span>
+      <h2>국어 교사 수업 노트</h2>
+      <p>시인 17편과 비문학 개념 18개. 접어 둔 목록에서 필요한 것만 펼쳐 보고, 메모와 체크를 남겨 두는 수업 준비 노트.</p>
+      <div class="meta"><span>검색 · 분야 필터 · 내 메모</span><span class="go">열기</span></div>
+    </a>
+  </main>
+
+  <p class="note">
+    <b>메모는 이 브라우저에만 저장됩니다.</b> 두 페이지에서 남긴 메모와 체크는 서버로 보내지 않고 그 브라우저의 저장 공간에만 남습니다. 브라우저 기록이나 사이트 데이터를 지우면 함께 사라지니, 오래 남길 메모는 따로 옮겨 두세요. PC와 폰은 각각 따로 저장됩니다.
+  </p>
+
+  <footer>
+    나의 서재<span class="dot">·</span>읽기와 수업 노트
+  </footer>
+
+</div>
+</body>
+</html>
