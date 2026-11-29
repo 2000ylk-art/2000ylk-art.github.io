@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F3">
+<title>세계사·한국사 서재 · 이야기로 읽는 역사</title>
+<meta name="description" content="연표가 아니라 이야기로 읽는 한국사와 세계사. 흐름과 인과, 인물과 백성의 삶, 오늘의 교훈까지 접어 둔 카드에서 펼쳐 봅니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F3; --paper-2:#F3EFE5; --paper-3:#EDE7D9;
+    --card:#FFFDF8;
+    --ink:#2B2721; --ink-2:#544D42; --ink-3:#7A7264;
+    --line:#E2DAC9; --line-2:#EDE7DB;
+    --olive:#54664A; --clay:#9E6647; --plum:#77566A; --blue:#4C6270; --gold:#86703A;
+    --serif:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif;
+    --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-weight:400;line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(84,102,74,.055), transparent 60%),
+      radial-gradient(90% 50% at 100% 100%, rgba(158,102,71,.05), transparent 65%);
+  }
+  .wrap{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:0 0 60px}
+
+  /* ---------- masthead ---------- */
+  .masthead{padding:40px 22px 0;text-align:center}
+  .mast-label{font-size:10.5px;letter-spacing:.34em;color:var(--ink-3);text-transform:uppercase;margin:0 0 14px}
+  .masthead h1{font-family:var(--serif);font-weight:600;font-size:clamp(25px,7.2vw,34px);line-height:1.35;letter-spacing:-.02em;margin:0}
+  .mast-sub{font-size:13.5px;color:var(--ink-3);font-weight:300;margin:12px 0 0;letter-spacing:.01em}
+  .mast-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px 22px 0;color:var(--line)}
+  .mast-rule::before,.mast-rule::after{content:"";height:1px;flex:1;background:var(--line)}
+  .mast-rule span{color:var(--olive);opacity:.75;font-size:13px}
+
+  /* ---------- today ---------- */
+  .today{margin:26px 16px 0;padding:22px 20px 18px;background:var(--card);border:1px solid var(--line);border-radius:3px;
+    box-shadow:0 1px 0 rgba(43,39,33,.03), 0 10px 26px -22px rgba(43,39,33,.35)}
+  .today-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .today-date{font-size:11.5px;letter-spacing:.16em;color:var(--ink-3)}
+  .ghost{appearance:none;background:none;border:1px solid var(--line);color:var(--ink-2);
+    font-family:var(--sans);font-size:11.5px;letter-spacing:.02em;padding:6px 10px;border-radius:999px;cursor:pointer;
+    transition:background .18s,border-color .18s,color .18s}
+  .ghost:hover{background:var(--paper-2);border-color:var(--paper-3)}
+  .today-quote{font-family:var(--serif);font-weight:500;font-size:clamp(16px,4.6vw,18.5px);line-height:1.9;
+    letter-spacing:-.015em;margin:16px 0 6px;color:#332E27;white-space:pre-line}
+  .today-quote .qmark{color:var(--gold);opacity:.6;font-size:.85em}
+  .today-src{font-size:12px;color:var(--ink-3);margin:0 0 16px}
+  .today-link{appearance:none;background:none;border:0;padding:0;margin:-8px 0 2px;
+    font-family:var(--sans);font-size:12px;color:var(--olive);cursor:pointer;border-bottom:1px solid rgba(84,102,74,.32)}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{position:sticky;top:0;z-index:20;margin-top:26px;
+    background:rgba(250,248,243,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-2);padding:0 0 6px}
+  .tabs{display:flex;margin:0 16px;border-bottom:1px solid var(--line-2)}
+  .tab{flex:1;appearance:none;background:none;border:0;border-bottom:2px solid transparent;
+    padding:11px 2px 10px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:-.01em;
+    color:var(--ink-3);cursor:pointer;transition:.15s;white-space:nowrap}
+  .tab[aria-selected="true"]{color:var(--olive);border-bottom-color:var(--olive)}
+  .tab .n{font-size:10.5px;font-weight:400;opacity:.62;margin-left:3px}
+  .search-wrap{position:relative;margin:10px 16px 8px}
+  .search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none}
+  #search{width:100%;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--card);
+    border:1px solid var(--line);border-radius:2px;padding:8px 12px 8px 34px;line-height:1.4;
+    appearance:none;-webkit-appearance:none}
+  #search::placeholder{color:#AFA695}
+  #search:focus{outline:none;border-color:var(--olive)}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:1px 16px 3px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{appearance:none;flex:none;cursor:pointer;font-family:var(--sans);font-size:12.5px;letter-spacing:.01em;
+    color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;line-height:1.35;white-space:nowrap;transition:background .18s,color .18s,border-color .18s}
+  .chip:hover{border-color:var(--paper-3);background:var(--paper-2)}
+  .chip[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:#FAF8F3}
+
+  /* ---------- list ---------- */
+  .result-count{font-size:11.5px;letter-spacing:.1em;color:var(--ink-3);padding:26px 22px 10px;margin:0}
+  #list{padding:0 16px}
+  .card{border-top:1px solid var(--line-2)}
+  .card:first-child{border-top:0}
+  .card-head{display:flex;align-items:flex-start;gap:4px}
+  .card-toggle{appearance:none;background:none;border:0;padding:18px 0;margin:0;text-align:left;
+    flex:1;min-width:0;cursor:pointer;font-family:inherit;color:inherit}
+  .card-toggle:focus-visible{outline:2px solid var(--olive);outline-offset:-2px}
+  .meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+  .badge{font-size:10px;letter-spacing:.09em;font-weight:500;padding:3px 7px;border-radius:2px;line-height:1.4}
+  .b-ancient{color:#7A6633;background:#F4EFDF}
+  .b-medieval{color:#6E4F62;background:#F3EAEF}
+  .b-earlymodern{color:#4C5F43;background:#EDF0E6}
+  .b-modern{color:#8A5A3E;background:#F6EDE4}
+  .b-contemporary{color:#41606F;background:#E9F0F2}
+  .time{font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+  .card-title{font-family:var(--serif);font-weight:600;font-size:clamp(17px,4.9vw,20px);line-height:1.55;
+    letter-spacing:-.015em;margin:0;color:#302B24}
+  .card-hook{font-size:13.5px;color:#6B6357;font-weight:400;line-height:1.7;margin:7px 0 0}
+  .card.open .card-hook{color:var(--ink-2)}
+  .mark{appearance:none;background:none;border:0;cursor:pointer;color:#C3B9A7;padding:18px 2px 0 10px;flex:none;line-height:0;
+    transition:color .18s,transform .18s}
+  .mark:hover{color:var(--clay)}
+  .mark.on{color:var(--clay)}
+  .mark.on svg{fill:currentColor}
+  .mark:active{transform:scale(.9)}
+
+  .panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.22,.61,.36,1)}
+  .card.open .panel{grid-template-rows:1fr}
+  .panel-inner{overflow:hidden}
+  .body{padding:2px 0 8px}
+  .body p{font-size:15.3px;line-height:1.92;letter-spacing:-.01em;color:#3B352D;margin:0 0 15px}
+  .body p:last-child{margin-bottom:6px}
+  .body strong{font-weight:500;color:#2A251F;background:linear-gradient(transparent 62%,rgba(134,112,58,.17) 62%)}
+  .scene{margin:20px 0 20px;padding:14px 16px;background:var(--paper-2);border-left:2px solid var(--paper-3);
+    font-family:var(--serif);font-size:14.6px;line-height:1.9;color:#4A4238;white-space:pre-line}
+  .scene .src{display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:8px;letter-spacing:.02em}
+  .ponder{margin:0 0 12px;padding:14px 15px;background:var(--paper-2);border-radius:2px}
+  .ponder .lab,.talk .lab{display:block;font-size:10px;letter-spacing:.18em;color:var(--olive);margin-bottom:7px}
+  .ponder p{margin:0;font-size:13.6px;line-height:1.8;color:#4A4338;font-family:var(--sans)}
+  .talk{margin:0 0 18px;padding:14px 15px;background:#F1F3EC;border:1px solid #E2E7DA;border-radius:2px}
+  .talk .lab{color:var(--clay)}
+  .talk p{margin:0;font-size:13.6px;line-height:1.8;color:#3F4238;font-family:var(--sans)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+  .tags span{font-size:11px;font-family:var(--sans);color:#8A7A62;background:#F5F0E4;border:1px solid #EAE0CD;
+    border-radius:3px;padding:2px 7px}
+  .note{border-top:1px dashed var(--line);padding-top:14px}
+  .note label{display:block;font-size:10px;letter-spacing:.16em;color:var(--ink-3);margin-bottom:7px}
+  .note textarea{width:100%;font-family:var(--sans);font-size:13.5px;line-height:1.7;color:var(--ink);
+    background:var(--card);border:1px solid var(--line-2);border-radius:2px;padding:10px 11px;resize:vertical;min-height:62px}
+  .note textarea::placeholder{color:#B4AA99}
+  .note textarea:focus{outline:none;border-color:var(--olive);background:#fff}
+  .note-state{display:block;font-size:11px;color:var(--olive);margin-top:6px;min-height:14px;opacity:0;transition:opacity .3s}
+  .note-state.on{opacity:1}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;padding:12px 0 22px;margin-top:2px}
+  .close-btn{appearance:none;background:none;border:0;cursor:pointer;font-family:var(--sans);font-size:11.5px;
+    color:var(--ink-3);letter-spacing:.04em;padding:0}
+  .close-btn:hover{color:var(--olive)}
+
+  .empty{padding:60px 20px;text-align:center;color:var(--ink-3);font-size:13.5px;line-height:1.9}
+  .empty b{display:block;font-family:var(--serif);font-size:16px;color:var(--ink-2);font-weight:500;margin-bottom:6px}
+
+  .foot{margin:46px 22px 0;padding-top:22px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--ink-3);line-height:1.85;text-align:center}
+  .foot .sig{font-family:var(--serif);font-size:13.5px;color:var(--ink-2);letter-spacing:.02em}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:#332E27;color:#F7F3EA;
+    font-size:12.5px;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .3s,transform .3s;z-index:60;white-space:nowrap}
+  .toast.on{opacity:.96;transform:translate(-50%,0)}
+
+  @media (min-width:640px){
+    .today{margin:30px 22px 0;padding:26px 26px 20px}
+    #list{padding:0 22px}
+    .body p{font-size:15.8px}
+    .chips{padding-left:22px;padding-right:22px;flex-wrap:wrap}
+    .search-wrap{margin:10px 22px 10px}
+    .tabs{margin:0 22px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="mast-label">세계사 · 한국사</div>
+    <h1>천 년의 서재</h1>
+    <p class="mast-sub">연표가 아니라 이야기로 읽는 역사 · 흐름과 인과, 사람과 오늘</p>
+  </header>
+  <div class="mast-rule" aria-hidden="true"><span>❦</span></div>
+
+  <section class="today" aria-labelledby="todayLabel">
+    <div class="today-head">
+      <span class="today-date" id="todayLabel">오늘의 장면</span>
+      <button class="ghost" id="pickBtn" type="button">다른 장면</button>
+    </div>
+    <blockquote class="today-quote" id="todayQuote"></blockquote>
+    <p class="today-src" id="todaySrc"></p>
+    <button class="today-link" id="todayLink" type="button">이 이야기 펼쳐 보기 →</button>
+  </section>
+
+  <div class="toolbar" id="toolbar">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="search-wrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="search" type="search" placeholder="세종, 임진왜란, 함무라비, 로마…" autocomplete="off" aria-label="역사 이야기 검색">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="시대 필터"></div>
+  </div>
+
+  <p class="result-count" id="count"></p>
+  <main id="list"></main>
+
+  <footer class="foot">
+    <p class="sig">역사는 외우는 과목이 아니라, 오늘을 설명하는 이야기입니다.</p>
+    <p>북마크와 메모는 이 브라우저에만 저장됩니다.<br>브라우저 기록이나 사이트 데이터를 지우면 함께 사라집니다.</p>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- storage (file:// 안전) ---------------- */
+  var LS = null;
+  try {
+    window.localStorage.setItem("__lg_hist_probe__","1");
+    window.localStorage.removeItem("__lg_hist_probe__");
+    LS = window.localStorage;
+  } catch(e){ LS = null; }
+  var MEM = {};
+  var PREFIX = "lgHistory.v1.";
+  function read(key, fallback){
+    try{
+      var raw = LS ? LS.getItem(PREFIX+key) : (MEM[key] === undefined ? null : MEM[key]);
+      if(raw === null || raw === undefined) return fallback;
+      return JSON.parse(raw);
+    }catch(e){ return fallback; }
+  }
+  function write(key, value){
+    var raw = JSON.stringify(value);
+    try{ if(LS) LS.setItem(PREFIX+key, raw); else MEM[key] = raw; }catch(e){}
+  }
+
+  var bmSet = {};
+  (read("bookmarks", []) || []).forEach(function(id){ bmSet[id] = true; });
+  var notes = read("notes", {}) || {};
+
+  /* ---------------- filters ---------------- */
+  var TABS = [
+    { id:"all",   label:"전체" },
+    { id:"kr",    label:"한국사" },
+    { id:"world", label:"세계사" }
+  ];
+  var ERAS = {
+    all:   ["전체","고대","중세","근세","근대","현대"],
+    kr:    ["전체","고대","남북국·고려","조선","근대","현대"],
+    world: ["전체","고대","중세","근대","현대"]
+  };
+  var BADGE = {
+    "고대":"ancient","중세":"medieval","근세":"earlymodern","근대":"modern","현대":"contemporary",
+    "남북국·고려":"medieval","조선":"earlymodern"
+  };
+
+  /* ---------------- stories ---------------- */
+  var ARTICLES = [
+  /* ============ 한국사 ============ */
+  { id:"kr-gojoseon", cat:"kr", epoch:"고대", era:"고대",
+    title:"단군신화는 왜 나라의 첫 장이 되었나",
+    hook:"곰이 사람이 되고, 사람이 나라를 세운다는 이야기 — 신화와 유물 사이에서 고조선을 읽는다",
+    keywords:"고조선 단군왕검 환웅 곰 호랑이 8조법 위만조선 한무제 낙랑 기원전 108",
+    body:`<p>기원전 7세기 무렵의 중국 문헌에 이미 ‘조선’이라는 이름이 보입니다. 한반도 북부와 만주 일대의 여러 부족 가운데 왕검성에 자리 잡은 세력이 주변을 묶어 부른 이름이었습니다. 이들이 남긴 것은 왕관도, 거대한 신전도 아닙니다. 청동기와 고인돌, 그리고 훗날 사람들이 정리한 하나의 이야기입니다.</p>
+<p>『삼국유사』에 실린 단군 이야기는 이렇게 시작합니다. 하늘을 다스리는 환웅이 땅을 살피려 내려오자 곰과 호랑이가 사람이 되게 해 달라고 빌었습니다. 쑥과 마늘을 주며 백일 동안 햇빛을 보지 않으면 사람이 되리라 했고, 참은 곰은 여인이 되었습니다. 환웅이 그 여인과 혼인해 낳은 아들이 단군왕검, 그가 나라를 세웠습니다.</p>
+<p>이 이야기는 사실 여부보다 <strong>누가 누구와 하나가 되었는가</strong>를 말해 줍니다. 하늘에서 온 집단과 땅의 곰 토템 집단이 만나 새 질서를 만들었다는 것, 서로 다른 부족이 피를 섞어 한 나라를 이루었다는 것입니다. 신화는 그 사회의 자기소개서입니다.</p>
+<p>고조선의 법은 여덟 조항 가운데 세 조항만 전합니다. 사람을 죽인 자는 사형, 남을 다치게 한 자는 곡식으로 갚고, 도둑질한 자는 노비로 삼는다. 생명과 신체, 소유와 노동력이 이미 법의 대상이었다는 뜻입니다. 기원전 194년 권력을 잡은 위만은 철기와 중계무역으로 나라를 키웠지만, 기원전 108년 한 무제의 침공으로 왕검성이 함락되며 고조선은 막을 내립니다.</p>`,
+    scene:`사람을 죽인 자는 사형에 처한다.\n남에게 상해를 입힌 자는 곡식으로 갚는다.\n도둑질한 자는 노비로 삼는다.\n— 『한서』 지리지에 전하는 고조선 8조법 중 3조`,
+    lesson:"신화는 거짓 역사가 아니라, 그 사회가 자기 기원을 설명하는 방식이다. 문헌과 유물이 만나는 지점에서 역사는 비로소 단단해진다.",
+    talk:"“단군이 진짜 있었냐”보다 “왜 조선 사람들은 자기 시작을 곰과 하늘의 혼인으로 기억했을까”가 더 재미있는 질문입니다. 신화는 그 시대 사람들이 쓴 자기소개서예요.",
+    tags:["단군신화","8조법","위만조선","낙랑군"] },
+
+  { id:"kr-three-kingdoms", cat:"kr", epoch:"고대", era:"고대",
+    title:"동맹은 왜 매번 배신으로 끝났나",
+    hook:"한강 하나를 두고 고구려·백제·신라·당이 300년을 다툰 이유",
+    keywords:"삼국 항쟁 한강 광개토대왕 장수왕 한성 함락 관산성 김춘추 나당연합 나당전쟁 676",
+    body:`<p>삼국 시대의 역사는 인물의 야심으로만 설명되지 않습니다. 세 나라가 모두 원한 땅이 하나 있었기 때문입니다. 한강입니다. 지금도 서울과 경기 남부를 품은 이 강은 곡식과 사람, 중국과의 교역로를 한꺼번에 쥐는 자리였습니다.</p>
+<p>고구려 광개토대왕은 391년 즉위해 만주와 한반도 북부를 장악했고, 아들 장수왕은 427년 평양으로 수도를 옮겨 남진을 본격화했습니다. 475년 백제 한성이 함락되고 개로왕이 죽자 백제는 웅진으로 밀려났습니다. 백제 성왕은 신라와 손잡고 551년 한강을 되찾았지만, 이듬해 신라 진흥왕이 그 한강을 가로챘습니다. 성왕은 554년 관산성에서 전사했습니다. 동맹의 대가가 목숨이었습니다.</p>
+<p>그 뒤 백제는 고구려와 손잡아 신라를 압박했고, 신라는 김춘추를 당에 보내 반격의 길을 찾았습니다. 660년 백제가, 668년 고구려가 무너졌습니다. 그러나 승자는 신라만이 아니었습니다. 당은 한반도 전체를 차지하려 했고, 신라는 670년부터 676년까지 나당전쟁을 벌여 당군을 몰아냈습니다. 매소성과 기벌포에서의 승리가 통일신라의 시작이었습니다.</p>
+<p>이 긴 싸움에서 늘 먼저 죽는 것은 국경 마을의 백성이었습니다. 곡식은 군량으로 실려 가고, 젊은이는 군역으로 끌려갔습니다. 나라의 지도가 바뀔 때마다 그 아래 사람들의 삶이 먼저 바뀌었습니다.</p>`,
+    scene:`한강을 얻는 자가 한반도의 절반을 얻는다.\n— 삼국 항쟁 300년을 한 줄로 줄이면`,
+    lesson:"약한 나라가 강한 나라 사이에서 살아남는 방법은 균형이지만, 그 균형은 상대의 이익이 바뀌는 순간 하루아침에 무너진다.",
+    talk:"한강 하나를 두고 고구려·백제·신라·당이 300년을 다퉜습니다. 지금도 한강은 한국 인구의 절반을 담고 있죠. 지리가 역사를 오래 끌고 갑니다.",
+    tags:["한강","관산성","나당연합","통일신라"] },
+
+  { id:"kr-balhae", cat:"kr", epoch:"중세", era:"남북국·고려",
+    title:"바다 건너의 고구려, 200년 뒤에 세워진 나라",
+    hook:"대조영의 발해, 스스로 ‘고려’라 부른 나라의 기억",
+    keywords:"발해 대조영 698 동모산 무왕 장문휴 문왕 해동성국 거란 926 유득공 발해고",
+    body:`<p>668년 고구려가 무너진 뒤, 그 땅의 사람들은 사라지지 않았습니다. 당은 유민을 강제로 옮기고 저항을 눌렀지만, 30년 뒤인 698년 고구려 장수 출신 대조영이 동모산 아래에서 나라를 세웁니다. 발해입니다. 함께한 이들은 고구려 유민과 말갈인이었습니다.</p>
+<p>발해는 스스로를 고구려의 후예라 여겼습니다. 일본에 보낸 국서에서 ‘고려국왕’이라 칭했고, 고구려의 옛 영토를 회복하려 했습니다. 무왕은 732년 장문휴를 보내 당의 등주를 공격했고, 문왕은 수도를 상경으로 옮기며 중국식 3성 6부 제도를 받아들였습니다. 9세기 선왕 때 발해는 ‘해동성국’, 바다 동쪽의 융성한 나라라 불렸습니다.</p>
+<p>그러나 926년 거란의 야율아보기가 발해를 공격해 멸망시킵니다. 마지막 왕 대인선은 항복했고, 유민들은 고려로 흘러들었습니다. 고려 태조 왕건은 발해 유민을 받아들였고, 그 기억은 ‘고구려를 이은 나라’라는 자리로 남았습니다.</p>
+<p>조선 후기 실학자 유득공은 『발해고』에서 발해를 고구려의 후예로 다시 세우며 남쪽의 통일신라와 북쪽의 발해를 묶어 ‘남북국’이라 불렀습니다. 지금 우리가 배우는 남북국시대라는 말도 이때의 문제의식에서 출발합니다. 한 나라가 망한 뒤에도 그 나라의 이름과 기억이 누구의 손에 남느냐가 역사를 잇습니다.</p>`,
+    scene:`발해는 본래 고구려의 옛 땅에 세워졌으니, 그 나라를 잇는 자가 고구려의 후예다.\n— 유득공 『발해고』의 문제의식을 옮기면`,
+    lesson:"망한 나라의 사람들이 어디로 갔는지 묻는 일이 역사를 잇는다. 발해는 고구려의 기억을 들고 200년을 더 갔다.",
+    talk:"‘남북국시대’라는 말은 교과서에만 있는 게 아니라 조선 후기 학자가 만든 개념입니다. 발해를 어떻게 볼지가 한국사의 정체성 논쟁이 된 이유이기도 해요.",
+    tags:["대조영","해동성국","거란","남북국시대"] },
+
+  { id:"kr-mongol", cat:"kr", epoch:"중세", era:"남북국·고려",
+    title:"팔만대장경, 16년의 판각이 남긴 것",
+    hook:"항복한 나라에서도 사람들은 자기 방식으로 버텼다 — 고려 대몽항쟁 28년",
+    keywords:"고려 몽골 침입 1231 처인성 김윤후 강화도 최우 팔만대장경 해인사 삼별초 1273",
+    body:`<p>1231년 몽골군이 고려에 들어왔습니다. 이후 28년 동안 여섯 차례의 침입이 이어졌습니다. 무신정권의 최우는 1232년 수도를 강화도로 옮겼습니다. 바다를 건너야 하는 섬에서 버티자는 계산이었습니다. 육지의 백성은 그 계산에서 빠져 있었습니다.</p>
+<p>고려가 완전히 무너지지 않은 데는 저항이 있었기 때문입니다. 1232년 처인성에서 김윤후가 이끄는 민중이 몽골 장수 살리타를 죽였고, 각지에서 의병과 승려들이 싸웠습니다. 하지만 1259년 결국 강화도 정부는 항복했고, 1270년 개경으로 돌아갑니다. 그해 삼별초가 반발해 봉기했고, 진도와 제주도까지 옮겨 가며 1273년까지 버텼습니다.</p>
+<p>팔만대장경은 그 절망의 시대에 시작되었습니다. 몽골을 부처의 힘으로 물리치려는 염원에서 1236년부터 1251년까지 16년에 걸쳐 8만 1,258장의 목판을 새겼습니다. 지금도 합천 해인사 장경판전에 그대로 남아 있습니다. 750년 넘게 습기와 벌레를 견딘 것은 건물의 통풍과 배수 설계 덕분이었습니다. 신앙과 기술이 함께 만든 유산입니다.</p>
+<p>항복 이후 고려는 100년 가까이 원의 간섭을 받았습니다. 왕은 원의 사위가 되었고, 관직 이름에 원의 제도가 섞였고, 공녀가 끌려갔습니다. 그러나 이 기간에 고려는 없어지지 않았습니다. 기록을 남기고, 사람을 기르고, 자기 말과 글을 지키는 일이 나라를 지키는 또 다른 방식이었습니다.</p>`,
+    scene:`나라가 항복한 뒤에도 사람들은 자기 방식으로 버텼다.\n가장 느린 저항은 기록을 남기는 일이었다.`,
+    lesson:"패배한 뒤에 무엇을 남기느냐가 다음 세대의 역사를 만든다. 기록은 이기는 것보다 오래 걸리지만, 더 오래 남는다.",
+    talk:"팔만대장경 목판은 8만 장이 넘습니다. 750년을 견딘 비결은 불상이나 주문이 아니라 건물의 통풍 설계였어요. 신앙과 기술은 자주 같이 갑니다.",
+    tags:["강화도","처인성","팔만대장경","삼별초"] },
+
+  { id:"kr-joseon", cat:"kr", epoch:"근세", era:"조선",
+    title:"새 나라를 세운 사람들도 결국 기득권이 되었다",
+    hook:"위화도 회군에서 한양 천도까지, 조선 건국의 이상과 피",
+    keywords:"조선 건국 이성계 위화도 회군 1388 과전법 1391 한양 천도 1394 정도전 왕자의 난",
+    body:`<p>14세기 말의 고려는 안팎이 동시에 무너지고 있었습니다. 왜구와 홍건적이 해안과 내륙을 휩쓸었고, 권문세족은 땅과 백성을 사적으로 거두어들였습니다. 신돈의 전민변정도감 같은 개혁 시도는 권력의 반발에 부딪혀 좌절했습니다.</p>
+<p>1388년, 명의 철령위 설치 통보에 반발해 요동 정벌을 떠나던 이성계는 위화도에서 군대를 돌려 개경으로 진군했습니다. 최영을 제거하고 권력을 잡은 그는 1391년 과전법을 시행해 신진 사대부에게 토지 수조권을 나누어 주었습니다. 새 세력의 경제적 기반을 만든 것입니다. 1392년 왕위에 오르고, 1394년 한양으로 수도를 옮겼습니다.</p>
+<p>건국의 설계자는 정도전이었습니다. 그는 재상 중심의 정치를 구상하고 『조선경국전』을 썼으며, 불교를 비판하고 유교적 통치 질서를 세우려 했습니다. 그러나 1398년 왕자의 난으로 정도전은 죽고, 이방원이 권력을 잡습니다. 새 나라의 이상은 건국 6년 만에 피로 물들었습니다.</p>
+<p>조선은 과거와 향교, 유교 예법으로 새로운 지배층을 만들었습니다. 그러나 노비와 향리, 천민의 신분은 그대로였고, 새 사대부가 옛 권문세족의 자리를 대신했습니다. 혁명은 제도와 명분을 바꾸지만, 늘 새로운 소수를 만듭니다.</p>`,
+    scene:`새 나라는 새 사람을 만들지 않았다.\n다만 새 사람에게 옛 땅을 나누어 주었을 뿐이다.`,
+    lesson:"개혁을 볼 때는 무엇이 바뀌었는가와 누가 그 자리에 앉았는가를 함께 봐야 한다. 둘 다 보아야 개혁의 진짜 모습이 보인다.",
+    talk:"조선 500년의 출발점인 태조~태종 8년은 가장 많은 피가 뿌려진 시기이기도 합니다. 건국의 이상과 권력 투쟁은 늘 같이 갑니다.",
+    tags:["위화도 회군","과전법","정도전","한양"] },
+
+  { id:"kr-sejong", cat:"kr", epoch:"근세", era:"조선",
+    title:"훈민정음의 왕, 그러나 신분제는 건드리지 못했다",
+    hook:"세종의 개혁은 어디까지 갔고, 어디서 멈췄나",
+    keywords:"세종 훈민정음 1446 집현전 측우기 장영실 4군6진 최윤덕 김종서 공법 전분6등 연분9등",
+    body:`<p>세종은 1418년부터 1450년까지 32년을 다스렸습니다. 흔히 ‘한글을 만든 왕’으로 기억되지만, 그의 개혁은 글자 하나로 끝나지 않았습니다. 집현전을 세워 젊은 학자를 기르고, 측우기와 앙부일구, 자격루 같은 과학 기구를 만들게 했으며, 『칠정산』으로 역법을 정리했습니다.</p>
+<p>영토도 넓혔습니다. 최윤덕과 김종서를 보내 압록강과 두만강 방면에 4군 6진을 설치했고, 오늘날의 국경선에 가까운 윤곽이 이때 만들어졌습니다. 정치에서는 의정부서사제를 통해 재상의 합의를 중시했습니다.</p>
+<p>가장 중요한 개혁은 세금이었습니다. 1444년 공법을 시행해 토지의 비옥도에 따라 여섯 등급, 풍흉에 따라 아홉 등급으로 나누어 세를 매겼습니다. 백성이 내는 세금을 땅의 형편에 맞춘 것입니다. 1443년 창제해 1446년 반포한 훈민정음도 같은 방향이었습니다. 말과 글이 달라 억울함을 당하는 사람을 줄이려는 것이었습니다.</p>
+<p>그러나 세종도 신분제는 건드리지 않았습니다. 노비는 여전히 재산처럼 상속되었고, 향리와 천민의 자리는 세습되었습니다. 세종의 위대함은 모든 것을 바꾼 데 있지 않고, 바꿀 수 있는 것을 끝까지 바꾼 데 있습니다.</p>`,
+    scene:`나랏말이 중국과 달라 한자와는 서로 통하지 아니하므로…\n새로 스물여덟 자를 만드니, 사람마다 쉽게 익혀 날마다 쓰기에 편하게 하고자 할 따름이다.\n— 『훈민정음』 서문`,
+    lesson:"가장 위대한 개혁도 그 시대의 구조를 다 넘지 못한다. 넘지 못한 것을 인정하면서 할 수 있는 것을 끝까지 하는 것이 개혁의 정직함이다.",
+    talk:"세종은 ‘한글만 만든 왕’이 아니라 조세 제도를 뜯어고친 왕입니다. 백성이 내는 세금을 땅 등급에 따라 나눈 일이 사실은 더 큰 정치였어요.",
+    tags:["훈민정음","4군6진","공법","집현전"] },
+
+  { id:"kr-imjin", cat:"kr", epoch:"근세", era:"조선",
+    title:"7년의 전쟁, 그리고 승리 뒤에 남은 것",
+    hook:"이순신의 승리 뒤에도 나라는 백성을 다시 짜내야 했다",
+    keywords:"임진왜란 1592 이순신 한산도 곽재우 의병 명량 1597 노량 1598 훈련도감 비변사",
+    body:`<p>1592년 4월 13일, 일본군이 부산에 상륙했습니다. 20일 만에 한양이 함락되고 선조는 의주로 피난했습니다. 전쟁은 7년 동안 이어졌습니다.</p>
+<p>바다에서는 달랐습니다. 이순신은 옥포와 한산도에서 일본 수군을 무너뜨렸고, 곽재우 같은 의병과 승려들이 육지 곳곳에서 저항했습니다. 명의 참전으로 평양을 되찾았지만, 전쟁은 오히려 길어졌습니다. 1597년 정유재란 때 이순신은 명량에서 13척으로 수백 척을 막았고, 1598년 노량에서 전사했습니다.</p>
+<p>승리 뒤에 남은 것을 보면 전쟁의 진짜 얼굴이 보입니다. 인구가 크게 줄고 토지 대장이 불탔으며, 경복궁과 불국사 같은 문화유산이 사라졌습니다. 나라는 군사 조직을 다시 짜야 했습니다. 훈련도감이 설치되고 비변사가 상설 기구로 자리 잡으면서, 조선 후기의 정치 구조가 이때 만들어졌습니다.</p>
+<p>명분은 ‘승리’였지만, 그 비용을 낸 사람은 백성이었습니다. 세금과 군역, 굶주림과 이별이 7년 동안 이어졌습니다. 전쟁의 승패는 전장에서 갈리지만, 전쟁의 결과는 밥상에서 갈립니다.</p>`,
+    scene:`싸움은 우리가 이겼다.\n그러나 이긴 나라의 백성은 그해 겨울에도 굶주렸다.`,
+    lesson:"승리했다는 기록과 살아남은 사람의 기억은 다르다. 전쟁을 볼 때는 지도와 장군만이 아니라, 그 아래 사람들의 밥상을 함께 봐야 한다.",
+    talk:"임진왜란 7년 동안 조선 인구가 10~20% 줄었다는 추정이 있습니다. 이순신의 승리 뒤에도 나라는 세금과 군역으로 다시 백성을 짜내야 했어요.",
+    tags:["한산도","의병","명량","훈련도감"] },
+
+  { id:"kr-byeongja", cat:"kr", epoch:"근세", era:"조선",
+    title:"명분은 있었지만 전략이 없었다",
+    hook:"남한산성 45일, 삼전도의 굴욕이 남긴 외교의 교훈",
+    keywords:"병자호란 1636 인조 남한산성 삼전도 소현세자 봉림대군 광해군 중립외교 북벌론",
+    body:`<p>1636년 12월, 청 태종이 직접 군대를 이끌고 조선을 침공했습니다. 조선은 명에 대한 의리를 내세워 청을 배척했지만, 군사적으로 준비된 것은 거의 없었습니다. 인조는 남한산성으로 들어가 45일을 버티다 이듬해 1월 삼전도에서 무릎을 꿇고 항복했습니다.</p>
+<p>이 선택의 뿌리는 1623년 인조반정에 있었습니다. 광해군의 중립외교를 ‘친명배청’으로 바꾸면서 조선은 후금과의 관계를 스스로 끊었습니다. 후금이 청으로 국호를 바꾸고 제국을 선포했을 때 조선은 사신을 보내지 않았고, 청은 그것을 전쟁 명분으로 삼았습니다.</p>
+<p>항복의 대가로 소현세자와 봉림대군이 심양에 인질로 끌려갔고, 조선은 매년 조공을 바치고 청의 전쟁에 군대를 보내야 했습니다. 효종은 북벌을 꿈꾸었지만 실행되지 못했습니다. 명분은 있었으나 힘이 없었고, 힘을 기르려 하자 명분이 흔들렸습니다.</p>
+<p>같은 시대에 광해군은 명과 후금 사이에서 중립을 지키려 했고, 그 선택은 폄훼되었습니다. 결과만 놓고 보면 두 선택 모두 한계가 있었습니다. 중요한 것은 도덕적 명분만으로는 국제 정치에서 살아남기 어렵다는 사실입니다.</p>`,
+    scene:`명분은 옳았다.\n그러나 명분만으로 성을 지킬 수는 없었다.`,
+    lesson:"명분이 옳다고 전략이 되는 것은 아니다. 국제 정세를 읽는 능력은 도덕보다 냉정한 계산에서 나온다.",
+    talk:"광해군의 중립외교와 인조의 친명배청, 결과는 45일 남한산성이었습니다. 지도자의 선택이 백성의 운명을 가른다는 걸 가장 뼈아프게 보여주는 장면이에요.",
+    tags:["남한산성","삼전도","중립외교","북벌론"] },
+
+  { id:"kr-silhak", cat:"kr", epoch:"근세", era:"조선",
+    title:"세상을 고치려는 공부는 왜 권력 앞에서 멈췄나",
+    hook:"정약용과 박지원, 조선이 스스로 근대를 상상한 기록",
+    keywords:"실학 유형원 이익 정약용 목민심서 박지원 열하일기 박제가 북학의 홍경래 1811 세도정치",
+    body:`<p>17세기 이후 조선은 전쟁의 상처를 딛고 상품과 화폐가 도는 사회로 바뀌었습니다. 사람과 물건이 움직이자, 나라를 어떻게 고쳐야 하는가를 묻는 공부가 생겼습니다. 훗날 ‘실학’이라 불린 흐름입니다.</p>
+<p>유형원은 『반계수록』에서 토지 제도를 근본부터 고치자 했고, 이익은 『성호사설』에서 정치·경제·사회 전반을 비판했습니다. 박지원은 1780년 청을 다녀온 뒤 『열하일기』를 썼고, 박제가는 『북학의』에서 수레와 배, 화폐, 상업을 이용해야 한다고 주장했습니다. 정약용은 유배지에서 『목민심서』와 『경세유표』를 쓰며 행정과 토지, 형벌 개혁을 구체적으로 설계했습니다.</p>
+<p>이들의 공통점은 공부의 목적을 ‘수양’이 아니라 ‘제도 개혁’에 두었다는 점입니다. 그러나 이들의 주장은 권력의 벽에 부딪혔습니다. 1800년 정조가 죽은 뒤 세도정치가 시작되었고, 개혁론은 중앙 정치에서 밀려났습니다. 1811년 홍경래의 난과 1862년 임술민란은 개혁의 필요를 폭력적으로 증명했지만, 나라는 그것을 수습하는 데 급급했습니다.</p>
+<p>실학은 실패한 개혁이었지만, 조선이 스스로 근대를 상상한 기록이었습니다. 아이디어만으로 세상은 바뀌지 않습니다. 개혁은 권력과 제도, 그리고 세금을 낼 사람들의 동의가 만나야 움직입니다.</p>`,
+    scene:`백성을 위해 일하는 사람이 백성의 형편을 모르면, 그 선의도 폭력이 된다.\n— 정약용 『목민심서』의 문제의식을 옮기면`,
+    lesson:"좋은 생각이 세상을 바꾸려면 권력과 제도, 그리고 사람들의 동의가 필요하다. 그래서 개혁은 사상만으로 완성되지 않는다.",
+    talk:"정약용은 18년 유배 동안 500권이 넘는 책을 썼습니다. 조선 후기 실학은 ‘조선이 스스로 근대를 상상한 기록’이에요.",
+    tags:["정약용","박지원","북학","세도정치"] },
+
+  { id:"kr-donghak", cat:"kr", epoch:"근대", era:"근대",
+    title:"아래에서 시작된 근대, 1년 만에 꺾이다",
+    hook:"1894년 농민들이 스스로 요구한 개혁 — 우금치에서 멈춘 꿈",
+    keywords:"동학농민운동 1894 전봉준 고부 황토현 전주화약 집강소 폐정개혁 12개조 우금치 갑오개혁",
+    body:`<p>1894년 1월, 전라도 고부의 농민들이 부임한 지 얼마 안 된 군수 조병갑의 수탈에 맞서 봉기했습니다. 중심에는 전봉준이 있었습니다. 3월 백산에서 조직을 갖춘 농민군은 황토현과 황룡강에서 관군을 물리치고 4월 전주성을 점령했습니다.</p>
+<p>나라가 놀라 화의를 제안했고, 전주화약이 맺어졌습니다. 농민군은 전라도 각지에 집강소를 두고 스스로 행정과 치안을 맡았습니다. 폐정개혁 12개조에는 탐관오리 처벌, 토지 균분, 신분 차별 철폐, 과부의 재가 허용 같은 요구가 담겼습니다.</p>
+<p>그러나 전주화약 뒤 청과 일본이 군대를 보내며 상황은 완전히 달라졌습니다. 일본은 7월 경복궁을 점령하고 갑오개혁을 밀어붙였습니다. 농민군은 9월 다시 봉기해 서울로 북상했지만, 11월 공주 우금치에서 관군과 일본군에 대패했습니다. 전봉준은 체포되어 1895년 3월 처형되었습니다.</p>
+<p>동학농민운동은 1년 만에 꺾였지만, 그 요구는 사라지지 않았습니다. 신분 철폐와 토지 개혁, 민중의 정치 참여라는 물음은 이후의 모든 개혁에 남았습니다. 근대는 위에서만 온 것이 아니었습니다.</p>`,
+    scene:`사람이 곧 하늘이라, 사람을 사람답게 대우하라.\n— 동학의 ‘인내천’, 1894년 농민군의 깃발이 된 말`,
+    lesson:"개혁이 아래에서 시작되면 실패해도 요구는 남는다. 실패한 운동의 요구가 다음 세대의 제도가 되는 일은 역사에서 드물지 않다.",
+    talk:"동학농민군이 요구한 것에는 탐관오리 처벌과 토지 균분이 있었습니다. 1894년에 이미 근대적 평등을 말한 사람들이 있었어요.",
+    tags:["전봉준","집강소","폐정개혁","우금치"] },
+
+  { id:"kr-colonial", cat:"kr", epoch:"근대", era:"근대",
+    title:"3·1운동, 200만의 목소리가 바꾼 것",
+    hook:"거리와 문서는 연결되어 있었다 — 만세가 정부를 만들기까지",
+    keywords:"일제강점기 1910 3·1운동 1919 민족대표 33인 임시정부 의열단 봉오동 청산리 광복군",
+    body:`<p>1910년 국권이 피탈된 뒤 일본은 무단통치를 시작했습니다. 토지조사사업으로 땅을 빼앗고, 헌병과 경찰로 사회를 눌렀습니다. 독립운동은 국외로, 비밀 조직으로 흩어졌습니다.</p>
+<p>1919년 3월 1일, 민족대표 33인이 태화관에서 독립선언서를 발표했습니다. 탑골공원에서 만세 시위가 시작되어 전국으로, 다시 만주와 연해주로 번졌습니다. 참가자는 200만 명을 넘었고, 수천 명이 죽고 수만 명이 체포되었습니다. 3·1운동은 일제가 ‘문화통치’라는 이름으로 통치 방식을 바꾸게 만든 계기였습니다.</p>
+<p>한 달 뒤인 4월, 상하이에서 대한민국 임시정부가 수립되었습니다. 거리의 만세가 정부를 만든 것입니다. 이후 의열단의 무장 투쟁, 1920년 봉오동과 청산리에서의 승리, 만주와 연해주에서의 항일전, 1940년 충칭의 한국광복군으로 독립운동은 이어졌습니다.</p>
+<p>독립은 한 사람의 결단으로 오지 않습니다. 외교와 군사, 그리고 이름 없는 사람들의 만세가 겹쳐야 문이 열립니다. 1945년 8월 15일, 그 문이 열렸습니다.</p>`,
+    scene:`우리는 이에 우리 조선이 독립한 나라임과 조선 사람이 자주적인 민족임을 선언하노라.\n— 1919년 3월 1일 독립선언서`,
+    lesson:"독립은 한 사람의 결단으로 오지 않는다. 거리의 목소리와 문서, 외교와 군사가 겹쳐야 문이 열린다.",
+    talk:"3·1운동이 있고 한 달 뒤 임시정부가 세워졌습니다. 시위가 정부를 만든 거예요. 거리와 문서는 연결되어 있었습니다.",
+    tags:["3·1운동","임시정부","봉오동","광복군"] },
+
+  { id:"kr-korean-war", cat:"kr", epoch:"현대", era:"현대",
+    title:"끝나지 않은 전쟁, 정전은 평화가 아니다",
+    hook:"38선에서 휴전선까지, 분단의 뿌리와 오늘의 한반도",
+    keywords:"한국전쟁 6·25 1950 인천상륙 정전협정 1953 휴전선 비무장지대 이산가족 분단 38선",
+    body:`<p>1945년 8월 15일 일본이 항복했지만, 한반도는 해방과 동시에 분단되었습니다. 미군과 소련군이 38선을 경계로 남북을 나누어 점령했고, 1948년에는 남과 북에 각각 다른 정부가 들어섰습니다.</p>
+<p>1950년 6월 25일 새벽, 북한군이 남침했습니다. 사흘 만에 서울이 함락되고 남쪽은 낙동강까지 밀렸습니다. 9월 15일 인천상륙작전으로 전세가 뒤집혔고, 유엔군은 압록강까지 진격했습니다. 그러나 중국군의 개입으로 다시 후퇴했고, 전선은 38선 부근에서 멈췄습니다.</p>
+<p>1951년 7월 시작된 정전회담은 2년 넘게 이어졌습니다. 1953년 7월 27일 정전협정이 조인되며 전투는 멈췄습니다. 휴전선과 비무장지대가 그어졌고, 이산가족이 생겼습니다. 평화협정은 체결되지 않았습니다.</p>
+<p>그래서 한국전쟁은 아직 법적으로 끝나지 않았습니다. 정전은 총을 내려놓은 상태일 뿐, 신뢰가 생긴 상태가 아닙니다. 전쟁이 멈춘 것과 평화가 온 것은 다릅니다.</p>`,
+    scene:`전투는 멈췄다.\n그러나 전쟁은 아직 끝나지 않았다.`,
+    lesson:"정전은 평화가 아니다. 갈등을 멈추는 것과 신뢰를 쌓는 것은 다른 일이며, 후자에는 훨씬 긴 시간이 필요하다.",
+    talk:"한국전쟁은 아직 법적으로 끝나지 않았습니다. 1953년에 서명된 것은 휴전협정이고, 평화협정은 아직 없어요.",
+    tags:["6·25","인천상륙","정전협정","이산가족"] },
+
+  /* ============ 세계사 ============ */
+  { id:"wd-mesopotamia", cat:"world", epoch:"고대", era:"고대",
+    title:"법은 누구를 위해 쓰였나",
+    hook:"함무라비 법전 282조 — ‘눈에는 눈’에도 계급이 있었다",
+    keywords:"메소포타미아 함무라비 법전 우루크 쐐기문자 길가메시 바빌론 계급 282조",
+    body:`<p>티그리스강과 유프라테스강 사이의 땅에서 도시가 처음 생겼습니다. 기원전 4000년 무렵 우루크 같은 도시에는 성벽과 신전, 관개 수로가 있었고, 기원전 3200년 무렵에는 쐐기문자가 만들어졌습니다. 곡식과 맥주, 노동력을 기록하기 위해서였습니다.</p>
+<p>도시가 커지자 분쟁도 늘었습니다. 기원전 18세기 바빌론의 함무라비 왕은 법을 282개 조항으로 정리해 흑현무암 비석에 새겼습니다. 지금은 루브르 박물관에 있습니다. “눈에는 눈, 이에는 이”로 유명한 조항이 여기 들어 있습니다.</p>
+<p>그런데 이 법은 모든 사람에게 같은 잣대를 대지 않았습니다. 자유민, 반자유민, 노예라는 세 신분에 따라 형량이 달랐습니다. 같은 상처를 입혀도 상대의 신분이 낮으면 돈으로 갚고, 높으면 더 무거운 벌을 받았습니다. ‘눈에는 눈’은 같은 신분 사이에서만 적용되었습니다.</p>
+<p>법은 사회의 거울입니다. 누구에게 같은 벌을 주고 누구에게 다른 벌을 주는지 보면 그 사회의 계급이 보입니다. 함무라비 법전은 인류가 처음으로 권력을 문서에 묶어 두려 한 시도이자, 그 문서가 누구 편에 서 있었는지를 보여 주는 기록입니다.</p>`,
+    scene:`만약 한 사람이 다른 사람의 눈을 멀게 했다면, 그 사람의 눈도 멀게 하라.\n만약 그가 노예의 눈을 멀게 했다면, 그 값으로 은 반을 물어라.\n— 함무라비 법전`,
+    lesson:"법은 사회의 거울이다. 누구에게 같은 벌을 주고 누구에게 다른 벌을 주는지 보면 그 사회의 계급이 보인다.",
+    talk:"‘눈에는 눈’은 복수의 규칙이 아니라 보복의 폭주를 막는 장치였습니다. 다만 같은 신분끼리만 적용된다는 게 함정이었죠.",
+    tags:["함무라비 법전","쐐기문자","바빌론","계급"] },
+
+  { id:"wd-egypt", cat:"world", epoch:"고대", era:"고대",
+    title:"나일 강의 리듬 위에 세워진 영원",
+    hook:"피라미드를 만든 사람들은 노예였을까 — 강과 노동, 그리고 최초의 평화조약",
+    keywords:"이집트 나일강 범람 파라오 피라미드 기자 상형문자 카데시 조약 히타이트",
+    body:`<p>이집트 문명은 강 하나의 리듬 위에 서 있었습니다. 매년 7월에서 10월 사이 나일강이 범람해 검은 흙을 남기면, 사람들은 그 위에 보리를 심었습니다. 범람의 높낮이가 수확을 정했고, 수확이 국가의 힘을 정했습니다.</p>
+<p>그래서 이집트의 왕은 강과 태양의 질서를 관리하는 존재로 여겨졌습니다. 파라오의 신성한 권위는 농업과 세금, 노동력을 조직하는 장치였습니다. 기원전 2560년 무렵 지어진 기자의 대피라미드는 그 조직력의 정점입니다.</p>
+<p>피라미드를 만든 사람들이 모두 노예였다는 이미지는 절반만 맞습니다. 기자에서 발굴된 노동자 마을에는 빵과 맥주를 배급한 기록, 치료를 받은 흔적, 숙련공의 무덤이 남아 있습니다. 농한기에 동원된 숙련 노동자와 일반 백성이 대부분이었습니다. 물론 자유로운 계약은 아니었습니다.</p>
+<p>이집트는 외교도 남겼습니다. 기원전 1274년 히타이트와 벌인 카데시 전투는 양쪽 모두 큰 피해를 입었고, 기원전 1259년 두 나라는 조약을 맺었습니다. 현존하는 가장 오래된 국제 평화조약 가운데 하나로, 점토판 사본이 남아 있습니다.</p>`,
+    scene:`나일이 범람하지 않으면 이집트는 굶주린다.\n그래서 왕은 강을 관리하는 사람이 아니라, 강과 함께 사는 사람이었다.`,
+    lesson:"문명은 강의 리듬과 노동의 조직에서 태어난다. 그리고 오래가는 나라는 정복보다 협약을 남기는 법을 안다.",
+    talk:"피라미드를 만든 사람들이 전부 노예였다는 영화적 이미지는 절반만 맞습니다. 노동자 마을에서 빵과 맥주 배급 장부가 나왔어요.",
+    tags:["나일강","피라미드","카데시 조약","상형문자"] },
+
+  { id:"wd-greece", cat:"world", epoch:"고대", era:"고대",
+    title:"민주주의의 탄생, 그러나 시민은 전체의 10분의 1",
+    hook:"아테네 민회에 나가려면 시간이 있어야 했다 — 누가 시민이었나",
+    keywords:"아테네 민주주의 클레이스테네스 페리클레스 민회 500인 평의회 시민권 노예 여성 델로스 동맹",
+    body:`<p>기원전 508년, 아테네의 클레이스테네스는 사람을 혈통이 아니라 사는 지역으로 묶는 개혁을 했습니다. 귀족의 영향력을 흩어 놓으려는 것이었습니다. 그 위에 민회와 500인 평의회, 배심원 제도가 자리 잡았습니다. 시민은 광장에 모여 법을 만들고 전쟁을 결정했습니다.</p>
+<p>그러나 ‘시민’의 범위는 좁았습니다. 성인 남성 가운데 아테네 부모를 둔 사람만 해당했습니다. 여성, 노예, 외국인 거주자는 제외되었습니다. 인구 25~30만 명 가운데 정치에 참여한 사람은 3만 명 안팎이었습니다. 전체의 10분의 1 정도입니다.</p>
+<p>민회는 하루에 6,000명이 모여야 성립했기 때문에 참석자에게 일당을 주었습니다. 일하지 않고 정치에 참여할 수 있는 사람이 필요했던 것입니다. 민주주의는 처음부터 ‘시간을 낼 수 있는 사람’의 것이었습니다.</p>
+<p>아테네는 델로스 동맹을 이끌며 제국이 되었고, 그 힘으로 문화의 황금기를 열었습니다. 그러나 동맹은 곧 지배가 되었고, 스파르타와의 펠로폰네소스 전쟁에서 패배하며 몰락했습니다. 민주주의의 역사는 ‘누구를 시민으로 인정할 것인가’를 넓혀 온 역사입니다.</p>`,
+    scene:`우리 정치제도는 다른 나라의 것을 본뜬 것이 아니다.\n우리 것이 다른 나라의 모범이 된다.\n— 페리클레스의 연설(투키디데스 기록)`,
+    lesson:"민주주의는 처음부터 모두의 것이 아니었다. 그래서 민주주의의 역사는 시민의 경계를 넓혀 온 역사다.",
+    talk:"아테네 민회는 6,000명이 모여야 열렸고 참석하면 일당을 줬습니다. 민주주의는 ‘시간을 낼 수 있는 사람’의 것이었어요.",
+    tags:["클레이스테네스","민회","시민권","델로스 동맹"] },
+
+  { id:"wd-rome", cat:"world", epoch:"고대", era:"고대",
+    title:"제국은 왜 무너졌나, 세금과 군대와 시민권",
+    hook:"정복이 커질수록 시민은 줄었다 — 로마 1,000년의 흥망",
+    keywords:"로마 공화정 포에니 전쟁 카이사르 아우구스투스 5현제 3세기 위기 콘스탄티누스 476 서로마",
+    body:`<p>로마는 왕정에서 공화정으로, 공화정에서 제국으로, 다시 분열과 멸망으로 갔습니다. 기원전 509년 공화정이 시작되었고, 포에니 전쟁에서 카르타고를 꺾으며 지중해의 패자가 되었습니다. 그러나 정복은 로마 사회를 갈라놓았습니다. 전쟁으로 늘어난 노예가 소농을 밀어냈고, 토지는 대지주에게 모였습니다.</p>
+<p>카이사르가 기원전 44년 암살된 뒤, 아우구스투스가 기원전 27년 제정을 열었습니다. 이후 200년 가까이 로마는 번영했습니다. 5현제 시대는 ‘로마의 평화’로 기억됩니다.</p>
+<p>위기는 안에서 왔습니다. 3세기에 황제가 잇달아 죽고 군대가 정치를 좌우했으며, 화폐 가치가 떨어지고 세금이 무거워졌습니다. 디오클레티아누스는 제국을 넷으로 나누어 통치했고, 콘스탄티누스는 313년 기독교를 공인하고 수도를 동쪽으로 옮겼습니다. 395년 제국은 동서로 나뉘었고, 476년 서로마가 멸망했습니다. 동로마는 1453년까지 1,000년을 더 갔습니다.</p>
+<p>로마의 멸망은 한 가지 이유로 설명되지 않습니다. 재정, 군대, 정치 불안, 변경의 압력이 겹쳤습니다. 기독교 때문에 망했다는 설명은 역사학에서 거의 받아들여지지 않습니다.</p>`,
+    scene:`로마는 정복으로 커졌다.\n그리고 정복의 비용이 시민을 떠나게 했다.`,
+    lesson:"제국은 정복으로 커지고, 정복은 세금과 군대를 만들고, 그 비용이 시민을 떠나게 한다. 오늘의 조직도 다르지 않다.",
+    talk:"로마 시민권은 처음엔 특권이었는데 212년 카라칼라 황제가 모든 자유민에게 줬습니다. 특권이 사라지자 ‘로마인’이라는 정체성도 흐려졌어요.",
+    tags:["공화정","포에니 전쟁","5현제","476년"] },
+
+  { id:"wd-silkroad", cat:"world", epoch:"중세", era:"중세",
+    title:"연결은 부와 전염을 함께 데려온다",
+    hook:"실크로드와 몽골 제국 — 문명은 고립에서 자라지 않는다",
+    keywords:"실크로드 몽골 제국 칭기즈칸 역참 팍스 몽골리카 흑사병 아인잘루트 1260 마르코 폴로",
+    body:`<p>기원전 2세기, 한나라의 장건이 서쪽으로 사신을 보낸 뒤 동서를 잇는 교역로가 열렸습니다. 비단이 서쪽으로, 말과 유리와 향신료가 동쪽으로 갔습니다. 그러나 실크로드를 오간 것은 물건만이 아니었습니다. 불교와 이슬람, 종이와 화약, 인쇄술, 그리고 질병이 함께 움직였습니다.</p>
+<p>13세기, 칭기즈칸이 몽골 고원을 통일하고 정복 전쟁을 시작했습니다. 1219년 호라즘 원정을 거쳐 제국은 동아시아에서 동유럽까지 이어졌습니다. 몽골은 역참제를 세워 길을 관리했고, 상인과 사신이 비교적 안전하게 오갈 수 있었습니다. 이를 ‘팍스 몽골리카’, 몽골의 평화라 부릅니다.</p>
+<p>그러나 연결은 좋은 것만 데려오지 않았습니다. 1340년대 흑사병은 교역로를 따라 유럽으로 퍼져 인구의 3분의 1가량을 죽였다고 추정됩니다. 1260년 아인잘루트에서 맘루크 군대가 몽골군을 막아 서진이 멈춘 것도 이 시기의 일입니다.</p>
+<p>문명은 고립에서 자라지 않습니다. 다만 연결은 번영과 전염, 사상과 폭력을 함께 데려옵니다. 오늘의 인터넷과 세계화도 같은 구조 위에 있습니다.</p>`,
+    scene:`길이 열리면 물건이 오고, 물건과 함께 사람이 오고,\n사람과 함께 병이 온다.`,
+    lesson:"연결은 번영과 전염을 함께 데려온다. 그래서 문명을 이해하려면 무엇이 오갔는지만이 아니라 무엇이 함께 왔는지를 봐야 한다.",
+    talk:"마르코 폴로가 정말 중국에 갔는지는 지금도 논쟁입니다. 하지만 13세기 유럽에 ‘동쪽에 거대한 제국이 있다’는 정보가 들어온 것은 사실이에요.",
+    tags:["실크로드","칭기즈칸","역참제","흑사병"] },
+
+  { id:"wd-islam", cat:"world", epoch:"중세", era:"중세",
+    title:"번역이 문명을 만들었다, 바그다드 지혜의 집",
+    hook:"알고리즘의 어원이 된 수학자 — 이슬람 황금시대의 지식 네트워크",
+    keywords:"이슬람 헤지라 622 압바스 바그다드 지혜의 집 알콰리즈미 이븐시나 이븐알하이탐 번역 1258",
+    body:`<p>610년 무렵 메카에서 무함마드가 계시를 받았다고 전해지고, 622년 메디나로 이주한 사건이 이슬람력의 원년이 되었습니다. 이후 100년도 안 되어 이슬람은 아라비아에서 스페인까지 뻗었습니다. 정복의 속도만큼 중요한 것은 정복한 지역의 지식을 어떻게 다루었는가입니다.</p>
+<p>750년 압바스 왕조가 들어서고 762년 바그다드가 세워졌습니다. 9세기 바그다드의 ‘지혜의 집’에서는 그리스와 인도, 페르시아의 문헌을 대규모로 번역했습니다. 의학, 천문학, 수학, 철학이 아랍어로 옮겨졌고, 그 위에서 새로운 연구가 시작되었습니다.</p>
+<p>알콰리즈미는 인도 숫자와 방정식 풀이를 정리해 ‘대수학’을 세웠고, 그의 이름은 오늘날 ‘알고리즘’이 되었습니다. 이븐 시나의 의학서는 유럽 대학에서 수백 년 동안 교재로 쓰였고, 이븐 알하이탐의 광학 연구는 근대 과학의 방법을 미리 보여 주었습니다. 중국의 제지술이 사마르칸트를 거쳐 바그다드로 오면서 책의 생산도 늘었습니다.</p>
+<p>1258년 몽골이 바그다드를 함락하며 이 시대는 막을 내렸습니다. 그러나 번역된 지식은 사라지지 않고 유럽으로 건너가 르네상스의 밑거름이 되었습니다.</p>`,
+    scene:`남의 것을 이해하고 자기 것으로 다시 쓰는 사회가 오래 강했다.\n문명의 힘은 발명보다 번역에 가깝다.`,
+    lesson:"문명의 힘은 발명보다 번역에 있다. 남의 지식을 이해하고 자기 것으로 다시 쓰는 사회가 오래 강했다.",
+    talk:"알고리즘의 어원은 9세기 수학자 알콰리즈미입니다. 우리가 매일 쓰는 그 단어가 바그다드의 학자 이름이에요.",
+    tags:["지혜의 집","알콰리즈미","이븐 시나","번역"] },
+
+  { id:"wd-renaissance", cat:"world", epoch:"근대", era:"근대",
+    title:"새 세계를 연 것은 용기가 아니라 돈과 계산",
+    hook:"르네상스와 대항해시대 — 발견의 뒤에 있던 상실",
+    keywords:"르네상스 메디치 구텐베르크 콜럼버스 1492 다가마 1498 마젤란 콜럼버스 교환",
+    body:`<p>15세기 이탈리아의 피렌체에서는 메디치 가문 같은 상인 은행가들이 예술가를 후원했습니다. 레오나르도와 미켈란젤로가 활동한 르네상스는 ‘고대의 재발견’이자, 상업 도시의 부가 만든 문화였습니다. 1450년대 구텐베르크의 인쇄술은 책을 빠르게 퍼뜨렸고, 종교개혁과 과학혁명의 속도를 바꿨습니다.</p>
+<p>바다로 눈을 돌린 이유도 계산이었습니다. 육로 무역의 중간 상인을 거치지 않고 향신료를 직접 구하려는 욕심이었습니다. 포르투갈은 1488년 희망봉을 돌고 1498년 인도 항로를 열었습니다. 스페인의 콜럼버스는 1492년 서쪽으로 가서 아메리카에 닿았고, 마젤란의 함대는 1519년에서 1522년 사이에 세계를 한 바퀴 돌았습니다.</p>
+<p>그러나 ‘발견’은 그 땅에 살던 사람들에게는 재앙이었습니다. 천연두와 홍역이 아메리카 원주민 인구의 대부분을 죽였다고 추정됩니다. 감자와 옥수수는 유럽으로, 밀과 말은 아메리카로 건너갔습니다. 이른바 콜럼버스 교환이었습니다.</p>
+<p>새로움은 대개 재발견입니다. 그리고 발견의 뒤에는 늘 누군가의 상실이 있습니다. 역사를 볼 때는 누가 기록했는지를 함께 봐야 합니다.</p>`,
+    scene:`그는 인도에 닿았다고 믿었다.\n그래서 그 땅의 사람들은 오늘도 ‘인디언’이라 불린다.`,
+    lesson:"새로움은 대개 재발견이다. 그리고 발견의 뒤에는 늘 누군가의 상실이 있다. 누가 기록했는지를 함께 보아야 한다.",
+    talk:"콜럼버스는 인도에 갔다고 믿었습니다. 그래서 원주민을 ‘인디언’이라 부르는 이름이 500년을 갔어요. 착각이 역사가 된 셈입니다.",
+    tags:["메디치","구텐베르크","콜럼버스 교환","대항해"] },
+
+  { id:"wd-reformation", cat:"world", epoch:"근대", era:"근대",
+    title:"신념의 전쟁이 만든 근대 국가",
+    hook:"1517년의 못질 하나가 30년 전쟁을 거쳐 주권국가 체제를 만들기까지",
+    keywords:"종교개혁 루터 95개조 1517 아우크스부르크 1555 30년전쟁 1618 베스트팔렌 1648 주권",
+    body:`<p>1517년 루터가 비텐베르크 성당 문에 95개조 반박문을 붙였다고 전해집니다. 면죄부 판매를 비판한 이 문서는 인쇄술을 타고 순식간에 퍼졌습니다. 칼뱅의 개혁은 제네바에서, 영국의 헨리 8세는 정치적 이유로 로마와 결별했습니다. 유럽의 종교 지도가 갈라졌습니다.</p>
+<p>1555년 아우크스부르크 화의는 ‘영주의 종교가 그 영토의 종교’라는 원칙을 세웠습니다. 그러나 이 원칙은 개인의 신앙을 인정한 것이 아니었고, 갈등은 남아 있었습니다. 1618년 보헤미아에서 시작된 30년 전쟁은 독일 지역을 폐허로 만들었고, 일부 지역은 인구의 3분의 1 이상을 잃었다고 추정됩니다.</p>
+<p>1648년 베스트팔렌 조약은 전쟁을 끝내며 영토와 종교 문제를 정리했고, 각 국가의 주권을 국제 질서의 기본으로 세웠습니다. 오늘날 국가가 국경 안에서 다른 나라의 간섭 없이 통치한다는 개념의 출발점입니다.</p>
+<p>관용은 신념이 약해서가 아니라, 서로 죽이는 비용이 너무 커서 생겼습니다. 제도는 이상보다 비용 계산에서 태어나는 경우가 많습니다.</p>`,
+    scene:`영주의 종교가 그 영토의 종교다.\n— 1555년 아우크스부르크 화의`,
+    lesson:"관용은 신념이 약해서가 아니라, 갈등의 비용이 너무 커서 생긴다. 제도는 이상과 계산이 만나는 지점에서 만들어진다.",
+    talk:"베스트팔렌 조약 이후 ‘주권’이 국제 정치의 기본이 됩니다. 지금 유엔에서 말하는 주권 평등의 뿌리가 1648년이에요.",
+    tags:["루터","30년전쟁","베스트팔렌","주권"] },
+
+  { id:"wd-french", cat:"world", epoch:"근대", era:"근대",
+    title:"자유와 폭력이 같은 문에서 나왔다",
+    hook:"바스티유에서 워털루까지, 프랑스 혁명의 이상과 공포",
+    keywords:"프랑스 혁명 1789 바스티유 인간과 시민의 권리 공포정치 로베스피에르 나폴레옹 1804 워털루 1815",
+    body:`<p>1789년 7월 14일 파리의 군중이 바스티유 감옥을 함락했습니다. 그해 8월, 국민의회는 ‘인간과 시민의 권리 선언’을 채택했습니다. 사람은 태어나면서부터 자유롭고 평등한 권리를 가진다는 선언은 유럽 전체를 흔들었습니다.</p>
+<p>그러나 혁명은 곧 갈라졌습니다. 1792년 공화국이 선포되고 1793년 루이 16세가 처형되었습니다. 로베스피에르가 이끄는 공포정치 시기에는 수만 명이 처형되었습니다. ‘자유·평등·박애’를 외치던 거리에서 같은 구호가 사람을 죽이는 명분이 되었습니다.</p>
+<p>1799년 나폴레옹이 쿠데타로 권력을 잡고 1804년 황제가 되었습니다. 그는 혁명의 일부를 되돌렸지만, 1804년 나폴레옹 법전으로 평등과 소유권, 계약 자유를 정리해 유럽에 퍼뜨렸습니다. 1815년 워털루에서 패배하며 시대는 막을 내렸습니다.</p>
+<p>혁명은 이상을 말하지만, 권력을 잡는 순간 누가 적인지 정해야 합니다. 그래서 혁명은 늘 자기 아이들을 먹습니다. 이상과 폭력이 같은 문에서 나온다는 사실을 프랑스 혁명만큼 선명하게 보여 주는 사건은 드뭅니다.</p>`,
+    scene:`자유·평등·박애.\n그 구호가 광장에서 외쳐지던 해에, 같은 도시에서 사람들이 처형되었다.`,
+    lesson:"혁명은 이상을 말하지만 권력을 잡으면 적을 정해야 한다. 이상이 폭력을 정당화하는 순간, 혁명은 자기 자신을 먹는다.",
+    talk:"‘자유·평등·박애’는 1793년 공포정치 때도 거리에서 외쳐졌습니다. 구호와 현실이 다를 수 있다는 걸 가장 잘 보여주는 시대예요.",
+    tags:["바스티유","공포정치","나폴레옹 법전","워털루"] },
+
+  { id:"wd-industrial", cat:"world", epoch:"근대", era:"근대",
+    title:"기술은 빨랐고, 제도는 느렸다",
+    hook:"증기기관에서 베를린 회의까지 — 산업혁명과 제국주의의 속도 차이",
+    keywords:"산업혁명 증기기관 와트 1769 철도 1825 공장법 1833 마르크스 1848 베를린 회의 1884 아편전쟁",
+    body:`<p>18세기 후반 영국에서는 석탄과 철, 면화가 만나 새로운 생산 방식이 생겼습니다. 1769년 와트가 증기기관을 개량하면서 공장은 강가가 아니라 어디에나 세울 수 있게 되었습니다. 1825년에는 스톡턴과 달링턴 사이에 철도가 놓였습니다.</p>
+<p>기술의 속도는 놀라웠지만, 사람의 속도는 그렇지 않았습니다. 도시로 몰려든 노동자는 좁은 집에 살았고, 아이들은 공장에서 하루 14시간을 일했습니다. 1833년 영국 공장법이 아동 노동을 제한하기까지 수십 년이 걸렸습니다. 노동조합과 차티스트 운동, 1848년 마르크스와 엥겔스의 『공산당 선언』은 그 느린 제도를 밀어붙이는 목소리였습니다.</p>
+<p>같은 시기 유럽은 세계로 눈을 돌렸습니다. 1884년 베를린 회의에서 유럽 열강은 아프리카를 지도 위에서 나누었고, 인도는 영국의 식민지가 되었으며, 중국은 아편전쟁 이후 불평등 조약을 강요당했습니다.</p>
+<p>기술은 몇 년 만에 세상을 바꾸지만, 노동법과 교육, 복지는 수십 년이 걸립니다. 오늘의 인공지능도 같은 속도 차이를 겪고 있습니다.</p>`,
+    scene:`기계는 하루아침에 바뀌었다.\n그 기계 아래 사람의 하루를 바꾸는 데는 100년이 걸렸다.`,
+    lesson:"기술의 속도와 제도의 속도는 다르다. 그 차이를 메우지 않으면 기술의 이익은 소수에게, 비용은 다수에게 간다.",
+    talk:"산업혁명 초기 영국 공장에서 여덟 살 아이가 하루 14시간을 일했습니다. 지금 우리가 당연히 여기는 주 5일은 그 뒤 150년의 싸움으로 생겼어요.",
+    tags:["증기기관","공장법","제국주의","베를린 회의"] },
+
+  { id:"wd-worldwars", cat:"world", epoch:"현대", era:"현대",
+    title:"이기는 조건이 다음 전쟁을 만들었다",
+    hook:"베르사유의 배상금은 2010년에야 다 갚아졌다 — 두 번의 세계대전",
+    keywords:"1차 세계대전 사라예보 1914 베르사유 1919 2차 세계대전 1939 홀로코스트 원자폭탄 1945",
+    body:`<p>1914년 사라예보에서 오스트리아 황태자가 암살되면서 유럽은 전쟁에 빠졌습니다. 참호전은 사람을 소모했고, 1917년 러시아 혁명과 미국의 참전이 균형을 바꿨습니다. 1918년 전쟁이 끝나자 승전국은 1919년 베르사유 조약에서 독일에 막대한 배상금과 영토 상실을 강요했습니다.</p>
+<p>그 조건은 독일 사회에 깊은 굴욕을 남겼습니다. 1930년대 대공황이 겹치자 극단적 정치가 힘을 얻었고, 1933년 히틀러가 권력을 잡았습니다. 1939년 독일의 폴란드 침공으로 2차 세계대전이 시작되었고, 1941년 독일의 소련 침공과 일본의 진주만 공격으로 전쟁은 세계 전체로 번졌습니다.</p>
+<p>이 전쟁에서 나치는 유대인 600만 명을 포함한 수백만 명을 조직적으로 학살했습니다. 1945년 히로시마와 나가사키에 원자폭탄이 떨어지고 전쟁이 끝났습니다.</p>
+<p>가혹한 승전 조건은 굴욕을 낳고, 굴욕은 복수를 낳습니다. 평화를 만들 때는 이긴 쪽의 정의보다 진 쪽이 살아갈 수 있는 조건을 봐야 합니다. 베르사유의 배상금이 완전히 갚아진 것은 2010년, 전쟁이 끝난 지 92년 뒤였습니다.</p>`,
+    scene:`이것은 평화가 아니다.\n이것은 20년간의 휴전이다.\n— 베르사유 조약을 두고 마셜 포슈가 남긴 말로 전해진다`,
+    lesson:"가혹한 승전 조건은 굴욕을 낳고, 굴욕은 복수를 낳는다. 평화는 이긴 쪽의 정의가 아니라 진 쪽이 살아갈 조건에서 만들어진다.",
+    talk:"베르사유 조약의 배상금은 2010년에야 다 갚아졌습니다. 1차 세계대전이 끝난 지 92년 뒤예요. 전쟁의 청구서는 세대를 넘어갑니다.",
+    tags:["사라예보","베르사유","홀로코스트","원자폭탄"] },
+
+  { id:"wd-coldwar", cat:"world", epoch:"현대", era:"현대",
+    title:"국경선은 누가 그었나, 사이크스-피코",
+    hook:"냉전과 중동 — 100년 전 자로 그은 선이 오늘의 분쟁이 되었다",
+    keywords:"냉전 트루먼 독트린 마셜플랜 NATO 쿠바위기 1962 베를린장벽 1989 소련 해체 1991 사이크스피코 1916 이스라엘 1948 걸프전",
+    body:`<p>1945년 전쟁이 끝나자 미국과 소련이 세계를 나누었습니다. 1947년 트루먼 독트린과 마셜플랜, 1949년 나토와 1955년 바르샤바 조약은 유럽을 두 진영으로 갈랐습니다. 1962년 쿠바 미사일 위기는 인류가 핵전쟁 직전까지 간 순간이었습니다.</p>
+<p>중동의 문제는 더 오래된 선에서 시작되었습니다. 1916년 영국과 프랑스의 외교관 사이크스와 피코는 오스만 제국의 영토를 나누는 비밀 협정을 맺었습니다. 1917년 영국은 밸푸어 선언으로 유대인 국가 건설을 지지했습니다. 두 약속은 서로 충돌했고, 그 땅에 살던 사람들의 뜻은 거의 반영되지 않았습니다.</p>
+<p>1948년 이스라엘이 건국되자 전쟁이 일어났고, 1967년 6일 전쟁과 1973년 석유 파동, 1990년 걸프전, 2003년 이라크 전쟁으로 갈등은 이어졌습니다. 1989년 베를린 장벽이 무너지고 1991년 소련이 해체되며 냉전은 끝났지만, 중동의 국경과 분쟁은 남았습니다.</p>
+<p>오늘의 분쟁 지도를 보면 100년 전 누군가 자로 그은 선이 보입니다. 국경은 자연이 아니라 사람이 그린 것이고, 그 사람은 대개 그 땅에 살지 않았습니다.</p>`,
+    scene:`국경은 자연이 그리지 않았다.\n자와 연필을 든 사람이 그렸고, 그 사람은 대개 그 땅에 살지 않았다.`,
+    lesson:"국경은 자연이 아니라 사람이 그린 것이다. 그 선을 그은 사람이 누구였고 누가 빠졌는지 알면 오늘의 분쟁이 조금 더 보인다.",
+    talk:"중동 국경의 상당 부분은 1916년 영국·프랑스 외교관 두 사람이 지도에 자를 대고 그었습니다. 사이크스와 피코, 두 이름이 지금도 분쟁의 설명이 됩니다.",
+    tags:["냉전","사이크스-피코","베를린 장벽","중동"] }
+  ];
+
+  /* ---------------- helpers ---------------- */
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function stripTags(html){ return String(html||"").replace(/<[^>]*>/g," "); }
+  ARTICLES.forEach(function(a){
+    a._plain = stripTags(a.body).replace(/\s+/g," ");
+    a._search = (a.title+" "+a.hook+" "+a.era+" "+a.epoch+" "+a.keywords+" "+a._plain+" "+a.lesson+" "+a.talk+" "+(a.tags||[]).join(" ")).toLowerCase();
+    a.time = Math.max(3, Math.ceil(a._plain.length / 210)) + "분";
+  });
+
+  var state = { tab:"all", era:"전체", q:"", open:null };
+  var listEl = document.getElementById("list");
+  var chipsEl = document.getElementById("chips");
+  var countEl = document.getElementById("count");
+  var searchEl = document.getElementById("search");
+  var tabsEl = document.getElementById("tabs");
+  var toastEl = document.getElementById("toast");
+  var GRID_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4.2-7 4.2v-16a1 1 0 0 1 1-1z"/></svg>';
+
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 1700);
+  }
+
+  /* ---------------- tabs & chips ---------------- */
+  function renderTabs(){
+    tabsEl.innerHTML = TABS.map(function(t){
+      var n = t.id === "all" ? ARTICLES.length : ARTICLES.filter(function(a){ return a.cat === t.id; }).length;
+      return '<button class="tab" role="tab" type="button" data-tab="'+t.id+'" aria-selected="'+(state.tab===t.id?'true':'false')+'">'+
+             t.label+'<span class="n">'+n+'</span></button>';
+    }).join("");
+  }
+  function renderChips(){
+    chipsEl.innerHTML = ERAS[state.tab].map(function(f){
+      return '<button class="chip" type="button" data-era="'+esc(f)+'" aria-pressed="'+(state.era===f?'true':'false')+'">'+esc(f)+'</button>';
+    }).join("");
+  }
+  tabsEl.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-tab]");
+    if(!btn) return;
+    state.tab = btn.getAttribute("data-tab");
+    state.era = "전체";
+    state.open = null;
+    renderTabs(); renderChips(); renderList();
+    var top = document.getElementById("toolbar").getBoundingClientRect().bottom + window.pageYOffset;
+    if(window.scrollY > top - 60) window.scrollTo({ top: top - 8, behavior:"smooth" });
+  });
+  chipsEl.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-era]");
+    if(!btn) return;
+    state.era = btn.getAttribute("data-era");
+    state.open = null;
+    renderChips(); renderList();
+  });
+
+  /* ---------------- filtering ---------------- */
+  function matched(){
+    var q = state.q.trim().toLowerCase();
+    return ARTICLES.filter(function(a){
+      if(state.tab !== "all" && a.cat !== state.tab) return false;
+      var bucket = state.tab === "all" ? a.epoch : a.era;
+      if(state.era !== "전체" && bucket !== state.era) return false;
+      if(q && a._search.indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+  function barOffset(){
+    var t = document.getElementById("toolbar");
+    return (t ? t.offsetHeight : 0) + 12;
+  }
+
+  /* ---------------- card ---------------- */
+  function cardHTML(a){
+    var on = state.open === a.id;
+    var marked = !!bmSet[a.id];
+    var noteVal = notes[a.id] || "";
+    var badge = "b-" + (BADGE[a.era] || "ancient");
+    return '<article class="card'+(on?' open':'')+'" data-id="'+a.id+'">'+
+      '<div class="card-head">'+
+        '<button class="card-toggle" type="button" aria-expanded="'+(on?'true':'false')+'">'+
+          '<span class="meta"><span class="badge '+badge+'">'+esc(a.era)+' · '+(a.cat==="kr"?"한국사":"세계사")+'</span><span class="time">'+a.time+'</span></span>'+
+          '<h2 class="card-title">'+esc(a.title)+'</h2>'+
+          '<p class="card-hook">'+esc(a.hook)+'</p>'+
+        '</button>'+
+        '<button class="mark'+(marked?' on':'')+'" type="button" data-bm="'+a.id+'" aria-label="북마크" aria-pressed="'+(marked?'true':'false')+'">'+GRID_ICON+'</button>'+
+      '</div>'+
+      '<div class="panel"><div class="panel-inner">'+
+        '<div class="body">'+a.body+'</div>'+
+        '<blockquote class="scene">'+esc(a.scene)+'</blockquote>'+
+        '<div class="ponder"><span class="lab">오늘의 교훈</span><p>'+esc(a.lesson)+'</p></div>'+
+        '<div class="talk"><span class="lab">한 줄로 꺼내는 말</span><p>'+esc(a.talk)+'</p></div>'+
+        '<div class="tags">'+(a.tags||[]).map(function(t){ return '<span>#'+esc(t)+'</span>'; }).join("")+'</div>'+
+        '<div class="note">'+
+          '<label for="note-'+a.id+'">이 이야기에 남기는 메모</label>'+
+          '<textarea id="note-'+a.id+'" data-note="'+a.id+'" rows="2" placeholder="수업에 쓸 장면, 떠오른 질문, 아이에게 해 줄 말">'+esc(noteVal)+'</textarea>'+
+          '<span class="note-state" data-state="'+a.id+'"></span>'+
+        '</div>'+
+        '<div class="card-foot"><button class="close-btn" type="button" data-close="1">접어 두기 ↑</button><span class="time">'+(a.cat==="kr"?"한국사":"세계사")+' · '+esc(a.era)+'</span></div>'+
+      '</div></div>'+
+    '</article>';
+  }
+  function renderList(){
+    var items = matched();
+    countEl.textContent = items.length ? items.length + "편의 역사" : "";
+    if(!items.length){
+      var q = state.q.trim();
+      listEl.innerHTML = '<div class="empty"><b>아직 여기엔 이야기가 없어요</b>'+
+        (q ? '“'+esc(q)+'”에 해당하는 이야기를 찾지 못했어요.<br>다른 낱말로 찾아보실래요?' :
+          '다른 시대를 눌러 보세요.<br>전체 탭에서는 고대부터 현대까지 한 번에 볼 수 있어요.')+'</div>';
+      return;
+    }
+    listEl.innerHTML = items.map(cardHTML).join("");
+  }
+
+  /* ---------------- list interactions ---------------- */
+  listEl.addEventListener("click", function(e){
+    var bmBtn = e.target.closest("[data-bm]");
+    if(bmBtn){
+      e.preventDefault();
+      var id = bmBtn.getAttribute("data-bm");
+      if(bmSet[id]) delete bmSet[id]; else bmSet[id] = true;
+      write("bookmarks", Object.keys(bmSet));
+      bmBtn.classList.toggle("on", !!bmSet[id]);
+      bmBtn.setAttribute("aria-pressed", bmSet[id] ? "true" : "false");
+      toast(bmSet[id] ? "책갈피에 꽂아 두었어요" : "책갈피에서 뺐어요");
+      return;
+    }
+    var closeBtn = e.target.closest("[data-close]");
+    if(closeBtn){
+      var c0 = closeBtn.closest(".card");
+      c0.classList.remove("open");
+      var t0 = c0.querySelector(".card-toggle");
+      if(t0) t0.setAttribute("aria-expanded","false");
+      state.open = null;
+      return;
+    }
+    var toggle = e.target.closest(".card-toggle");
+    if(toggle){
+      var card = toggle.closest(".card");
+      var wasOpen = card.classList.contains("open");
+      Array.prototype.forEach.call(listEl.querySelectorAll(".card.open"), function(c){
+        c.classList.remove("open");
+        var t = c.querySelector(".card-toggle");
+        if(t) t.setAttribute("aria-expanded","false");
+      });
+      if(!wasOpen){
+        card.classList.add("open");
+        toggle.setAttribute("aria-expanded","true");
+        state.open = card.getAttribute("data-id");
+        setTimeout(function(){
+          var r = card.getBoundingClientRect();
+          if(r.top < barOffset() || r.top > window.innerHeight - 160){
+            window.scrollTo({ top: window.pageYOffset + r.top - barOffset(), behavior:"smooth" });
+          }
+        }, 420);
+      } else {
+        state.open = null;
+      }
+    }
+  });
+
+  var noteTimers = {};
+  listEl.addEventListener("input", function(e){
+    var ta = e.target.closest("[data-note]");
+    if(!ta) return;
+    var id = ta.getAttribute("data-note");
+    var val = ta.value;
+    clearTimeout(noteTimers[id]);
+    noteTimers[id] = setTimeout(function(){
+      if(val.trim()) notes[id] = val.trim(); else delete notes[id];
+      write("notes", notes);
+      var s = listEl.querySelector('[data-state="'+id+'"]');
+      if(s){ s.textContent = "저장했어요"; s.classList.add("on");
+        clearTimeout(s._t);
+        s._t = setTimeout(function(){ s.classList.remove("on"); }, 1500); }
+    }, 450);
+  });
+
+  searchEl.addEventListener("input", function(){
+    state.q = searchEl.value;
+    state.open = null;
+    renderList();
+  });
+
+  function focusCard(id, keepScroll){
+    var a = ARTICLES.filter(function(x){ return x.id === id; })[0];
+    if(!a) return;
+    state.tab = a.cat;
+    state.era = "전체";
+    state.q = ""; searchEl.value = "";
+    state.open = id;
+    renderTabs(); renderChips(); renderList();
+    if(keepScroll) return;
+    setTimeout(function(){
+      var card = listEl.querySelector('.card[data-id="'+id+'"]');
+      if(!card) return;
+      var top = card.getBoundingClientRect().top + window.pageYOffset - barOffset();
+      window.scrollTo({ top: Math.max(top, 0), behavior:"smooth" });
+    }, 60);
+  }
+
+  /* ---------------- today's scene ---------------- */
+  var todayId = null;
+  function dayIndex(){
+    var now = new Date();
+    var start = new Date(now.getFullYear(),0,1);
+    return Math.floor((now - start) / 86400000);
+  }
+  function renderToday(id){
+    var a = id ? ARTICLES.filter(function(x){ return x.id === id; })[0] : ARTICLES[dayIndex() % ARTICLES.length];
+    if(!a) a = ARTICLES[0];
+    todayId = a.id;
+    var scene = a.scene.split("\n")[0];
+    document.getElementById("todayQuote").innerHTML = '<span class="qmark">“</span>'+esc(scene)+'<span class="qmark">”</span>';
+    document.getElementById("todaySrc").textContent = a.title + " · " + (a.cat==="kr"?"한국사":"세계사");
+  }
+  document.getElementById("pickBtn").addEventListener("click", function(){
+    var pick;
+    do { pick = ARTICLES[Math.floor(Math.random()*ARTICLES.length)]; } while(ARTICLES.length > 1 && pick.id === todayId);
+    renderToday(pick.id);
+    toast("다른 장면을 골랐어요");
+  });
+  document.getElementById("todayLink").addEventListener("click", function(){
+    if(todayId) focusCard(todayId);
+  });
+
+  /* ---------------- init ---------------- */
+  renderTabs();
+  renderChips();
+  renderList();
+  renderToday();
+})();
+</script>
+</body>
+</html>
