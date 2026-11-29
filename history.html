@@ -785,7 +785,9 @@
     var a = id ? ARTICLES.filter(function(x){ return x.id === id; })[0] : ARTICLES[dayIndex() % ARTICLES.length];
     if(!a) a = ARTICLES[0];
     todayId = a.id;
-    var scene = a.scene.split("\n")[0];
+    var lines = a.scene.split("\n");
+    if(lines.length > 1 && /^\s*—/.test(lines[lines.length-1])) lines.pop();
+    var scene = lines.join("\n");
     document.getElementById("todayQuote").innerHTML = '<span class="qmark">“</span>'+esc(scene)+'<span class="qmark">”</span>';
     document.getElementById("todaySrc").textContent = a.title + " · " + (a.cat==="kr"?"한국사":"세계사");
   }
