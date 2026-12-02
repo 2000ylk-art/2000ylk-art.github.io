@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F3">
+<title>나의 인물 사전 · 이름 뒤의 사람들</title>
+<meta name="description" content="경제·과학·철학·예술·역사, 이름은 알지만 설명하기 어려운 사람들을 한 사람씩 읽는 인물 사전입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F3;
+    --paper-2:#F3EFE5;
+    --paper-3:#EDE7D9;
+    --card:#FFFDF8;
+    --ink:#2B2721;
+    --ink-2:#544D42;
+    --ink-3:#7A7264;
+    --line:#E2DAC9;
+    --line-2:#EDE7DB;
+    --olive:#54664A;
+    --clay:#9E6647;
+    --plum:#77566A;
+    --blue:#4C6270;
+    --gold:#86703A;
+    --serif:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif;
+    --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:400;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(84,102,74,.055), transparent 60%),
+      radial-gradient(90% 50% at 100% 100%, rgba(158,102,71,.045), transparent 65%);
+    z-index:0;
+  }
+  .wrap{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:0 0 60px}
+
+  /* ---------- masthead ---------- */
+  .masthead{padding:40px 22px 0;text-align:center}
+  .mast-label{
+    font-size:10.5px;letter-spacing:.34em;color:var(--ink-3);
+    text-transform:uppercase;margin-bottom:14px;
+  }
+  .masthead h1{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(25px,7.4vw,34px);
+    line-height:1.35;letter-spacing:-.02em;margin:0;
+  }
+  .mast-sub{
+    font-size:13.5px;color:var(--ink-3);font-weight:300;
+    margin:12px 0 0;letter-spacing:.01em;
+  }
+  .mast-rule{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    margin:26px 22px 0;color:var(--line);
+  }
+  .mast-rule::before,.mast-rule::after{content:"";height:1px;flex:1;background:var(--line)}
+  .mast-rule svg{display:block;color:var(--olive);opacity:.75}
+
+  /* ---------- youtube channels ---------- */
+  .ytbar{margin:22px 16px 0}
+  .ytbar-head h2{font-family:var(--serif);font-size:14.5px;font-weight:600;margin:0;color:var(--ink-2);letter-spacing:-.01em}
+  .ytbar-head p{font-size:11.5px;color:var(--ink-3);margin:4px 0 10px;font-weight:300}
+  .yt-scroll{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .yt-scroll::-webkit-scrollbar{display:none}
+  .yt-chip{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;min-width:136px;max-width:172px;padding:9px 12px;
+    background:var(--card);border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink);
+    transition:border-color .18s,background .18s}
+  .yt-chip:hover,.yt-chip:focus-visible{background:var(--paper-2);border-color:var(--paper-3);outline:none}
+  .yt-chip b{font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:4px;letter-spacing:-.01em}
+  .yt-chip span{font-size:10.5px;color:var(--ink-3);line-height:1.5;font-weight:300}
+  .yt-link{display:inline-flex;align-items:center;gap:6px;margin:0 0 20px;padding:8px 13px;border:1px solid var(--line);
+    border-radius:999px;font-size:12px;color:var(--olive);text-decoration:none;background:var(--paper-2);line-height:1.45}
+  .yt-link:hover,.yt-link:focus-visible{background:var(--paper-3);outline:none}
+  @media (min-width:640px){ .ytbar{margin:24px 22px 0} }
+
+  /* ---------- today ---------- */
+  .today{
+    margin:26px 16px 0;padding:22px 20px 18px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:3px;
+    box-shadow:0 1px 0 rgba(43,39,33,.03), 0 10px 26px -22px rgba(43,39,33,.35);
+  }
+  .today-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .today-date{font-size:11.5px;letter-spacing:.16em;color:var(--ink-3)}
+  .ghost{
+    appearance:none;background:none;border:1px solid var(--line);
+    color:var(--ink-2);font-family:var(--sans);font-size:11.5px;
+    letter-spacing:.02em;padding:6px 10px;border-radius:999px;cursor:pointer;
+    transition:background .18s,border-color .18s,color .18s;
+  }
+  .ghost:hover{background:var(--paper-2);border-color:var(--paper-3)}
+  .ghost:active{transform:translateY(1px)}
+  .today-quote{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(17px,4.9vw,19.5px);
+    line-height:1.85;letter-spacing:-.015em;
+    margin:16px 0 4px;color:#332E27;
+    text-wrap:pretty;
+  }
+  .today-quote .qmark{color:var(--gold);opacity:.6;font-size:.85em}
+  .today-src{font-size:12px;color:var(--ink-3);margin:0 0 18px}
+  .today-link{
+    -webkit-appearance:none;appearance:none;background:none;border:0;padding:0;
+    margin:-10px 0 16px;font-family:var(--sans);font-size:12px;line-height:1.6;
+    color:var(--olive);cursor:pointer;border-bottom:1px solid rgba(84,102,74,.32);
+  }
+  .today-link:hover{color:var(--ink)}
+  .today-link[hidden]{display:none}
+  .today-write{border-top:1px solid var(--line-2);padding-top:14px}
+  .today-write label{display:block;font-size:11px;letter-spacing:.14em;color:var(--ink-3);margin-bottom:8px}
+  .write-row{display:flex;gap:8px;align-items:stretch}
+  .write-row input{
+    flex:1;min-width:0;font-family:var(--sans);font-size:14px;color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);border-radius:2px;
+    padding:10px 11px;line-height:1.5;
+  }
+  .write-row input::placeholder{color:#B0A695}
+  .write-row input:focus{outline:none;border-color:var(--olive);background:#fff}
+  .write-row button{
+    appearance:none;border:1px solid var(--olive);background:var(--olive);color:#FBF9F3;
+    font-family:var(--sans);font-size:12.5px;letter-spacing:.04em;
+    padding:0 15px;border-radius:2px;cursor:pointer;transition:opacity .18s;
+  }
+  .write-row button:hover{opacity:.9}
+  .save-hint{font-size:11.5px;color:var(--olive);margin:8px 0 0;min-height:16px;opacity:0;transition:opacity .3s}
+  .save-hint.on{opacity:1}
+  .daily-list{list-style:none;margin:6px 0 0;padding:0}
+  .daily-list li{
+    display:flex;gap:10px;align-items:flex-start;
+    padding:9px 0;border-top:1px dashed var(--line-2);
+    font-size:13px;color:var(--ink-2);line-height:1.65;
+  }
+  .daily-list li .d{color:var(--ink-3);font-size:11px;flex:none;padding-top:2px;letter-spacing:.02em}
+  .daily-list li .t{flex:1;word-break:break-word}
+  .daily-list li .x{
+    appearance:none;background:none;border:0;color:#BDB3A2;font-size:15px;
+    cursor:pointer;padding:0 2px;line-height:1;flex:none;
+  }
+  .daily-list li .x:hover{color:var(--clay)}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:20;
+    margin-top:26px;padding:8px 0 6px;
+    background:rgba(250,248,243,.93);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-2);
+  }
+  .search-wrap{position:relative;margin:0 16px 8px}
+  .search-wrap svg{
+    position:absolute;left:11px;top:50%;transform:translateY(-50%);
+    color:var(--ink-3);pointer-events:none;
+  }
+  #search{
+    width:100%;font-family:var(--sans);font-size:14px;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:2px;
+    padding:8px 12px 8px 34px;line-height:1.4;
+    -webkit-appearance:none;appearance:none;
+  }
+  #search::placeholder{color:#AFA695}
+  #search:focus{outline:none;border-color:var(--olive)}
+  .chips{
+    display:flex;gap:7px;overflow-x:auto;padding:1px 16px 3px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    appearance:none;flex:none;cursor:pointer;
+    font-family:var(--sans);font-size:12.5px;letter-spacing:.01em;
+    color:var(--ink-2);background:transparent;
+    border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;line-height:1.35;white-space:nowrap;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .chip:hover{border-color:var(--paper-3);background:var(--paper-2)}
+  .chip[aria-pressed="true"]{
+    background:var(--olive);border-color:var(--olive);color:#FAF8F3;
+  }
+  .chip .n{font-size:10.5px;opacity:.65;margin-left:4px}
+
+  /* ---------- list ---------- */
+  .result-count{
+    font-size:11.5px;letter-spacing:.1em;color:var(--ink-3);
+    padding:26px 22px 10px;margin:0;
+  }
+  #list{padding:0 16px}
+  .card{border-top:1px solid var(--line-2)}
+  .card:first-child{border-top:0}
+  .card-head{display:flex;align-items:flex-start;gap:4px}
+  .card-toggle{
+    appearance:none;background:none;border:0;padding:18px 0 18px;margin:0;
+    text-align:left;flex:1;min-width:0;cursor:pointer;font-family:inherit;color:inherit;
+  }
+  .card-toggle:focus-visible{outline:2px solid var(--olive);outline-offset:-2px}
+  .meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+  .badge{
+    font-size:10px;letter-spacing:.09em;font-weight:500;
+    padding:3px 7px;border-radius:2px;line-height:1.4;
+  }
+  .b-philosophy{color:#4C5F43;background:#EDF0E6}
+  .b-invest{color:#8A5A3E;background:#F6EDE4}
+  .b-science{color:#3F6B6B;background:#E8F1F0}
+  .b-artlit{color:#8A4B5E;background:#F7EBEF}
+  .b-history{color:#7A6633;background:#F4EFDF}
+  .life{font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+  .read{font-size:11px;color:var(--ink-3);letter-spacing:.02em;margin-left:auto;flex:none}
+  .card-title{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(18px,5.1vw,21px);
+    line-height:1.5;letter-spacing:-.015em;margin:0;color:#302B24;
+    text-wrap:pretty;
+  }
+  .card-title .en{
+    display:inline-block;margin-left:7px;
+    font-family:var(--sans);font-size:11.5px;font-weight:400;
+    letter-spacing:.03em;color:var(--ink-3);vertical-align:2px;
+  }
+  .card-hook{
+    font-size:14px;color:#6B6357;font-weight:400;
+    line-height:1.72;margin:8px 0 0;text-wrap:pretty;
+  }
+  .card-hook .hk{
+    display:inline-block;font-size:9px;letter-spacing:.13em;color:var(--olive);
+    border:1px solid rgba(84,102,74,.28);border-radius:2px;
+    padding:1px 5px;margin-right:6px;vertical-align:1px;line-height:1.6;font-weight:500;
+  }
+  .card.open .card-hook{color:var(--ink-2)}
+  .card-achieve{
+    font-size:13px;color:#5B5448;line-height:1.72;margin:7px 0 0;text-wrap:pretty;
+  }
+  .card-achieve .ak{
+    display:inline-block;font-size:9px;letter-spacing:.12em;color:var(--clay);
+    border:1px solid rgba(158,102,71,.3);border-radius:2px;
+    padding:2px 5px;margin-right:6px;vertical-align:1px;line-height:1.3;font-weight:500;
+  }
+  .card-quote{
+    font-family:var(--serif);font-size:13.5px;color:var(--ink-3);
+    line-height:1.78;margin:7px 0 0;letter-spacing:-.01em;text-wrap:pretty;
+  }
+  .card.open .card-quote{color:var(--ink-2)}
+  .mark{
+    appearance:none;background:none;border:0;cursor:pointer;
+    color:#C3B9A7;padding:18px 2px 0 10px;flex:none;line-height:0;
+    transition:color .18s,transform .18s;
+  }
+  .mark:hover{color:var(--clay)}
+  .mark.on{color:var(--clay)}
+  .mark.on svg{fill:currentColor}
+  .mark:active{transform:scale(.9)}
+
+  .panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.22,.61,.36,1)}
+  .card.open .panel{grid-template-rows:1fr}
+  .panel-inner{overflow:hidden}
+  .body{padding:2px 0 6px}
+  .body p{
+    font-size:16.5px;line-height:1.95;letter-spacing:-.01em;
+    color:#3B352D;margin:0 0 17px;text-wrap:pretty;
+  }
+  .body p:last-child{margin-bottom:0}
+  .body strong{font-weight:500;color:#2A251F;background:linear-gradient(transparent 62%,rgba(134,112,58,.16) 62%)}
+  .body blockquote{
+    margin:24px 0 22px;padding:2px 0 2px 15px;
+    border-left:2px solid var(--paper-3);
+    font-family:var(--serif);font-size:16px;line-height:1.88;
+    color:#4A4238;letter-spacing:-.01em;
+  }
+  .body blockquote .src{display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:8px;letter-spacing:.02em}
+  .ponder{
+    margin:22px 0 14px;padding:14px 15px;
+    background:var(--paper-2);border-radius:2px;
+  }
+  .ponder .lab{
+    display:block;font-size:10px;letter-spacing:.18em;color:var(--olive);
+    margin-bottom:7px;
+  }
+  .ponder p{
+    margin:0;font-size:14px;line-height:1.85;color:#4A4338;font-family:var(--sans);
+  }
+  .taglist{
+    font-size:12px;color:var(--ink-3);line-height:1.9;margin:0 0 18px;
+    letter-spacing:.01em;
+  }
+  .taglist b{
+    font-weight:500;font-size:10px;letter-spacing:.16em;color:var(--olive);
+    margin-right:7px;
+  }
+  .note{border-top:1px dashed var(--line);margin-top:6px;padding-top:14px}
+  .note label{display:block;font-size:10px;letter-spacing:.16em;color:var(--ink-3);margin-bottom:7px}
+  .note textarea{
+    width:100%;font-family:var(--sans);font-size:14px;line-height:1.7;color:var(--ink);
+    background:var(--card);border:1px solid var(--line-2);border-radius:2px;
+    padding:10px 11px;resize:vertical;min-height:62px;
+  }
+  .note textarea::placeholder{color:#B4AA99}
+  .note textarea:focus{outline:none;border-color:var(--olive);background:#fff}
+  .note-state{display:block;font-size:11px;color:var(--olive);margin-top:6px;min-height:14px;opacity:0;transition:opacity .3s}
+  .note-state.on{opacity:1}
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 0 22px;margin-top:2px;
+  }
+  .card.open .card-foot{padding-bottom:26px}
+  .close-btn{
+    appearance:none;background:none;border:0;cursor:pointer;
+    font-family:var(--sans);font-size:11.5px;color:var(--ink-3);letter-spacing:.04em;
+    padding:0;
+  }
+  .close-btn:hover{color:var(--olive)}
+
+  .empty{
+    padding:60px 20px;text-align:center;color:var(--ink-3);
+    font-size:13.5px;line-height:1.9;
+  }
+  .empty b{display:block;font-family:var(--serif);font-size:16px;color:var(--ink-2);font-weight:500;margin-bottom:6px}
+
+  /* ---------- footer ---------- */
+  .foot{
+    margin:46px 22px 0;padding-top:22px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--ink-3);line-height:1.85;text-align:center;
+  }
+  .foot .sig{font-family:var(--serif);font-size:13.5px;color:var(--ink-2);letter-spacing:.02em}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+    background:#332E27;color:#F7F3EA;font-size:12.5px;
+    padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .3s,transform .3s;z-index:60;white-space:nowrap;
+  }
+  .toast.on{opacity:.96;transform:translate(-50%,0)}
+
+  /* ---------- highlights ---------- */
+  .tool-row{display:flex;align-items:center;gap:6px;margin:0 16px 8px}
+  .tool-btn{
+    appearance:none;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;
+    font-family:var(--sans);font-size:11.5px;color:var(--ink-2);
+    padding:5px 11px;line-height:1.45;cursor:pointer;letter-spacing:.01em;
+    transition:background .18s,border-color .18s,color .18s;
+  }
+  .tool-btn:hover{background:var(--paper-3)}
+  .tool-btn:active{transform:translateY(1px)}
+  .tool-btn[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:#FAF8F3}
+  .tool-btn .n{font-size:10px;opacity:.7;margin-left:3px}
+  .hl-tip{
+    font-size:11.5px;color:var(--ink-3);line-height:1.7;
+    margin:-4px 22px 12px;padding:0;
+  }
+
+  .body p, .body blockquote{position:relative}
+  body.hl-mode .body p,body.hl-mode .body blockquote{cursor:pointer}
+  body.hl-mode .body p:hover,body.hl-mode .body blockquote:hover{background:rgba(84,102,74,.05)}
+  .body mark.hl{
+    background:linear-gradient(transparent 52%,rgba(216,189,101,.52) 52%);
+    color:inherit;padding:0 1px;border-radius:1px;cursor:pointer;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  }
+  .body mark.hl:hover{background:linear-gradient(transparent 52%,rgba(216,189,101,.74) 52%)}
+
+  .hlbar{
+    position:fixed;left:50%;bottom:16px;transform:translate(-50%,16px);
+    display:flex;align-items:center;gap:8px;
+    padding:7px 8px 7px 14px;max-width:calc(100vw - 24px);
+    background:#332E27;color:#F7F3EA;border-radius:999px;
+    box-shadow:0 12px 30px -12px rgba(43,39,33,.62);
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70;
+  }
+  .hlbar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .hlbar .sel-prev{
+    font-size:11.5px;color:#CFC7B8;max-width:132px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .hlbar button{
+    appearance:none;border:0;border-radius:999px;cursor:pointer;
+    font-family:var(--sans);font-size:12.5px;line-height:1.2;padding:7px 13px;white-space:nowrap;
+  }
+  .hlbar .do{background:#D8BD65;color:#33291A;font-weight:500}
+  .hlbar .no{background:transparent;color:#BDB3A2;font-size:14px;padding:6px 8px}
+  .hlbar .no:hover{color:#F7F3EA}
+
+  .hlpop{
+    position:fixed;z-index:75;transform:translate(-50%,-100%);
+    display:flex;gap:2px;padding:5px;background:#332E27;border-radius:8px;
+    box-shadow:0 10px 24px -10px rgba(43,39,33,.6);
+    opacity:0;pointer-events:none;transition:opacity .15s;
+  }
+  .hlpop.on{opacity:1;pointer-events:auto}
+  .hlpop button{
+    appearance:none;border:0;background:transparent;color:#F0E9DC;
+    font-family:var(--sans);font-size:12px;padding:5px 10px;border-radius:5px;cursor:pointer;white-space:nowrap;
+  }
+  .hlpop button:hover{background:rgba(255,255,255,.1)}
+  .hlpop button.del{color:#E8C3A8}
+
+  .hlview{padding:4px 0 4px}
+  .hl-card{padding:16px 0 18px;border-bottom:1px solid var(--line-2)}
+  .hl-card:first-child{border-top:0}
+  .hl-meta{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+  .hl-src{
+    font-size:12.5px;color:var(--ink-2);line-height:1.55;letter-spacing:-.01em;
+    font-family:var(--serif);font-weight:500;
+  }
+  .hl-quote{
+    margin:0;padding:1px 0 1px 13px;border-left:2px solid #D8BD65;
+    font-family:var(--serif);font-size:16px;line-height:1.9;color:#3B352D;
+    letter-spacing:-.012em;text-wrap:pretty;
+  }
+  .hl-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding-left:15px}
+  .hl-card-foot .d{font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+  .hl-card-foot .acts{display:flex;align-items:center;gap:13px}
+  .hl-card-foot button{
+    appearance:none;background:none;border:0;padding:0;cursor:pointer;
+    font-family:var(--sans);font-size:11.5px;color:var(--ink-3);letter-spacing:.02em;
+  }
+  .hl-card-foot button.go{color:var(--olive)}
+  .hl-card-foot button:hover{text-decoration:underline}
+
+  @media (min-width:640px){
+    .tool-row{margin:0 22px 10px}
+    .hl-quote{font-size:16.5px}
+    .today{margin:30px 22px 0;padding:26px 26px 20px}
+    #list{padding:0 22px}
+    .body p{font-size:17px}
+    .body blockquote{font-size:16.5px}
+    .card-hook{font-size:14.5px}
+    .chips{padding-left:22px;padding-right:22px;flex-wrap:wrap}
+    .search-wrap{margin:0 22px 10px}
+  }
+  @media (max-width:639px){
+    .chips{gap:6px;padding-right:20px;scroll-behavior:smooth}
+    .chip{font-size:12px;padding:5px 10px}
+    .read{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="mast-label">경제 · 과학 · 철학 · 예술 · 역사</div>
+    <h1>나의 인물 사전</h1>
+    <p class="mast-sub">이름은 알지만 설명하기 어려운 사람들, 한 사람씩 곁에 두고 읽기</p>
+  </header>
+  <div class="mast-rule" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c0-8 6-14 16-16 0 10-6 16-16 16z"/><path d="M4 20c4-4 7-6 11-8"/></svg>
+  </div>
+
+  <section class="ytbar" aria-labelledby="ytTitle">
+    <div class="ytbar-head">
+      <h2 id="ytTitle">📺 사람을 더 깊이 보는 지식채널</h2>
+      <p>한 사람을 읽고 나서 이어 보기 좋은 곳들 · 옆으로 넘겨 보세요</p>
+    </div>
+    <div class="yt-scroll" id="ytChannels"></div>
+  </section>
+
+  <section class="today" aria-labelledby="todayLabel">
+    <div class="today-head">
+      <span class="today-date" id="todayLabel">오늘의 인물</span>
+      <button class="ghost" id="pickBtn" type="button">오늘의 한 사람</button>
+    </div>
+    <blockquote class="today-quote" id="todayQuote"></blockquote>
+    <p class="today-src" id="todaySrc"></p>
+    <button class="today-link" id="todayLink" type="button" hidden>이 사람 이어 읽기 →</button>
+    <div class="today-write">
+      <label for="dailyNote">오늘의 한 줄 기록</label>
+      <div class="write-row">
+        <input id="dailyNote" type="text" maxlength="120" placeholder="이 문장에 비추어 떠오른 생각 한 줄" autocomplete="off">
+        <button id="dailySave" type="button">남기기</button>
+      </div>
+      <p class="save-hint" id="dailyHint"></p>
+      <ul class="daily-list" id="dailyList"></ul>
+    </div>
+  </section>
+
+  <div class="toolbar" id="toolbar">
+    <div class="tool-row">
+      <button class="tool-btn" id="hlModeBtn" type="button" aria-pressed="false">🖍️ 밑줄 모드</button>
+      <button class="tool-btn" id="hlAllBtn" type="button" aria-pressed="false">밑줄 모음<span class="n" id="hlCount">0</span></button>
+    </div>
+    <div class="search-wrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="search" type="search" placeholder="이름이나 기억에 남는 문장으로 찾기" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="분류 필터"></div>
+  </div>
+
+  <p class="result-count" id="count"></p>
+  <p class="hl-tip" id="hlTip" hidden>🖍️ 마음에 드는 문장을 드래그(휴대폰은 길게 누르기)하면 밑줄을 그을 수 있어요. ‘밑줄 모드’를 켜면 탭 한 번으로도 그어집니다.</p>
+  <main id="list"></main>
+
+  <footer class="foot">
+    <p class="sig">이름 하나로 누군가를 설명할 수 있게 되는 것, 그것이 읽기의 작은 힘입니다.</p>
+    <p>북마크·한 줄 기록·밑줄은 이 기기에만 저장됩니다.<br>사람을 읽는 일은 서두르지 않아도 됩니다.</p>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="hlbar" id="hlBar" role="dialog" aria-label="밑줄 긋기">
+  <span class="sel-prev" id="hlPrev"></span>
+  <button class="do" id="hlMake" type="button">🖍️ 밑줄 긋기</button>
+  <button class="no" id="hlNo" type="button" aria-label="닫기">✕</button>
+</div>
+<div class="hlpop" id="hlPop">
+  <button class="del" type="button" data-hlx="del">밑줄 지우기</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- storage (file:// 안전) ---------------- */
+  var LS = null;
+  try {
+    window.localStorage.setItem("__lg_probe__","1");
+    window.localStorage.removeItem("__lg_probe__");
+    LS = window.localStorage;
+  } catch(e){ LS = null; }
+  var MEM = {};
+  var PREFIX = "lgPeople.v1.";
+  function read(key, fallback){
+    try{
+      var raw = LS ? LS.getItem(PREFIX+key) : (MEM[key] === undefined ? null : MEM[key]);
+      if(raw === null || raw === undefined) return fallback;
+      return JSON.parse(raw);
+    }catch(e){ return fallback; }
+  }
+  function write(key, value){
+    var raw = JSON.stringify(value);
+    try{ if(LS) LS.setItem(PREFIX+key, raw); else MEM[key] = raw; }catch(e){}
+  }
+
+  /* ---------------- categories ---------------- */
+  var CATS = [
+    { id:"all",        label:"전체" },
+    { id:"invest",     label:"경제·투자" },
+    { id:"science",    label:"과학·기술" },
+    { id:"philosophy", label:"철학·사상" },
+    { id:"artlit",     label:"예술·문학" },
+    { id:"history",    label:"역사·인물" }
+  ];
+
+  /* ---------------- youtube channels ---------------- */
+  var CHANNELS = [
+    { name:"지식인사이드", url:"https://www.youtube.com/channel/UCA_hgsFzmynpv1zkvA5A7jA", desc:"각 분야 전문가를 한 시간씩 인터뷰" },
+    { name:"보다 BODA", url:"https://www.youtube.com/channel/UCoCvTlU0KpNYwnMIgs7MPrA", desc:"석학들이 둘러앉는 지식 수다" },
+    { name:"민음사TV", url:"https://www.youtube.com/@minumsatv", desc:"작가와 편집자가 말하는 책과 사람" },
+    { name:"셜록현준", url:"https://www.youtube.com/@sherlock_hj", desc:"건축가 유현준이 공간으로 읽는 도시" },
+    { name:"슈카월드", url:"https://www.youtube.com/@syukaworld", desc:"돈과 경제를 웃으며 이해하는 법" },
+    { name:"안될과학", url:"https://www.youtube.com/@unrealscience", desc:"박사들이 만드는 본격 과학 채널" },
+    { name:"조승연의 탐구생활", url:"https://www.youtube.com/@tamgu", desc:"언어·미술·역사를 가로지르는 공부" },
+    { name:"최재천의 아마존", url:"https://www.youtube.com/@choemazon", desc:"생물학자 최재천의 자연과 인간 이야기" },
+    { name:"14F 일사에프", url:"https://www.youtube.com/@14fmbc", desc:"MBC 기자들이 만드는 짧고 똑똑한 뉴스" },
+    { name:"국립중앙박물관", url:"https://www.youtube.com/@nationalmuseumofkorea", desc:"유물과 전시로 보는 우리 역사" }
+  ];
+  function renderChannels(){
+    var box = document.getElementById("ytChannels");
+    if(!box) return;
+    box.innerHTML = CHANNELS.map(function(c){
+      return '<a class="yt-chip" href="'+c.url+'" target="_blank" rel="noopener noreferrer">'+
+        '<b>▶ '+esc(c.name)+'</b><span>'+esc(c.desc)+'</span></a>';
+    }).join("");
+  }
+
+  /* ---------------- people ---------------- */
+  var PEOPLE = [
+{
+"id": "buffett",
+"cat": "invest",
+"name": "워런 버핏",
+"en": "Warren Buffett",
+"life": "1930–2026",
+"nation": "미국",
+"field": "투자",
+"hook": "싼 가격에 좋은 기업을 사서, 아주 오래 들고 있는 사람",
+"achieve": "가치투자를 60년 실적으로 증명해, '기업을 사는 투자'라는 기준을 세웠다.",
+"keywords": "가치투자 복리 버크셔 해서웨이 코카콜라 애플 안전마진 능력의 범위 그레이엄 오마하의 현인 별세",
+"tags": "가치투자 · 안전마진 · 복리 · 버크셔 해서웨이 · 능력의 범위",
+"body": "<p>2026년 12월 1일(현지시간), 워런 버핏이 96세로 세상을 떠났다. 버크셔 해서웨이의 발표는 짧았고, 다음 날 아침 한국의 신문과 방송은 '오마하의 현인'이라는 별명을 나란히 실었다. 이름은 누구나 알지만, 막상 \"이 사람이 뭘 했는데?\"라고 물으면 말이 막힌다. 한 문장으로 줄이면 이렇다. <strong>싼 가격에 좋은 기업을 사서, 아주 오래 들고 있는 사람.</strong></p>\n<p>1930년 미국 네브래스카주 오마하에서 태어났다. 아버지는 주식 중개인이자 정치인이었다. 열한 살에 처음 주식을 샀고, 열세 살에 세금 신고를 했다. 돈에 대한 감각이 일찍 열린 아이였지만, 결정적인 것은 컬럼비아 대학에서 만난 스승 벤저민 그레이엄이었다. 그레이엄은 시장을 매일 가격을 제시하는 '미스터 마켓'이라고 불렀다. 그가 부르는 가격과 기업의 실제 가치는 다를 수 있다는 것, 그래서 그 차이만큼 안전하게 살 수 있다는 것. 버핏이 평생 쓴 무기는 그 차이, 곧 <strong>안전마진</strong>이었다.</p>\n<p>1965년, 그는 망해 가던 직물회사 버크셔 해서웨이를 장악했다. 직물업은 오래 버티지 못했지만, 그 회사를 그릇 삼아 보험·철도·에너지·제조를 거느린 지주회사로 키웠다. 2026년 버크셔의 시가총액은 1조 달러를 넘었다. 1965년부터 60년 가까이 그의 연평균 수익률은 20퍼센트 안팎이었고, 같은 기간 미국 대표 지수인 S&amp;P500은 10퍼센트 남짓이었다. 두 배의 차이가 60년 쌓이면 1,000배가 넘는 차이가 된다. 그가 강조한 것은 언제나 복리였다.</p>\n<p>대표적인 결정이 둘 있다. 1988년 코카콜라를 10억 달러어치 샀고 지금도 보유한다. 사람이 목마르면 콜라를 마시고, 그 브랜드가 백 년을 갈 것이라는 확신이 있었다. 2016년에는 애플을 사기 시작해 한때 보유 종목의 절반 가까이를 차지했고, 2024년에는 일부를 팔았다. 코카콜라와 애플의 공통점은 그가 직접 마시고 쓰는 제품이라는 것이다. 이해하지 못하는 사업에는 손대지 않는다는 원칙, 이른바 <strong>능력의 범위</strong>다.</p>\n<p>원칙은 세 줄로 요약된다. 좋은 기업을, 합리적인 가격에, 오래. \"10년 보유할 자신이 없으면 10분도 보유하지 마라\"는 말은 이 원칙의 다른 표현이다. 주식은 시세표의 숫자가 아니라 회사의 일부다. 그래서 그는 시장이 공포에 빠질 때 사고, 모두가 열광할 때 현금을 쥔다. \"남들이 탐욕스러울 때 두려워하고, 남들이 두려워할 때 탐욕스러워야 한다\"는 말도 여기서 나왔다.</p>\n<p>2025년 말 CEO 자리를 그레그 에이블에게 넘겼고, 2026년 9월에는 이사회 의장직도 내려놓고 명예회장으로 물러났다. 그리고 12월 1일, 96세로 평화롭게 세상을 떠났다. 2006년 재산의 99퍼센트를 사회에 환원하겠다고 약속했고, 빌 게이츠와 함께 기부 서약 캠페인을 만들었다. \"부는 사회가 맡긴 것\"이라는 문장이 그의 유언처럼 남았다.</p>\n<p>그가 떠난 뒤 버크셔는 어떻게 될까. 승계는 20년에 걸쳐 준비됐다. 좋은 조직은 한 사람이 없어도 돌아간다. 이것도 그가 남긴 설계의 일부다.</p>\n<p>우리 삶에 옮기면 이렇다. 복리는 돈에만 적용되지 않는다. 매일 조금씩 쌓이는 습관, 오래 가는 관계, 한 번 세운 신뢰가 그렇다. 그리고 가장 어려운 것은 사는 일이 아니라 아무것도 하지 않고 기다리는 일이다. 교실에서 \"10년 뒤에도 남을 것\"을 묻는 질문이 오늘의 진도보다 나은 이유도 여기에 있다.</p>\n<blockquote>가격은 당신이 지불하는 것이고, 가치는 당신이 얻는 것이다.<span class=\"src\">워런 버핏</span></blockquote>",
+"quote": "가격은 당신이 지불하는 것이고, 가치는 당신이 얻는 것이다.",
+"question": "내가 지금 사고 있는 것은 '가격'인가, '가치'인가? 10년 뒤에도 남을 것이라면 지금 무엇을 사겠는가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=tBA2JA8OfJY",
+"youtubeLabel": "EBS 지식채널e · 가치투자의 전설, 워런버핏"
+},
+{
+"id": "munger",
+"cat": "invest",
+"name": "찰리 멍거",
+"en": "Charlie Munger",
+"life": "1924–2023",
+"nation": "미국",
+"field": "투자",
+"hook": "버핏의 생각을 진화시킨, 세상에서 가장 넓게 읽는 투자자",
+"achieve": "다학제적 사고와 역전 사고로 투자 판단의 틀 자체를 넓혔다.",
+"keywords": "찰리 멍거 버크셔 해서웨이 격자 모형 다학제 역전 사고 체크리스트 아웃스탠딩 인버트 평범한 실수",
+"tags": "격자 모형 · 역전 사고 · 다학제 · 체크리스트 · 버크셔 해서웨이",
+"body": "<p>버핏의 오른팔. 1978년부터 2023년까지 버크셔 해서웨이의 부회장이었고, 2023년 11월 28일 99세로 세상을 떠났다. 버핏은 그를 \"내가 아는 가장 똑똑한 사람\"이라고 불렀다. 버핏이 '오마하의 현인'이라면, 멍거는 그 현인에게 생각하는 법을 가르친 사람이다.</p>\n<p>1924년 오마하에서 태어났다. 하버드 로스쿨을 나와 변호사로 일했고, 부동산으로 첫 돈을 벌었다. 1959년 오마하의 한 저녁 식사에서 서른다섯 살의 멍거와 스물아홉 살의 버핏이 처음 만났다. 두 사람은 그날 몇 시간을 이야기했다고 전해진다. 이후 멍거는 버크셔에 합류하며 버핏의 투자 방식을 바꿔 놓았다. 싸구려 회사를 사는 그레이엄식 투자에서, 좋은 회사를 합리적인 가격에 사는 쪽으로.</p>\n<p>그의 무기는 <strong>격자 모형</strong>이다. 물리학의 임계점, 생물학의 진화, 심리학의 인지 편향, 역사의 반복을 하나의 판단 틀 안에 넣는다. 한 학문의 망치로 모든 것을 못으로 보는 것을 가장 경계했다. 경제학자에게는 심리학을, 심리학자에게는 역사를 권했다. 판단이 얕아지는 이유는 대개 아는 것이 적어서가 아니라 한 가지 틀로만 보기 때문이다.</p>\n<p>또 하나는 <strong>역전 사고</strong>다. \"어떻게 성공할까\"보다 \"어떻게 망할까\"를 먼저 묻는다. 수학자 카를 야코비의 말 \"거꾸로, 늘 거꾸로\"를 즐겨 인용했다. 인생을 망치는 방법을 차분히 나열하면, 피해야 할 일이 먼저 보인다. 좋은 결정을 고르는 일보다 나쁜 결정을 지우는 일이 쉽고 확실하다는 것이다.</p>\n<p>\"우리가 오래 우위를 가진 것은 대단히 똑똑해지려 해서가 아니라, 꾸준히 멍청하지 않으려 했기 때문이다.\" 이 문장은 그의 태도를 가장 잘 보여 준다. 그는 결정을 세 바구니에 나눠 담았다. 살 것, 사지 않을 것, 너무 어렵다. 세 번째 바구니를 인정하는 사람만이 첫 번째 바구니를 제대로 채울 수 있다.</p>\n<p>독서광이기도 했다. \"내가 아는 지혜로운 사람들 중에 하루 종일 책을 읽지 않는 사람은 없다. 단 한 명도.\" 그는 책을 지식의 창고가 아니라 판단의 재료로 읽었다.</p>\n<p>우리에게 남긴 것은 투자 기법보다 <strong>판단의 습관</strong>이다. 시험 전 오답 노트, 큰 결정 앞의 체크리스트, \"내가 틀릴 수 있는 이유 세 가지\"를 적어 보는 일. 판단의 질은 목록의 질에서 온다.</p>\n<blockquote>거꾸로 생각하라. 늘 거꾸로.<span class=\"src\">찰리 멍거가 즐겨 인용한 카를 야코비의 말</span></blockquote>",
+"quote": "거꾸로 생각하라. 늘 거꾸로.",
+"question": "내가 망하려면 어떻게 해야 할까? 그 목록에서 오늘 피할 수 있는 하나는 무엇인가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=RabgP7HVfM4",
+"youtubeLabel": "메이킹알파 · '찰리 멍거' 일대기"
+},
+{
+"id": "musk",
+"cat": "invest",
+"name": "일론 머스크",
+"en": "Elon Musk",
+"life": "1971~",
+"nation": "남아프리카공화국→미국",
+"field": "기업가",
+"hook": "불가능하다고 여긴 것을 원료부터 다시 계산해 버리는 사람",
+"achieve": "재사용 로켓과 전기차 대중화로 두 산업의 원가 구조를 바꿨다.",
+"keywords": "일론 머스크 테슬라 스페이스X 제1원리 사고 팰컨9 재사용 로켓 페이팔 트위터 X",
+"tags": "제1원리 사고 · 테슬라 · 스페이스X · 재사용 로켓 · 수직 계열화",
+"body": "<p>테슬라, 스페이스X, 그리고 X. 2026년에도 세계 최고 부자의 자리를 두고 다투는 이름이다. 성과와 논란이 같은 몸에 붙어 있어, 그를 칭찬하는 말과 비난하는 말이 모두 사실인 사람이기도 하다.</p>\n<p>1971년 남아프리카 프리토리아에서 태어났다. 어린 시절 책을 읽고 컴퓨터를 만지며 자랐고, 또래에게 맞고 다니는 아이였다. 열일곱에 캐나다로 건너가 펜실베이니아 대학에서 물리와 경제를 공부했다. 1995년 스탠퍼드 대학원에 입학했지만 이틀 만에 그만두고 회사를 차렸다. 그 회사가 1999년에 3억 700만 달러에 팔렸고, 그다음 회사는 페이팔이 되어 2002년 이베이에 15억 달러에 팔렸다.</p>\n<p>그 돈으로 2002년 스페이스X를 세웠다. 2008년, 네 번째 발사. 세 번 실패하고 남은 돈은 마지막 한 번뿐이었다. 그 발사가 궤도에 오르지 못하면 회사는 끝이었다. 로켓은 궤도에 올랐고, NASA의 16억 달러 계약이 뒤따랐다. 2015년에는 팰컨9의 1단 로켓을 지상에 다시 세웠다. 로켓을 한 번 쓰고 버리는 것이 당연하던 시대가 그날로 끝났다.</p>\n<p>테슬라에는 2004년 투자자로 들어가 2008년 CEO가 됐다. 모델S(2012), 모델3(2017)를 거치며 전기차를 부유층의 장난감에서 대중의 차로 옮겼다. 모델3 생산이 밀렸을 때 그는 공장에서 잤고, 그 시기를 '생산 지옥'이라고 불렀다.</p>\n<p>그의 사고법은 <strong>제1원리 사고</strong>로 유명하다. 로켓 값을 원료의 시장 가격으로 계산하면 훨씬 싸게 만들 수 있다는 결론, 배터리 값을 런던금속거래소의 원자재 가격으로 다시 계산한 일화가 대표적이다. \"비싼 것은 재료가 아니라 관행이다.\" 다른 회사가 하는 방식을 유추의 근거로 삼지 않고, 물리 법칙과 원가부터 다시 세운다.</p>\n<p>대가도 분명하다. 과장된 발언, 노동 현장의 논란, SNS에서의 충돌. 2022년에는 트위터를 440억 달러에 사들여 X로 바꿨고, 2025년에는 정부효율부를 맡았다. 그가 옳았던 일과 무모했던 일이 같은 성격에서 나온다는 점이 이 사람을 한 문장으로 설명하기 어렵게 만든다.</p>\n<p>우리에게 남기는 것은 \"불가능하다\"는 말의 정체다. 그것은 대개 \"지금 방식으로는 어렵다\"는 뜻이다. 다만 모든 관행을 무시하는 것과, 관행을 충분히 이해한 뒤 넘어서는 것은 다르다. 앞의 것은 방탕이고 뒤의 것이 혁신이다.</p>\n<blockquote>중요한 일이라면, 성공 확률이 낮더라도 해야 한다.<span class=\"src\">일론 머스크</span></blockquote>",
+"quote": "중요한 일이라면, 성공 확률이 낮더라도 해야 한다.",
+"question": "내가 '원래 그렇다'고 넘긴 것 중, 원료부터 다시 계산해 볼 것은 무엇인가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=BWxYWnwi08o",
+"youtubeLabel": "스노우볼 · 일론 머스크의 제1원리 사고법"
+},
+{
+"id": "jobs",
+"cat": "invest",
+"name": "스티브 잡스",
+"en": "Steve Jobs",
+"life": "1955–2011",
+"nation": "미국",
+"field": "기업가",
+"hook": "기능을 더하는 대신 빼는 결단으로 세상을 바꾼 사람",
+"achieve": "아이폰으로 컴퓨터를 주머니에 넣고, 기능을 빼는 디자인의 기준을 세웠다.",
+"keywords": "스티브 잡스 애플 아이폰 매킨토시 픽사 스탠퍼드 연설 단순함 연결점 취향",
+"tags": "단순함 · 연결점 · 제품 직관 · 애플 · 스탠퍼드 축사",
+"body": "<p>아이폰을 만든 사람. 2011년 10월 5일, 쉰여섯 살에 세상을 떠났다. 지금도 전 세계 교실에서 '혁신'을 설명할 때 가장 먼저 소환되는 이름이다.</p>\n<p>1955년 샌프란시스코에서 태어나 곧바로 입양됐다. 리드 칼리지를 중퇴했지만 완전히 떠나지는 않았고, 청강한 서예 수업에서 글꼴의 아름다움을 배웠다. 그 수업이 훗날 매킨토시의 글꼴이 됐다는 것은 그가 스탠퍼드 연설에서 들려준 유명한 이야기다.</p>\n<p>1976년 스티브 워즈니악과 함께 애플을 세웠다. 1984년 매킨토시를 내놓았고, 이듬해 회사에서 쫓겨났다. 그가 세운 NeXT와 인수한 픽사는 다른 길을 갔다. 픽사는 1995년 『토이스토리』로 컴퓨터 애니메이션의 시대를 열었다. 1997년 애플로 돌아왔을 때 회사는 파산 직전이었다. 그로부터 iMac(1998), 아이팟(2001), 아이폰(2007), 아이패드(2010)가 나왔다.</p>\n<p>2005년 스탠퍼드 졸업 축사에서 그는 \"점들은 미리 연결되지 않는다. 뒤돌아볼 때만 연결된다\"고 말했다. 서예 수업, 중퇴, 쫓겨남은 그 시점에는 실패나 낭비처럼 보였지만 나중에 한 줄로 이어졌다. 이 문장은 진로를 고민하는 학생에게 가장 자주 인용되는 문장이기도 하다.</p>\n<p>그의 디자인 철학은 <strong>단순함</strong>이다. \"단순함은 정교함의 극치\"라는 말처럼, 그는 기능을 더하는 대신 빼는 쪽을 택했다. 아이폰에서 물리 키보드를 없애고 화면 전체를 손가락에 내준 결정이 대표적이다. 디자인은 겉모습이 아니라 작동 방식이라는 생각이었다.</p>\n<p>완벽주의자이자 독선적인 사람이었다. 직원에게 혹독했고, 자신의 판단을 의심하지 않았다. 그를 두려워한 사람과 그를 따르던 사람이 같은 사람들이었다. 그가 만든 팀과 제품은 그 모순 위에 서 있다.</p>\n<p>\"오늘 아침 거울 앞에서 '오늘이 인생의 마지막 날이라면 이 일을 할까' 묻고, 여러 날 '아니오'면 바꿔야 한다.\" 그가 실제로 매일 아침 했다는 이 질문은, 취향이 결국 무엇을 남길지 고르는 일임을 보여 준다.</p>\n<p>우리에게 남긴 것은 정보가 아니라 선택이다. 무엇을 더할지가 아니라 무엇을 빼면 본질이 남는지 묻는 습관. 교실에서도 자료를 더 쌓는 대신 이 수업에서 남길 한 문장을 고르는 편이 낫다.</p>\n<blockquote>당신의 일은 인생의 큰 부분을 차지한다. 만족하려면 사랑한다고 믿는 일을 하라.<span class=\"src\">스티브 잡스, 2005년 스탠퍼드 졸업 축사</span></blockquote>",
+"quote": "당신의 일은 인생의 큰 부분을 차지한다. 만족하려면 사랑한다고 믿는 일을 하라.",
+"question": "오늘이 마지막 날이라면, 나는 오늘 하루를 그대로 살겠는가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=a38EoSger8c",
+"youtubeLabel": "스티브 잡스 · 스탠퍼드 연설 풀 버전 (번역)"
+},
+{
+"id": "smith",
+"cat": "invest",
+"name": "애덤 스미스",
+"en": "Adam Smith",
+"life": "1723–1790",
+"nation": "스코틀랜드",
+"field": "경제학",
+"hook": "사람의 이기심이 어떻게 사회를 굴러가게 하는지 설명한 도덕철학자",
+"achieve": "분업과 시장의 원리를 정리해 경제학을 독립된 학문으로 세웠다.",
+"keywords": "애덤 스미스 국부론 보이지 않는 손 분업 핀 공장 도덕감정론 자유무역 공공사업",
+"tags": "보이지 않는 손 · 분업 · 국부론 · 도덕감정론 · 시장과 제도",
+"body": "<p>'보이지 않는 손' 하면 떠오르는 이름. 『국부론』은 1776년에 나왔는데, 같은 해에 미국 독립선언이 있었다. 세계 질서가 바뀌던 해에, 부가 어디서 오는지를 묻는 책이 함께 나온 셈이다.</p>\n<p>1723년 스코틀랜드 커콜디에서 태어났다. 글래스고 대학에서 도덕철학을 가르쳤고, 1759년 『도덕감정론』을 냈다. 사람은 이기적이지만 다른 사람의 감정에 공감하는 존재라는 것, 타인의 눈에 비친 자신을 상상하며 살아가는 존재라는 것이 이 책의 출발점이다. 경제학 책이 아니라 도덕철학 책을 먼저 쓴 사람이라고 기억해 두면 그의 사상이 훨씬 입체적으로 보인다.</p>\n<p>『국부론』의 유명한 장면은 핀 공장이다. 한 사람이 핀을 처음부터 끝까지 만들면 하루에 스무 개도 어렵다. 그런데 열 사람이 각각 과정을 하나씩 맡아 나누면 하루에 4,800개를 만든다. <strong>분업</strong>이 부의 원천이라는 것. 이 단순한 관찰이 산업혁명의 교과서가 됐다.</p>\n<p>\"우리가 저녁을 먹을 수 있는 것은 정육점 주인, 양조업자, 빵집 주인의 자비심 때문이 아니라 그들이 자기 이익을 생각하기 때문이다.\" 이 문장은 이기심을 찬양하는 말로 자주 오해된다. 정확히는, 각자가 자기 일을 잘하면 그 결과로 사회가 돌아간다는 관찰이다. 빵집 주인은 빵을 잘 만들어 팔고, 나는 내 일을 해서 돈을 번다. 선의가 아니라 신뢰와 교환이 사회를 굴린다.</p>\n<p>그러나 스미스는 정부를 없애라고 하지 않았다. 국방, 사법, 도로와 교육 같은 공공사업은 정부의 일이라고 분명히 썼다. 시장이 닿지 않는 곳을 아는 것, 그래서 그곳을 국가가 맡아야 한다고 본 것이 그의 균형감각이다.</p>\n<p>『도덕감정론』과 『국부론』은 서로 모순되지 않는다. 공감하는 인간이 시장에서도 산다. 2008년 금융위기 뒤에 '스미스 다시 읽기'가 나온 이유도 여기에 있다. 이기심을 방치하면 신뢰가 무너지고, 신뢰가 무너지면 시장도 무너진다.</p>\n<p>우리에게 남긴 것은 두 가지다. 가격은 신호라는 것, 그러나 시장이 모든 것을 해결하지는 않는다는 것. 좋은 제도의 설계가 사람의 마음보다 오래 간다.</p>\n<blockquote>우리가 저녁을 먹을 수 있는 것은 정육점 주인과 빵집 주인의 자비심 때문이 아니라, 그들이 자기 이익을 생각하기 때문이다.<span class=\"src\">애덤 스미스, 『국부론』</span></blockquote>",
+"quote": "우리가 저녁을 먹을 수 있는 것은 정육점 주인과 빵집 주인의 자비심 때문이 아니라, 그들이 자기 이익을 생각하기 때문이다.",
+"question": "우리 반, 우리 집의 '보이지 않는 손'은 무엇이고, 그 손이 닿지 않는 곳은 어디인가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=xVvsh-6K1So",
+"youtubeLabel": "이데일리TV · 세상을 움직이는 5명의 경제학자, 애덤 스미스"
+},
+{
+"id": "keynes",
+"cat": "invest",
+"name": "존 메이너드 케인스",
+"en": "John Maynard Keynes",
+"life": "1883–1946",
+"nation": "영국",
+"field": "경제학",
+"hook": "대공황 앞에서 '지금 사람을 살리는 경제학'을 주장한 사람",
+"achieve": "유효수요 이론으로 불황에 정부가 개입하는 현대 거시경제학을 열었다.",
+"keywords": "케인스 일반이론 유효수요 저축의 역설 대공황 브레턴우즈 IMF 재정정책 정부개입",
+"tags": "유효수요 · 저축의 역설 · 대공황 · 브레턴우즈 · 재정정책",
+"body": "<p>대공황을 설명한 경제학자. \"불황에는 정부가 돈을 풀어야 한다\"는 말의 출처가 이 사람이다. 오늘날 뉴스에서 재정지출과 기준금리를 이야기할 때, 그 뿌리에는 케인스가 있다.</p>\n<p>1883년 케임브리지에서 경제학자인 아버지 밑에서 태어났다. 이튼을 거쳐 케임브리지 킹스칼리지에서 수학을 공부했다. 인도청에서 일했고, 1919년 베르사유 조약에 영국 대표단의 일원으로 갔다가 사임했다. 독일에 너무 큰 배상금을 물리면 경제가 무너지고 정치가 극단으로 간다고 경고한 『평화의 경제적 결과』는 그해에 나왔다. 20년 뒤의 일을 예고한 셈이었다.</p>\n<p>1920년대 영국은 실업에 시달렸다. 고전 경제학은 임금이 내려가면 고용이 늘어난다고 했지만, 현실은 그렇게 움직이지 않았다. 1936년 『고용·이자·화폐의 일반이론』에서 그는 <strong>유효수요</strong>를 내세웠다. 소득이 줄면 소비가 줄고, 소비가 줄면 다시 소득이 줄어드는 악순환. 그래서 불황에는 정부가 지출해서 그 고리를 끊어야 한다는 것이다.</p>\n<p>같은 논리의 다른 이름이 <strong>저축의 역설</strong>이다. 한 사람이 저축을 늘리는 것은 미덕이지만, 모두가 동시에 저축을 늘리면 소비가 줄고 생산이 줄어 모두가 가난해진다. 집안 살림의 상식이 나라 살림에서는 뒤집히는 대표적인 지점이다.</p>\n<p>\"장기적으로 보면 우리는 모두 죽는다.\" 이 말은 냉소가 아니라 다급함이었다. 장기적 균형을 기다리는 동안 지금 실업자가 굶고 있다는 것이다.</p>\n<p>1944년 브레턴우즈 회의에서 그는 국제통화기금과 세계은행의 설계에 참여했다. 영국의 케인스 안과 미국의 화이트 안이 충돌했고, 결과적으로 달러가 기축통화가 되었다. 전후 세계 경제의 문법을 만든 회의였다.</p>\n<p>1970년대 스태그플레이션 앞에서 케인스의 처방은 힘을 잃었다. 물가와 실업이 함께 오르는 상황은 그의 이론으로 설명하기 어려웠다. 그러나 2008년 금융위기와 2020년 팬데믹 앞에서 각국 정부는 다시 그를 불러냈다. 재정지출, 고용 유지, 소비 진작. 경제학은 죽은 학자의 이름으로 다시 돌아온다.</p>\n<p>교사로서 그에게 배울 것은 태도다. 완벽한 이론보다 지금 눈앞의 사람. \"지금 무엇이 문제인가\"를 먼저 묻는 실용이 그의 장점이자 한계였다.</p>\n<blockquote>장기적으로 보면 우리는 모두 죽는다.<span class=\"src\">존 메이너드 케인스, 『화폐개혁론』(1923)</span></blockquote>",
+"quote": "장기적으로 보면 우리는 모두 죽는다.",
+"question": "지금 우리 반에서 '모두가 조금씩 손해를 보는' 구조는 무엇인가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=acigaUjjTIw",
+"youtubeLabel": "듣다보면 쌓이는 배경지식 · 케인스, 대공황은 왜 발생했는가"
+},
+{
+"id": "turing",
+"cat": "science",
+"name": "앨런 튜링",
+"en": "Alan Turing",
+"life": "1912–1954",
+"nation": "영국",
+"field": "수학·컴퓨터",
+"hook": "계산하는 기계의 개념을 만들고, 기계가 생각할 수 있는지를 물은 사람",
+"achieve": "튜링 기계와 이미테이션 게임으로 컴퓨터 과학과 인공지능의 문을 열었다.",
+"keywords": "앨런 튜링 튜링 기계 이미테이션 게임 튜링 테스트 에니그마 블레츨리 정지 문제 컴퓨터 과학",
+"tags": "튜링 기계 · 이미테이션 게임 · 에니그마 · 정지 문제 · 컴퓨터 과학",
+"body": "<p>컴퓨터의 개념을 만든 수학자. 2021년 영국은 50파운드 지폐에 그의 얼굴을 넣었다. 지폐에 담긴 것은 업적이 아니라 빚을 갚는 일이었을지도 모른다.</p>\n<p>1912년 런던에서 태어났다. 케임브리지 킹스칼리지에서 수학을 공부했고, 1936년 스물네 살에 「계산 가능한 수」라는 논문을 냈다. 종이와 규칙만으로 계산하는 이상적인 기계, 즉 <strong>튜링 기계</strong>를 상상한 것이다. 이 기계는 오늘날 모든 컴퓨터의 원형이다. 같은 논문에서 그는 '정지 문제'를 증명했다. 어떤 프로그램은 끝날지 영원히 돌지 미리 알 수 없다는 것. 컴퓨터 과학의 첫 번째 한계 선언이었다.</p>\n<p>1939년부터 1945년까지 그는 블레츨리 파크에서 독일의 암호 기계 에니그마를 푸는 일에 참여했다. 그가 만든 봄베는 암호 해독의 속도를 완전히 바꿔 놓았다. 전쟁을 2년 이상 단축했다는 평가가 있다.</p>\n<p>1950년 「계산 기계와 지능」에서 그는 질문을 바꿨다. \"기계가 생각할 수 있는가\" 대신 \"사람과 구별할 수 없는 대화를 할 수 있는가\". 이 <strong>이미테이션 게임</strong>이 오늘날 튜링 테스트다. 생각의 본질을 증명하려는 대신, 관찰 가능한 결과로 판정하자는 실용적인 발상이었다.</p>\n<p>1952년, 그는 동성애로 유죄 판결을 받았다. 당시 영국의 법이었다. 감옥 대신 화학적 거세를 택했고, 1954년 마흔한 살에 청산가리로 사망했다. 사고였는지 스스로 택한 것인지는 지금도 확실하지 않다.</p>\n<p>2013년 엘리자베스 2세가 사면했고, 2017년에는 그와 같은 처벌을 받은 사람들을 일괄 사면하는 '튜링 법'이 만들어졌다. 지폐의 얼굴은 그 뒤의 일이다.</p>\n<p>오늘 우리가 인공지능과 대화할 때, 그가 던진 질문은 그대로 유효하다. 생각한다는 것은 무엇인가. 우리는 무엇을 보고 그것을 지능이라고 부르는가. 답은 아직 없다. 질문이 오래 살아남았다는 것만 확인된다.</p>\n<blockquote>우리는 앞을 조금밖에 볼 수 없다. 그러나 그 조금 안에도 할 일이 충분히 있다.<span class=\"src\">앨런 튜링, 「계산 기계와 지능」(1950)</span></blockquote>",
+"quote": "우리는 앞을 조금밖에 볼 수 없다. 그러나 그 조금 안에도 할 일이 충분히 있다.",
+"question": "기계가 '생각한다'는 것을 우리는 무엇으로 판단하고 있나?",
+"youtubeUrl": "https://www.youtube.com/watch?v=xSEeLznRyxk",
+"youtubeLabel": "지식채널 e · 네 번째 사과 (앨런 튜링)"
+},
+{
+"id": "einstein",
+"cat": "science",
+"name": "알베르트 아인슈타인",
+"en": "Albert Einstein",
+"life": "1879–1955",
+"nation": "독일→미국",
+"field": "물리학",
+"hook": "시간과 공간이 고정되어 있지 않다는 것을 밝혀낸 사람",
+"achieve": "상대성이론으로 시간과 공간, 중력에 대한 인류의 생각을 바꿨다.",
+"keywords": "아인슈타인 상대성이론 특수상대성 일반상대성 광전효과 E=mc2 노벨상 양자역학 상상력",
+"tags": "상대성이론 · 광전효과 · E=mc² · 시공간 · 상상력",
+"body": "<p>상대성이론, E=mc². 20세기 과학의 얼굴이며, 지금도 '천재'를 그릴 때 가장 먼저 소환되는 이미지다. 하지만 그가 실제로 한 일은 천재의 신화보다 훨씬 구체적이다. 시간과 공간이 고정되어 있지 않다는 것을 계산으로 보여 준 일이다.</p>\n<p>1879년 독일 울름에서 태어나 뮌헨에서 자랐다. 말이 늦었다는 이야기는 유명하지만, 학교 성적은 나쁘지 않았다. 열여섯 살에 학교를 떠나 취리히 연방공과대에 들어갔고, 졸업 뒤에는 일자리를 찾지 못해 1902년 베른 특허청의 심사관이 됐다. 세상을 바꾼 논문들은 그가 출근 전후에 쓴 것이다.</p>\n<p>1905년, 이른바 '기적의 해'에 네 편의 논문을 냈다. 광전효과, 브라운 운동, 특수상대성이론, 그리고 E=mc². 광전효과로 1921년 노벨 물리학상을 받았다. 상대성이론이 아니라 광전효과로 받았다는 점은 종종 잊힌다.</p>\n<p>1915년 일반상대성이론에서 그는 중력을 힘이 아니라 <strong>시공간의 굽음</strong>으로 설명했다. 무거운 물체가 공간을 휘고, 그 휘어진 길을 따라 빛과 행성이 움직인다. 1919년 일식 관측이 이 예측을 확인했고, 다음 날 신문은 뉴턴의 세계가 무너졌다고 썼다.</p>\n<p>1933년 나치 독일을 떠나 미국 프린스턴에 자리 잡았다. 1939년에는 루스벨트 대통령에게 원자폭탄 개발을 권하는 편지를 보냈고, 그 일을 후회했다. 히로시마 이후 그는 핵무기 반대 운동에 나섰다.</p>\n<p>\"신은 주사위 놀이를 하지 않는다.\" 양자역학의 확률적 해석에 반대한 그의 유명한 말이다. 보어와의 논쟁은 결론이 나지 않았고, 지금의 물리학은 확률 쪽에 서 있다. 그래도 그의 질문은 남았다. 우연처럼 보이는 것 뒤에 숨은 질서는 없는가.</p>\n<p>그의 이름은 자주 오해된다. \"모든 것은 상대적이다\"는 도덕적 상대주의가 아니다. 오히려 관찰자에 따라 달라지는 것 뒤에서, 어떤 관찰자에게나 성립하는 법칙을 찾은 이론이다. 변하지 않는 것을 찾기 위해 변하는 것을 먼저 인정한 셈이다.</p>\n<p>우리에게 남긴 것은 상상력이다. \"상상력이 지식보다 중요하다. 지식은 한계가 있지만 상상력은 세상을 감싼다.\" 시험 문제를 푸는 힘과, 아직 없는 것을 그리는 힘은 다르다.</p>\n<blockquote>상상력이 지식보다 중요하다. 지식은 한계가 있지만 상상력은 세상을 감싼다.<span class=\"src\">알베르트 아인슈타인, 1929년 인터뷰</span></blockquote>",
+"quote": "상상력이 지식보다 중요하다. 지식은 한계가 있지만 상상력은 세상을 감싼다.",
+"question": "내가 당연하다고 믿는 '시간'과 '공간'을 한 번 의심해 본다면?",
+"youtubeUrl": "https://www.youtube.com/watch?v=Sl2O5h5dceU",
+"youtubeLabel": "EBS 컬렉션 사이언스 · 아인슈타인의 상대성 이론 쉽게 이해하기"
+},
+{
+"id": "feynman",
+"cat": "science",
+"name": "리처드 파인만",
+"en": "Richard Feynman",
+"life": "1918–1988",
+"nation": "미국",
+"field": "물리학",
+"hook": "자연을 속이지 않고, 무엇보다 자신을 속이지 않으려 한 물리학자",
+"achieve": "양자전기역학을 완성하고, 어려운 과학을 설명하는 방식 자체를 바꿨다.",
+"keywords": "리처드 파인만 양자전기역학 파인만 다이어그램 노벨상 챌린저 O링 파인만 학습법 나노",
+"tags": "파인만 다이어그램 · 양자전기역학 · 챌린저 · 설명의 기술 · 지적 정직",
+"body": "<p>파인만 다이어그램, 양자전기역학, 1965년 노벨 물리학상. 그리고 1986년 챌린저호 폭발 원인을 물 한 컵으로 설명한 장면. 그는 물리학자라기보다 '설명하는 사람'으로 더 오래 기억된다.</p>\n<p>1918년 뉴욕에서 태어났다. MIT와 프린스턴을 거쳐 맨해튼 계획에 참여했다. 원자폭탄 개발 현장에서 그는 다른 사람들이 계산을 검산하지 않는 것을 보고 답답해했다고 한다. 권위보다 계산을 믿는 태도는 평생 변하지 않았다.</p>\n<p>1959년 강연 「바닥에는 넓은 공간이 있다」에서 그는 원자 단위로 글자를 새기고 기계를 만드는 일을 상상했다. 나노기술의 씨앗이 된 강연이다.</p>\n<p>1986년 챌린저호가 발사 직후 폭발했을 때, 그는 조사위원회에 들어갔다. 회의장에서 고무 O링을 얼음물에 넣었다가 꺼내 눌렀다. 탄성이 돌아오지 않았다. 그것이 원인이었다. 수백 쪽의 보고서보다 그 한 장면이 더 오래 기억되는 이유는, 그가 설명을 두려워하지 않았기 때문이다.</p>\n<p>그의 이름을 딴 <strong>파인만 학습법</strong>은 네 단계다. 배운 것을 종이에 설명하듯 쓴다. 막히는 곳을 찾는다. 다시 배운다. 비유와 쉬운 말로 다시 쓴다. 남에게 설명할 수 없으면 아직 이해한 것이 아니다. 이 방법은 그가 직접 정리한 것은 아니지만, 그의 태도를 가장 잘 옮긴 이름이다.</p>\n<p>그는 브라질의 물리 교육을 신랄하게 비판했다. 학생들이 공식을 외우고 시험을 잘 보지만, 실제 세상의 현상과 연결하지 못한다는 것이다. 교과서에 적힌 '빛의 반사 법칙'을 외우는 학생이 정작 연못에 비친 달을 설명하지 못하는 교실. 오늘의 우리 교실에도 겹치는 장면이다.</p>\n<p>그가 남긴 가장 무거운 문장은 물리학이 아니라 태도에 관한 것이다. \"첫 번째 원칙은 스스로를 속이지 않는 것이다. 그리고 당신은 가장 속이기 쉬운 사람이다.\" 모르는 것을 아는 척하지 않는 일, 그것이 지적 정직의 시작이다.</p>\n<blockquote>첫 번째 원칙은 스스로를 속이지 않는 것이다. 그리고 당신은 가장 속이기 쉬운 사람이다.<span class=\"src\">리처드 파인만, 1974년 칼텍 졸업 축사</span></blockquote>",
+"quote": "첫 번째 원칙은 스스로를 속이지 않는 것이다. 그리고 당신은 가장 속이기 쉬운 사람이다.",
+"question": "내가 설명할 수 없는데 안다고 넘긴 것은 무엇인가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=3smc7jbUPiE",
+"youtubeLabel": "스노우볼 · 파인만, \"왜 자석은 서로 밀어내는가\""
+},
+{
+"id": "curie",
+"cat": "science",
+"name": "마리 퀴리",
+"en": "Marie Curie",
+"life": "1867–1934",
+"nation": "폴란드→프랑스",
+"field": "물리·화학",
+"hook": "노벨상을 두 번 받은 첫 사람, 방사능이라는 말을 만든 여성 과학자",
+"achieve": "방사능 연구로 물리학과 의학의 새 영역을 열고, 여성 과학자의 길을 냈다.",
+"keywords": "마리 퀴리 방사능 라듐 폴로늄 노벨상 소르본 이동 X선 재생불량성 빈혈 여성 과학자",
+"tags": "방사능 · 라듐 · 노벨상 · 소르본 · 작은 퀴리들",
+"body": "<p>노벨상을 두 번 받은 첫 사람. 여성으로서는 소르본 대학 최초의 교수였다. '방사능'이라는 말을 만들고, 그 말이 목숨을 앗아 갈 것이라는 사실은 끝까지 알지 못한 사람이다.</p>\n<p>1867년 바르샤바에서 태어났다. 당시 폴란드는 러시아의 통치 아래 있었고, 여성은 대학에 갈 수 없었다. 그녀는 비밀리에 열린 '떠도는 대학'에서 공부했고, 1891년 파리로 가 소르본에 들어갔다. 가난한 유학생 시절, 겨울에는 의자까지 이불로 덮고 잠을 잤다는 기록이 남아 있다.</p>\n<p>1898년 남편 피에르와 함께 폴로늄과 라듐을 발견했다. 1903년 노벨 물리학상을 베크렐과 함께 받았고, 1911년에는 화학상을 받았다. 두 번의 노벨상은 당시에도 전례가 없었다.</p>\n<p>1906년 피에르가 마차 사고로 세상을 떠났다. 그녀는 소르본의 첫 여성 교수가 되어 남편의 강의를 이어 갔고, 연구를 멈추지 않았다. 슬픔을 일로 덮은 사람의 기록은 어디서나 비슷하다.</p>\n<p>제1차 세계대전 중에는 이동식 X선 차량을 만들어 전장으로 보냈다. '작은 퀴리들'이라고 불린 그 차량은 부상병의 몸속 파편을 찾는 데 쓰였다. 자신의 발견을 사람을 살리는 데 쓴 셈이다.</p>\n<p>당시에는 방사능의 위험이 알려지지 않았다. 그녀는 라듐을 서랍에 넣어 두었고, 손가락에 화상을 입고도 오래 연구했다. 1934년 재생불량성 빈혈로 세상을 떠났다. 사인은 방사선 피폭이었다.</p>\n<p>딸 이렌도 남편과 함께 노벨상을 받았다. 마리, 피에르, 이렌, 사위 프레데리크. 한 가족이 노벨상을 다섯 번 받은 셈이다.</p>\n<p>우리에게 남긴 것은 두 가지다. 재능은 성별이 아니다. 그러나 제도가 문을 닫으면 재능은 길을 잃는다. 그녀가 문을 열었다는 사실과, 그 문이 오래 닫혀 있었다는 사실을 함께 기억해야 한다.</p>\n<blockquote>두려워할 것은 없습니다. 이해해야 할 것만 있습니다.<span class=\"src\">마리 퀴리</span></blockquote>",
+"quote": "두려워할 것은 없습니다. 이해해야 할 것만 있습니다.",
+"question": "내가 두려워서 미뤄 둔 일 하나를 '이해'로 바꾼다면 무엇부터 시작할 수 있을까?",
+"youtubeUrl": "https://www.youtube.com/watch?v=Z0iLLCf07uQ",
+"youtubeLabel": "벌거벗은 세계사 · 방사능의 어머니 마리 퀴리의 일생"
+},
+{
+"id": "sagan",
+"cat": "science",
+"name": "칼 세이건",
+"en": "Carl Sagan",
+"life": "1934–1996",
+"nation": "미국",
+"field": "천문학",
+"hook": "우주를 대중의 언어로 옮기고, 지구를 점 하나로 보여 준 사람",
+"achieve": "우주를 대중의 언어로 옮겨 과학과 시민 사이의 거리를 좁혔다.",
+"keywords": "칼 세이건 코스모스 창백한 푸른 점 보이저 파이오니어 과학적 사고 악마가 지배하는 세상",
+"tags": "코스모스 · 창백한 푸른 점 · 과학적 사고 · 보이저 · 우주적 관점",
+"body": "<p>『코스모스』와 '창백한 푸른 점'. 과학을 전공하지 않은 사람도 이 두 이름은 안다. 1980년 텔레비전 앞에 앉아 우주를 처음 본 사람들에게, 그는 과학자라기보다 안내자였다.</p>\n<p>1934년 뉴욕 브루클린에서 태어났다. 시카고 대학에서 천문학을 공부했고, NASA의 행성 탐사 계획에 참여했다. 금성의 대기와 화성의 계절을 연구한 실험실 과학자이기도 했다.</p>\n<p>1980년 『코스모스』는 60개국에서 방송되어 5억 명이 넘는 사람이 보았다. 그는 우주의 역사를 13부작으로 풀어냈고, 과학을 어려운 지식이 아니라 경이의 언어로 바꿔 놓았다.</p>\n<p>1990년, 보이저 1호가 지구에서 60억 킬로미터 떨어진 곳에 있었을 때 그는 카메라를 돌려 지구를 찍게 했다. 사진 속 지구는 햇빛에 비친 먼지 한 점이었다. \"저기, 저 작은 점이 바로 여기다. 그게 우리 집이고, 우리다.\" 이 문장은 인류가 남긴 가장 짧은 우주론이다.</p>\n<p>1972년과 1977년에 발사된 파이오니어와 보이저에는 인류의 인사말과 음악을 담은 금판이 실렸다. 외계 문명이 언젠가 이 기록을 찾을지도 모른다는 상상. 그 상상 자체가 인류를 하나로 묶는 이야기였다.</p>\n<p>1995년 『악마가 지배하는 세상』에서 그는 과학적 사고 도구를 정리했다. 주장에는 증거가 필요하고, 권위는 증거가 아니며, 반증 가능한 가설만 검증할 수 있다는 것. 가짜 뉴스와 알고리즘이 넘치는 시대에 이 책은 예언처럼 읽힌다.</p>\n<p>1996년 62세로 세상을 떠났다. 우주적 관점은 냉소가 아니라 겸손이다. 우리가 싸우는 국경과 종교와 이념은, 저 점 하나 위에서 그어진 선에 불과하다.</p>\n<blockquote>저기, 저 작은 점이 바로 여기다. 그게 우리 집이고, 우리다.<span class=\"src\">칼 세이건, 『창백한 푸른 점』</span></blockquote>",
+"quote": "저기, 저 작은 점이 바로 여기다. 그게 우리 집이고, 우리다.",
+"question": "오늘 내 걱정의 크기를 우주에 놓고 보면 얼마만 한가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=c83V1ilN2NQ",
+"youtubeLabel": "스노우볼 · 칼 세이건, 창백한 푸른 점"
+},
+{
+"id": "hassabis",
+"cat": "science",
+"name": "데미스 허사비스",
+"en": "Demis Hassabis",
+"life": "1976~",
+"nation": "영국",
+"field": "인공지능",
+"hook": "게임을 잘하는 AI에서 단백질을 푸는 AI로, 지능 자체를 연구하는 사람",
+"achieve": "알파폴드로 단백질 구조 예측을 바꿔 신약 연구의 지형을 바꿨다.",
+"keywords": "데미스 허사비스 딥마인드 알파고 알파폴드 노벨 화학상 AGI 단백질 구조 인공지능",
+"tags": "딥마인드 · 알파고 · 알파폴드 · AGI · 노벨 화학상",
+"body": "<p>알파고를 만든 사람, 알파폴드로 노벨 화학상을 받은 사람. 2024년 노벨 화학상은 단백질 구조를 예측하는 인공지능을 만든 공로로, 존 점퍼와 데이비드 베이커와 함께 받았다. 물리학이나 화학이 아니라 인공지능이 노벨상을 받은 첫 사례 중 하나였다.</p>\n<p>1976년 런던에서 태어났다. 아버지는 그리스계 키프로스인, 어머니는 싱가포르인이다. 어린 시절 체스 신동이었고, 케임브리지에서 컴퓨터과학을 공부한 뒤 런던대학에서 인지신경과학 박사 학위를 받았다. 게임과 뇌과학, 두 관심사가 나중에 하나로 합쳐진다.</p>\n<p>2010년 셰인 레그, 무스타파 술레이만과 함께 딥마인드를 세웠다. 2014년 구글이 인수했고, 2023년에는 구글의 AI 조직과 합쳐져 구글 딥마인드가 됐다. 그는 지금도 그곳의 CEO다.</p>\n<p>2016년 알파고가 이세돌 9단과의 대국에서 4대 1로 이겼다. 두 번째 대국의 37수는 프로 기사들도 이해하지 못한 수였다. \"인간적인 수\"라는 해설이 나왔고, 그 수가 알파고의 승부를 갈랐다. 직관이라는 것이 결국 계산의 다른 이름일 수 있다는 것을 보여 준 장면이었다.</p>\n<p>2020년 알파폴드2가 단백질의 3차원 구조를 예측하는 대회에서 압도적인 점수를 냈다. 2021년에는 2억 개가 넘는 단백질 구조를 공개했다. 신약 개발과 질병 연구의 지형이 바뀌었다. 게임에서 이긴 AI가 사람을 살리는 일로 옮겨 간 셈이다.</p>\n<p>그의 목표는 범용 인공지능, AGI다. \"지능을 푸는 일은 다른 모든 문제를 푸는 가장 좋은 방법\"이라는 말처럼, 그는 지능 자체를 과학의 대상으로 본다. 동시에 안전과 윤리를 강조한다. 강력한 지능은 강력한 책임을 요구한다는 것이다.</p>\n<p>우리에게 남긴 질문은 이것이다. 직관도 데이터로 검증될 수 있다. 그런데 데이터가 없는 문제, 아무도 가 본 적 없는 문제는 어떻게 풀 것인가. 알파고의 37수처럼, 정답이 없는 자리에서 새로운 수를 두는 일은 여전히 사람의 몫으로 남아 있다.</p>\n<blockquote>지능을 푸는 일은 다른 모든 문제를 푸는 가장 좋은 방법이다.<span class=\"src\">데미스 허사비스</span></blockquote>",
+"quote": "지능을 푸는 일은 다른 모든 문제를 푸는 가장 좋은 방법이다.",
+"question": "내 직관이 틀렸음을 데이터로 확인해 본 마지막 경험은 언제였나?",
+"youtubeUrl": "https://www.youtube.com/watch?v=Uy2r1PDANIo",
+"youtubeLabel": "조승연의 탐구생활 · 노벨상 수상자 데미스 하사비스 인터뷰"
+},
+{
+"id": "socrates",
+"cat": "philosophy",
+"name": "소크라테스",
+"en": "Socrates",
+"life": "기원전 470–399",
+"nation": "고대 그리스",
+"field": "철학",
+"hook": "책을 한 권도 쓰지 않고, 질문만으로 서양 철학을 시작한 사람",
+"achieve": "문답법으로 '남에게 배우는 지식'이 아니라 '스스로 생각하는 법'을 철학의 중심에 놓았다.",
+"keywords": "소크라테스 산파술 문답법 엘렌코스 무지의 지 아포리아 성찰하는 삶 델포이 신탁 독배",
+"tags": "산파술 · 문답법 · 무지의 지 · 성찰하는 삶 · 아포리아",
+"body": "<p>책을 한 권도 쓰지 않은 철학자. 그의 생각은 제자 플라톤의 대화편과 크세노폰의 기록, 그리고 그를 조롱한 아리스토파네스의 희극으로만 전해진다. 직접 쓴 것이 없는데 서양 철학의 출발점이 된 사람, 그것이 첫 번째 수수께끼다.</p>\n<p>기원전 470년 무렵 아테네에서 태어났다. 아버지는 석공, 어머니는 산파였다. 그는 델포이 신탁이 \"소크라테스보다 지혜로운 자는 없다\"고 했다는 이야기를 듣고, 그것이 무슨 뜻인지 확인하러 다녔다. 지혜롭다고 소문난 사람들을 만나 물었고, 그들이 정작 자기 일에 대해 모른다는 것을 발견했다. 그래서 내린 결론이 \"나는 내가 모른다는 것을 안다\"였다. 이 문장은 겸손의 고백이면서, 가장 강한 질문의 기술이다.</p>\n<p>그의 방법을 <strong>산파술</strong>이라고 부른다. 어머니가 아이를 낳도록 돕는 산파였듯, 그는 상대가 이미 품고 있는 생각을 말로 나오게 돕는다. 대답을 대신 채워 주지 않는 것이 규칙이었다. 상대가 답하면 그 답 안의 모순을 짚어 다시 묻고, 그러다 보면 대개 \"잘 모르겠습니다\"에 이른다. 이 막다른 자리를 아포리아라고 한다. 답이 없어서 끝난 것이 아니라, 이제 질문이 시작된 자리다.</p>\n<p>기원전 399년, 그는 고발당했다. 신을 믿지 않고 청년을 타락시킨다는 이유였다. 501명의 배심원 앞에서 그는 변명 대신 자신의 삶을 설명했다. 유죄, 사형. 탈옥할 수 있었지만 거절했다. 법을 어기면서까지 살고 싶지 않았던 것이다. 독배를 마시고 제자들과 이야기를 나누다 세상을 떠났다.</p>\n<p>그의 죽음은 철학의 장면이 됐다. 진리를 말한 사람이 도시에 의해 죽임을 당했다는 사실은, 이후 모든 시대의 지식인에게 같은 질문을 남겼다. 나는 어느 쪽에 설 것인가.</p>\n<p>\"성찰하지 않는 삶은 살 만한 삶이 아니다.\" 이 한 문장이 그의 유산 전부다. 잘 먹고 잘 사는 것과, 왜 사는지 아는 것은 다르다.</p>\n<p>교실에서 그를 만나면 방법이 하나 생긴다. 정답을 확인하는 질문과 생각을 여는 질문을 구별하는 것. \"이 시의 주제가 뭐지\"보다 \"이 시를 읽고 마음이 멈춘 곳은 어디였어\"가 그에게 가까운 질문이다. 그 질문 앞에서는 침묵이 길어진다. 그 침묵을 견디는 것이 교사의 일이다.</p>\n<blockquote>성찰하지 않는 삶은 살 만한 삶이 아니다.<span class=\"src\">플라톤, 『소크라테스의 변명』</span></blockquote>",
+"quote": "성찰하지 않는 삶은 살 만한 삶이 아니다.",
+"question": "오늘 내가 누군가에게 던진 질문 중, 답을 받아 내기 위한 질문과 생각을 열어 준 질문은 각각 무엇이었나?",
+"youtubeUrl": "https://www.youtube.com/watch?v=ir86BpAMiBM",
+"youtubeLabel": "차이나는 클라스 · 소크라테스의 문답법"
+},
+{
+"id": "kant",
+"cat": "philosophy",
+"name": "임마누엘 칸트",
+"en": "Immanuel Kant",
+"life": "1724–1804",
+"nation": "독일",
+"field": "철학",
+"hook": "인간이 세계를 '있는 그대로' 보지 않는다는 것을 밝힌 사람",
+"achieve": "인식의 틀과 정언명령으로 근대 철학의 두 기둥을 세워, 과학과 도덕의 자리를 다시 그었다.",
+"keywords": "칸트 순수이성비판 코페르니쿠스적 전환 정언명령 보편화 가능성 계몽 사페레 아우데 도덕법",
+"tags": "코페르니쿠스적 전환 · 정언명령 · 계몽 · 도덕법 · 보편화",
+"body": "<p>쾨니히스베르크에서 평생을 살았다. 한 번도 고향을 떠나지 않았다고 알려져 있고, 오후 산책 시간이 정확해 이웃이 그를 보고 시계를 맞췄다는 이야기가 전해진다. 사실 여부를 떠나, 규칙적인 삶과 거대한 사유가 한 사람 안에 있었다는 인상을 남긴다.</p>\n<p>1724년 마구공의 아들로 태어났다. 집안은 넉넉하지 않았고, 대학에서 오래 조교로 일하다 마흔여섯에야 정교수가 됐다. 늦게 시작한 사람이 근대 철학의 지도를 다시 그렸다.</p>\n<p>1781년 『순수이성비판』. 그는 우리가 세계를 있는 그대로 받아들이는 것이 아니라, 시간·공간·인과라는 우리 안의 틀을 통해 본다고 주장했다. 물체가 원래 빨간 것이 아니라, 우리의 눈이 그렇게 읽는다는 것이다. 이 발상을 <strong>코페르니쿠스적 전환</strong>이라고 부른다. 세계가 인식의 중심이라는 생각을 뒤집어, 인식하는 주체가 중심에 섰다.</p>\n<p>1785년 『도덕형이상학 정초』에서 <strong>정언명령</strong>을 제시했다. \"네 의지의 준칙이 언제나 보편적 법칙이 되도록 행하라.\" 그리고 \"인간을 언제나 목적으로 대하고, 결코 수단으로만 대하지 마라.\" 거짓말이 나쁜 이유는 들키기 때문이 아니라, 누구나 거짓말하는 세상에서는 거짓말이 성립하지 않기 때문이다. 결과가 아니라 이유를 보는 윤리다.</p>\n<p>1784년 「계몽이란 무엇인가」에서 그는 \"감히 알려고 하라\"는 말을 꺼낸다. 스스로 판단하지 못하고 남의 지시에 따르는 상태에서 벗어나는 것이 계몽이라는 것. 지금의 알고리즘 추천과 SNS가 떠오르는 대목이다.</p>\n<p>\"위로는 별이 빛나는 하늘, 안으로는 도덕법이 나를 감탄하게 한다.\" 자연의 법칙과 도덕의 법칙을 같은 무게로 놓은 사람다운 문장이다.</p>\n<p>우리에게 남긴 것은 판단의 기준이다. 남들이 다 한다는 것이 이유가 될 수 없고, 결과가 좋다는 것도 이유가 될 수 없다. 어떤 규칙을 모두가 따른다면 어떤 세상이 되는가. 시험 전 부정행위, 급식 줄 새치기, 단체 채팅방의 말 한마디를 이 질문에 넣어 보면 생각보다 오래 걸린다.</p>\n<blockquote>네 의지의 준칙이 언제나 보편적 법칙이 되도록 행하라.<span class=\"src\">임마누엘 칸트, 『도덕형이상학 정초』</span></blockquote>",
+"quote": "네 의지의 준칙이 언제나 보편적 법칙이 되도록 행하라.",
+"question": "내가 오늘 하려는 일을 모든 사람이 한다면, 어떤 세상이 될까?",
+"youtubeUrl": "https://www.youtube.com/watch?v=eXkzxtHComs",
+"youtubeLabel": "철학TV · 칸트 윤리학, 정언명령이란 무엇인가"
+},
+{
+"id": "nietzsche",
+"cat": "philosophy",
+"name": "프리드리히 니체",
+"en": "Friedrich Nietzsche",
+"life": "1844–1900",
+"nation": "독일",
+"field": "철학",
+"hook": "'신은 죽었다'고 선언하고, 스스로 가치를 만드는 삶을 물은 사람",
+"achieve": "허무주의를 진단하고, 가치를 스스로 창조하는 삶이라는 물음을 현대 사유의 중심에 놓았다.",
+"keywords": "니체 초인 영원회귀 신은 죽었다 허무주의 아모르 파티 주인도덕 노예도덕 르상티망 차라투스트라",
+"tags": "초인 · 영원회귀 · 허무주의 · 아모르 파티 · 가치 창조",
+"body": "<p>\"신은 죽었다\", 초인, 영원회귀. 이 세 단어만으로도 니체는 오해와 찬탄을 동시에 받는다. 파시즘의 선구자로 읽히기도 하고, 자기 삶을 긍정하라는 철학자로 읽히기도 한다. 어느 쪽이 진짜일까.</p>\n<p>1844년 프로이센 뢰켄에서 목사의 아들로 태어났다. 고전문학에 재능이 있어 스물네 살에 바젤 대학 교수가 됐다. 1872년 『비극의 탄생』에서 그리스 비극의 힘을 논했고, 바그너와 가까웠다가 결별했다.</p>\n<p>1879년 건강이 나빠져 교수직을 내려놓았다. 이후 10년 동안 유랑하며 글을 썼다. 『차라투스트라는 이렇게 말했다』(1883~85)는 그 시기의 대표작이다. 1889년 토리노의 거리에서 정신이 무너졌고, 1900년 세상을 떠났다.</p>\n<p>문제는 그가 남긴 원고를 누이가 편집했다는 점이다. 누이 엘리자베트는 반유대주의자였고, 그의 글을 나치 이데올로기에 맞게 손댔다. 니체가 나치의 철학자로 읽히는 데는 이 편집이 크게 작용했다. 원문을 읽으면 국가주의와 민족주의를 오히려 경계한 사람이다.</p>\n<p>그의 진단은 <strong>허무주의</strong>다. \"신은 죽었다\"는 무신론의 구호가 아니라, 절대적인 가치가 무너진 시대의 진단이다. 신이 사라지면 그 자리에 무엇이 들어와야 하는가. 그는 답을 외부에서 찾지 않았다. 가치를 창조하는 존재가 되어야 한다고 했다.</p>\n<p><strong>영원회귀</strong>는 그 사유의 시험대다. \"이 삶을 그대로 무한히 반복해도 좋은가?\" 이 질문에 '예'라고 답할 수 있는 삶을 살라는 것. 그래서 그는 운명을 사랑하라는 아모르 파티를 말했다.</p>\n<p>주인도덕과 노예도덕의 구분도 자주 오해된다. 강자가 약자를 지배하라는 뜻이 아니라, 남의 눈치와 원한으로 가치를 정하는 삶과, 스스로 기준을 세우는 삶의 차이다. 르상티망은 약자가 강자를 끌어내리려는 원한의 감정이다.</p>\n<p>우리에게 남긴 것은 위로가 아니라 책임이다. 초인은 다른 사람을 지배하는 존재가 아니라, 자기 삶을 스스로 해석하는 사람이다. \"살아야 할 이유를 아는 사람은 거의 모든 '어떻게'를 견딘다.\" 시험이 끝난 뒤에도 남을 질문을 가진 사람이 결국 오래 간다.</p>\n<blockquote>살아야 할 이유를 아는 사람은 거의 모든 '어떻게'를 견딘다.<span class=\"src\">프리드리히 니체, 『우상의 황혼』</span></blockquote>",
+"quote": "살아야 할 이유를 아는 사람은 거의 모든 '어떻게'를 견딘다.",
+"question": "이 하루를 무한히 반복해도 좋겠는가? 아니라면 무엇을 바꾸겠는가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=z_t5mKvi5MU",
+"youtubeLabel": "인문학발전소 · 니체 철학 쉽게 이해하기"
+},
+{
+"id": "arendt",
+"cat": "philosophy",
+"name": "한나 아렌트",
+"en": "Hannah Arendt",
+"life": "1906–1975",
+"nation": "독일→미국",
+"field": "정치철학",
+"hook": "'악의 평범성'으로 악이 괴물이 아니라 생각하지 않음에서 온다고 말한 사람",
+"achieve": "전체주의와 악의 평범성 개념으로, 사유와 판단이 정치의 마지막 방벽임을 보여 주었다.",
+"keywords": "한나 아렌트 악의 평범성 예루살렘의 아이히만 전체주의의 기원 사유 판단 인간의 조건 무국적",
+"tags": "악의 평범성 · 전체주의 · 사유 · 판단 · 인간의 조건",
+"body": "<p>'악의 평범성'이라는 말을 만든 사람. 20세기 가장 논쟁적인 책 중 하나를 쓴 정치철학자다. 그녀는 악을 특별한 괴물의 것으로 보지 않았다. 생각하지 않는 평범한 사람이 저지르는 일로 보았다.</p>\n<p>1906년 하노버에서 태어나 쾨니히스베르크에서 자랐다. 칸트의 도시에서 칸트를 읽으며 자란 셈이다. 대학에서 하이데거와 야스퍼스에게 배웠다.</p>\n<p>1933년 나치가 집권하자 독일을 떠났다. 프랑스를 거쳐 1941년 미국에 도착했다. 무국적 상태로 18년을 살았다. 1951년 『전체주의의 기원』을 냈고, 그해에야 미국 시민권을 받았다.</p>\n<p>1961년, 그녀는 예루살렘에서 열린 아이히만 재판을 취재했다. 유대인 학살의 행정을 맡았던 그는 괴물처럼 보이지 않았다. 평범한 사무원처럼 보였고, 자기 일을 성실히 했다고 말했다. 그녀가 본 것은 악의가 아니라 <strong>사유의 부재</strong>였다. 1963년 『예루살렘의 아이히만』에 실린 이 관찰이 '악의 평범성'이다.</p>\n<p>책은 큰 논쟁을 불러왔다. 그녀가 유대인 지도자들의 협력을 비판한 대목 때문에, 유대인 사회에서 거센 비난을 받았다. 그러나 그녀가 던진 질문은 남았다. 생각하지 않는 사람이 어떻게 악에 가담하는가.</p>\n<p>1958년 『인간의 조건』에서 그녀는 인간의 활동을 노동, 작업, 행위로 나눴다. 살기 위해 하는 일, 오래 남는 것을 만드는 일, 그리고 다른 사람들 앞에서 말하고 행동하는 일. 정치란 세 번째 활동이라는 것이다.</p>\n<p>오늘 우리에게 이 개념은 멀지 않다. 단체 채팅방에서 모두가 하는 말을 그대로 따라 하기, 출처를 보지 않고 공유하기, \"나만 그런 게 아니니까\" 넘어가기. 그 작은 생략이 쌓이면 평범한 사람들이 이상한 일에 가담한다.</p>\n<blockquote>가장 슬픈 진실은, 악의 대부분이 선도 악도 아니라고 마음을 정하지 않은 사람들에 의해 저질러진다는 것이다.<span class=\"src\">한나 아렌트, 「사유와 도덕적 고려」(1971)</span></blockquote>",
+"quote": "가장 슬픈 진실은, 악의 대부분이 선도 악도 아니라고 마음을 정하지 않은 사람들에 의해 저질러진다는 것이다.",
+"question": "요즘 나는 무엇을 '나만 그런 게 아니니까'라며 생각하지 않고 넘기고 있나?",
+"youtubeUrl": "https://www.youtube.com/watch?v=K7muj9zG-us",
+"youtubeLabel": "김지윤의 지식Play · 한나 아렌트, 악의 평범성"
+},
+{
+"id": "harari",
+"cat": "philosophy",
+"name": "유발 하라리",
+"en": "Yuval Noah Harari",
+"life": "1976~",
+"nation": "이스라엘",
+"field": "역사·사상",
+"hook": "인류가 '함께 믿는 이야기' 덕분에 지구를 지배했다고 설명한 역사학자",
+"achieve": "인류사를 '허구를 믿는 능력'으로 다시 써, 대중이 역사를 읽는 문법을 바꿨다.",
+"keywords": "유발 하라리 사피엔스 인지혁명 농업혁명 허구 신화 화폐 호모 데우스 넥서스 데이터",
+"tags": "허구의 힘 · 인지혁명 · 사피엔스 · 데이터 · 협력",
+"body": "<p>『사피엔스』 한 권으로 세계의 독서 목록을 바꾼 역사학자. 2011년 히브리어로 나온 책이 2014년 영어판으로 번역되며 60개 언어, 2,500만 부 넘게 팔렸다. 대학 강의실의 역사서가 공항 서점의 베스트셀러가 된 드문 사례다.</p>\n<p>1976년 이스라엘 키리아트 아타에서 태어났다. 히브리대학에서 역사를 공부하고 옥스퍼드에서 박사 학위를 받았다. 전공은 중세 군사사였다. 그가 인류 전체의 역사를 쓰게 된 것은 전공의 연장이 아니라 질문의 확장이었다.</p>\n<p>『사피엔스』의 핵심은 한 문장으로 줄어든다. <strong>인류가 지구를 지배한 것은 진실을 알았기 때문이 아니라, 허구를 함께 믿을 수 있었기 때문이다.</strong> 신, 국가, 화폐, 기업, 인권은 자연에 존재하지 않는다. 그러나 수백만 명이 동시에 그것을 믿기 때문에 실제로 작동한다. 화폐는 종이 한 장이지만, 모두가 그 가치를 믿는 순간 가장 강력한 협력 도구가 된다.</p>\n<p>『호모 데우스』에서는 같은 도구로 미래를 본다. 인류가 신이 되려는 욕망, 데이터 종교, 자유 의지의 위기. 『21세기 21가지 교훈』은 그 질문을 오늘의 문제로 옮겼다.</p>\n<p>2024년 『넥서스』에서는 정보 네트워크를 다룬다. 정보는 진실을 퍼뜨리는 도구가 아니라 질서를 만드는 도구라는 것. 사실과 허구가 뒤섞인 네트워크가 어떻게 권력을 만들고 무너뜨리는지를 설명한다.</p>\n<p>비판도 많다. 거대 담론의 과감함, 서양 중심의 시선, 복잡한 역사를 단순화한다는 지적이 있다. 그 비판은 정당하다. 다만 그가 던진 질문, \"우리가 당연하다고 믿는 것 중 얼마나 새로 만들어진 것인가\"는 여전히 강력하다.</p>\n<p>교과서의 서사도 하나의 이야기다. 민족, 국경, 성장, 발전. 그것이 자연의 법칙이 아니라 사람들이 합의한 이야기임을 아는 순간, 역사 공부는 암기에서 질문으로 바뀐다.</p>\n<blockquote>인류가 지구를 지배한 것은 진실을 알았기 때문이 아니라, 허구를 함께 믿을 수 있었기 때문이다.<span class=\"src\">유발 하라리, 『사피엔스』의 논지 요약</span></blockquote>",
+"quote": "인류가 지구를 지배한 것은 진실을 알았기 때문이 아니라, 허구를 함께 믿을 수 있었기 때문이다.",
+"question": "내가 당연하다고 믿는 것 중, 사실은 누군가 함께 믿기로 한 이야기는 무엇인가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=590DRGxjHfo",
+"youtubeLabel": "윤꾼의 북킹부킹 · 『사피엔스』 유발 하라리"
+},
+{
+"id": "leonardo",
+"cat": "artlit",
+"name": "레오나르도 다 빈치",
+"en": "Leonardo da Vinci",
+"life": "1452–1519",
+"nation": "이탈리아",
+"field": "예술·과학",
+"hook": "그림과 해부와 비행을 한 공책에 담은, 경계를 긋지 않은 사람",
+"achieve": "예술과 과학의 경계를 지우고, 관찰과 기록으로 르네상스적 천재의 전형을 만들었다.",
+"keywords": "레오나르도 다빈치 모나리자 최후의 만찬 르네상스 해부학 노트 거울글씨 비트루비우스",
+"tags": "르네상스 · 모나리자 · 최후의 만찬 · 해부학 · 관찰",
+"body": "<p>『모나리자』와 『최후의 만찬』. 그리고 해부학 노트와 비행 기계의 스케치. 르네상스를 한 사람으로 설명하라면 대개 이 이름이 나온다. 그는 화가이면서 공학자였고, 해부학자이면서 발명가였다.</p>\n<p>1452년 이탈리아 빈치 근처에서 태어났다. 아버지는 공증인이었고, 그는 서자의 신분이었다. 정규 교육을 많이 받지 못했지만 피렌체의 화가 베로키오의 공방에서 일하며 기술과 예술을 함께 배웠다.</p>\n<p>밀라노의 스포르차 가문에서 17년을 일했다. 이 시기에 『최후의 만찬』(1495~98)을 그렸다. 벽화의 물감이 오래 버티지 못해 일찍부터 손상됐지만, 인물들의 표정과 손짓만으로도 서양 미술의 기준이 됐다.</p>\n<p>1503년 무렵 시작한 『모나리자』는 그가 죽을 때까지 곁에 두었다. 미소의 의미는 지금도 논쟁이다. 완성하지 않은 채 계속 고친 그림이 완성본보다 유명해진 셈이다.</p>\n<p>그가 남긴 노트는 약 7,000쪽. 원래 1만 쪽이 넘었을 것으로 추정된다. 물의 흐름, 새의 날개, 심장의 구조, 기계의 톱니가 같은 공책에 뒤섞여 있다. 글은 거울에 비친 것처럼 오른쪽에서 왼쪽으로 썼다. 해부를 직접 했고, 그 기록은 당시 의학보다 정확했다.</p>\n<p>그는 시작한 것을 자주 끝내지 못했다. 완벽주의와 관심의 이동 때문이었다. '미완성의 천재'라는 말이 붙는 이유다. 그러나 미완성인 노트가 완성된 그림보다 더 많은 것을 후대에 남겼다.</p>\n<p>우리에게 남긴 것은 경계를 긋지 않는 호기심이다. 미술과 과학을 나누는 것은 근대의 일이다. 아이가 꽃을 그리고 그 꽃의 구조를 묻는 일은 원래 한 가지 일이었다.</p>\n<blockquote>쓰지 않는 쇠는 녹슨다. 흐르지 않는 물은 썩는다. 쓰이지 않는 지성도 마찬가지다.<span class=\"src\">레오나르도 다 빈치의 노트에 전해지는 말</span></blockquote>",
+"quote": "쓰지 않는 쇠는 녹슨다. 흐르지 않는 물은 썩는다. 쓰이지 않는 지성도 마찬가지다.",
+"question": "요즘 내가 '내 분야가 아니라고' 미뤄 둔 호기심은 무엇인가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=IFZKh7k4R0U",
+"youtubeLabel": "YTN 사이언스 · 레오나르도 다 빈치의 숨겨진 업적"
+},
+{
+"id": "vangogh",
+"cat": "artlit",
+"name": "빈센트 반 고흐",
+"en": "Vincent van Gogh",
+"life": "1853–1890",
+"nation": "네덜란드",
+"field": "화가",
+"hook": "10년 동안 860점을 그렸지만, 생전에는 거의 팔리지 않은 화가",
+"achieve": "색과 붓터치로 감정을 그리는 길을 열어, 20세기 현대미술의 문을 열었다.",
+"keywords": "반 고흐 별이 빛나는 밤 해바라기 아를 생레미 편지 테오 감자 먹는 사람들 색채",
+"tags": "별이 빛나는 밤 · 해바라기 · 아를 · 편지 · 색채",
+"body": "<p>『별이 빛나는 밤』, 『해바라기』. 지금은 세계에서 가장 비싼 그림을 그린 화가지만, 살아 있을 때 그의 그림은 거의 팔리지 않았다. 평생 판매가 확인된 작품은 한두 점에 불과하다.</p>\n<p>1853년 네덜란드 준데르트에서 목사의 아들로 태어났다. 화상점의 점원, 학교 교사, 광산 지역의 전도사를 거쳤다. 스물일곱에야 화가가 되기로 결심했다. 늦은 출발이었다.</p>\n<p>1886년 파리로 가 인상파 화가들을 만났다. 밝은 색과 짧은 붓터치를 받아들였다. 1888년 남프랑스 아를로 가서 '노란 집'을 빌리고 고갱을 불렀다. 두 사람의 공동 생활은 두 달 만에 파국으로 끝났고, 그 과정에서 그는 자신의 귀를 다쳤다.</p>\n<p>1889년 생레미의 정신병원에 들어갔다. 그곳 창문 밖 풍경을 그린 것이 『별이 빛나는 밤』이다. 1890년 오베르로 옮겼고, 그해 7월 서른일곱 살에 세상을 떠났다.</p>\n<p>그가 남긴 편지는 800통이 넘는다. 대부분 동생 테오에게 보낸 것이다. 그림에 대한 생각, 돈에 대한 걱정, 실패에 대한 두려움이 그림만큼 선명하게 남아 있다. 그의 그림을 이해하려면 편지를 함께 읽어야 한다는 말이 나오는 이유다.</p>\n<p>그의 색은 감정의 색이다. 노란 해바라기, 소용돌이치는 밤하늘, 타오르는 듯한 사이프러스. 사실을 옮기는 대신 느낌을 옮겼고, 그 태도가 20세기 표현주의의 출발점이 됐다.</p>\n<p>우리에게 남긴 것은 인정 없는 재능을 견디는 일에 대한 질문이다. 재능은 인정보다 먼저 존재한다. 그러나 인정이 없을 때 그것을 계속할 힘은 어디서 오는가. 그의 편지는 그 질문에 대한 가장 솔직한 기록이다.</p>\n<blockquote>밤이 낮보다 더 살아 있고 더 풍요롭게 빛난다고 자주 생각한다.<span class=\"src\">빈센트 반 고흐, 테오에게 보낸 편지</span></blockquote>",
+"quote": "밤이 낮보다 더 살아 있고 더 풍요롭게 빛난다고 자주 생각한다.",
+"question": "내가 인정받지 못해도 계속하고 싶은 일은 무엇인가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=sIdrpOOIXdM",
+"youtubeLabel": "YTN · 반 고흐 '별이 빛나는 밤'에 담긴 과학적 사실"
+},
+{
+"id": "kafka",
+"cat": "artlit",
+"name": "프란츠 카프카",
+"en": "Franz Kafka",
+"life": "1883–1924",
+"nation": "오스트리아-헝가리(프라하)",
+"field": "작가",
+"hook": "이유 없이 시작되는 관료적 폭력을 '카프카적'이라는 말로 남긴 작가",
+"achieve": "『변신』과 『소송』으로 설명할 수 없는 권력의 두려움을 문학의 언어로 정착시켰다.",
+"keywords": "카프카 변신 소송 성 카프카적 관료주의 실존 브로트 유언 아버지에게 보낸 편지",
+"tags": "변신 · 카프카적 · 관료주의 · 실존 · 미완성",
+"body": "<p>어느 아침, 한 남자가 벌레로 변해 있다. 『변신』의 첫 문장이다. 이 문장 하나로 '카프카적'이라는 형용사가 생겼다. 이유는 설명되지 않고, 상황은 이미 시작되어 있고, 사람들은 그 상황에 적응하려 애쓴다.</p>\n<p>1883년 프라하에서 독일어를 쓰는 유대인 가정에서 태어났다. 법학을 공부하고 보험회사의 노동자재해보험국에서 일했다. 글은 밤에 썼다. 낮에는 서류를 다루고 밤에는 이야기를 쓴 사람이다.</p>\n<p>1915년 『변신』을 발표했다. 1919년에는 아버지에게 보낸 긴 편지를 썼다. 사랑과 두려움이 뒤섞인 그 편지는 그의 문학을 이해하는 열쇠로 읽힌다.</p>\n<p>1924년 결핵으로 세상을 떠났다. 마흔한 살이었다. 죽기 전 친구 막스 브로트에게 원고를 모두 태워 달라고 부탁했다. 브로트는 그 부탁을 어겼다. 1925년 『소송』, 1926년 『성』이 세상에 나왔다. 태워졌다면 우리는 카프카를 몰랐을 것이다.</p>\n<p>그의 소설에는 이유가 없다. 재판은 죄를 알 수 없는 채로 진행되고, 성은 끝내 도착하지 않는다. 권력은 얼굴이 없고, 절차는 목적을 잃었다. 20세기의 관료제와 전체주의를 경험한 사람들이 이 소설에서 오싹함을 느낀 이유다.</p>\n<p>대부분의 장편은 미완성이다. 끝맺지 못한 이야기가 오히려 더 오래 읽힌다. 결말이 없는 것이 이 세계의 성질이기 때문이다.</p>\n<p>교실에서, 학교에서, 회사에서 \"왜 이 서류를 내야 하나요?\"라고 물으면 \"규정입니다\"라는 답이 돌아온다. 그 순간이 카프카적이다. 규정을 이해하는 것과 규정에 복종하는 것은 다르다.</p>\n<blockquote>책은 우리 안의 얼어붙은 바다를 깨는 도끼여야 한다.<span class=\"src\">프란츠 카프카, 오스카 폴락에게 보낸 편지(1904)</span></blockquote>",
+"quote": "책은 우리 안의 얼어붙은 바다를 깨는 도끼여야 한다.",
+"question": "요즘 나를 '규정입니다'라는 말로 멈추게 한 일은 무엇인가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=Qvo5La3HhUw",
+"youtubeLabel": "tvN STORY · 책 읽어주는 나의 서재, 카프카의 『변신』"
+},
+{
+"id": "orwell",
+"cat": "artlit",
+"name": "조지 오웰",
+"en": "George Orwell",
+"life": "1903–1950",
+"nation": "영국",
+"field": "작가",
+"hook": "전체주의가 언어를 어떻게 조작하는지 가장 정확하게 보여 준 작가",
+"achieve": "『1984』와 『동물농장』으로 감시와 언어 통제의 구조를 20세기 가장 영향력 있는 우화로 남겼다.",
+"keywords": "조지 오웰 1984 동물농장 빅브라더 이중사고 신어 정치와 영어 전체주의 감시",
+"tags": "1984 · 동물농장 · 빅브라더 · 신어 · 정치 언어",
+"body": "<p>『1984』와 『동물농장』. 제목만 대도 대부분 고개를 끄덕인다. 전체주의를 설명하는 가장 짧은 길이 이 두 소설이다. 그리고 두 소설을 쓴 사람은 마흔여섯 살에 결핵으로 세상을 떠났다.</p>\n<p>1903년 인도 모티하리에서 영국 식민지 공무원의 아들로 태어났다. 이튼 학교를 나왔고, 1922년 버마에서 경찰로 일했다. 제국주의의 현장에서 그가 본 것은 정의가 아니라 폭력이었다. 그 경험은 평생 그의 글에 남았다.</p>\n<p>파리와 런던에서 빈곤한 생활을 했고, 1933년 첫 책 『파리·런던 밑바닥 기행』을 냈다. 1936년 영국 북부 탄광 지대를 취재해 『위건 부두로 가는 길』을 썼다. 1937년 스페인 내전에 참전했다가 목에 총을 맞았다. 그 경험은 『카탈로니아 찬가』가 됐다.</p>\n<p>1945년 『동물농장』, 1949년 『1984』. 1950년 1월 세상을 떠났다. 두 소설은 그가 죽기 직전에 나왔다. 오래 살지 못한 사람이 오래 읽히는 책 두 권을 남긴 셈이다.</p>\n<p>1946년의 글 「정치와 영어」는 오늘날에도 유효하다. 정치인들이 쓰는 말이 사고를 흐린다는 것. \"평화는 전쟁이다\" 같은 구호가 대표적이다. 언어가 단순해지고 모호해질수록 사람은 생각하기 어려워진다.</p>\n<p>『1984』의 세계에는 빅브라더, 이중사고, 신어가 있다. 신어는 생각을 표현할 단어를 없애서 생각 자체를 불가능하게 만드는 언어다. 감시보다 무서운 것은 언어의 통제라는 통찰이다.</p>\n<p>우리에게 남긴 질문은 하나다. \"누가 과거를 통제하는가.\" 기록을 지우고 문장을 바꾸는 일은 늘 조용히 시작된다. 그리고 그 첫 문장과 마지막 문장을 기억하는 사람이 결국 견딘다.</p>\n<blockquote>과거를 통제하는 자가 미래를 통제한다.<span class=\"src\">조지 오웰, 『1984』</span></blockquote>",
+"quote": "과거를 통제하는 자가 미래를 통제한다.",
+"question": "최근에 누군가가 '그런 일 없었다'고 말한 것 중, 내가 기억하고 있는 것은 무엇인가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=ON793rPAZ00",
+"youtubeLabel": "민음사TV · 조지 오웰이 예언한 두 가지"
+},
+{
+"id": "yisunsin",
+"cat": "history",
+"name": "이순신",
+"en": "Yi Sun-sin",
+"life": "1545–1598",
+"nation": "조선",
+"field": "장군",
+"hook": "열세 척으로 열세 배의 적을 막은, 기록하는 지도자",
+"achieve": "한산도·명량·노량의 해전으로 나라를 지켜 내고, 난중일기로 지도자의 본을 남겼다.",
+"keywords": "이순신 한산도 명량 노량 학익진 난중일기 거북선 백의종군 삼도수군통제사",
+"tags": "한산도 대첩 · 명량 · 노량 · 난중일기 · 학익진",
+"body": "<p>임진왜란 7년 동안 23번 싸워 23번 이겼다. 그중에서도 명량해전은 열세 척의 배로 열세 배가 넘는 적을 막은 싸움이다. 이름은 누구나 알지만, 그가 어떤 사람이었는지는 난중일기의 몇 줄에서 더 선명해진다.</p>\n<p>1545년 서울에서 태어났다. 문반 집안이었지만 무과에 늦게 합격했다. 1576년, 서른한 살이었다. 이후 여러 변방을 돌며 수군 지휘관이 됐고, 1591년 전라좌수사가 되어 왜의 침입에 대비했다.</p>\n<p>1592년 임진왜란이 일어났다. 육지에서는 패배가 이어졌지만 바다에서는 달랐다. 옥포, 당포, 한산도. 한산도 대첩에서는 학이 날개를 편 모양의 진형으로 적을 둘러쌌다. 전라좌수군과 경상우수군이 힘을 합친 첫 대승이었다.</p>\n<p>1597년, 원균의 무리한 출전으로 조선 수군은 칠천량에서 거의 전멸했다. 이순신은 백의종군하게 됐고, 다시 삼도수군통제사로 돌아왔을 때 그에게 남은 배는 열두 척에서 열세 척이었다. 그가 울돌목의 좁은 물길과 빠른 조류를 이용해 적을 막은 싸움이 명량해전이다. \"죽고자 하면 살고, 살고자 하면 죽는다\"는 말을 남긴 자리다.</p>\n<p>1598년 노량. 왜군이 철수하는 길을 막는 마지막 싸움이었다. 그는 전투 중 총탄에 맞았다. \"싸움이 급하니 내 죽음을 알리지 마라\"고 했다는 기록이 전한다. 승리는 그의 죽음 뒤에 완성됐다.</p>\n<p>난중일기는 그가 7년 동안 거의 매일 쓴 기록이다. 날씨, 배의 상태, 병사의 사기, 자신의 걱정이 함께 적혀 있다. 영웅의 일기가 아니라 사람의 일기다. 그래서 더 오래 읽힌다.</p>\n<p>우리에게 남긴 것은 자원이 아니라 결단이다. 부족한 것을 세며 물러설 수도 있었지만, 그는 남은 것으로 할 수 있는 일을 먼저 계산했다. 교실에서도, 살림에서도 그 태도는 유효하다.</p>\n<blockquote>신에게는 아직 열두 척의 배가 남아 있습니다.<span class=\"src\">이순신, 1597년 장계</span></blockquote>",
+"quote": "신에게는 아직 열두 척의 배가 남아 있습니다.",
+"question": "지금 내게 남은 것이 적다고 느낄 때, 그 남은 것으로 할 수 있는 일은 무엇인가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=uFTVTqE0jpc",
+"youtubeLabel": "KBS 히스토리 · 한산, 명량, 노량으로 살펴본 이순신"
+},
+{
+"id": "jeong",
+"cat": "history",
+"name": "정약용",
+"en": "Jeong Yak-yong",
+"life": "1762–1836",
+"nation": "조선",
+"field": "실학자",
+"hook": "유배 18년 동안 500여 권을 써서 조선 실학을 집대성한 사람",
+"achieve": "『목민심서』와 『경세유표』로 행정과 제도의 원칙을 정리해 실학을 집대성했다.",
+"keywords": "정약용 다산 목민심서 경세유표 흠흠신서 화성 거중기 신유박해 유배 실학",
+"tags": "목민심서 · 다산초당 · 화성 · 실학 · 유배",
+"body": "<p>다산 정약용. 『목민심서』를 쓴 실학자이고, 수원 화성의 설계에 참여한 공학자이며, 18년 유배 생활 동안 500여 권을 쓴 사람이다. 한 사람의 인생에 이 세 가지가 다 들어 있다.</p>\n<p>1762년 경기 광주 마재에서 태어났다. 1789년 문과에 급제했고, 정조의 신임을 받았다. 정조가 그를 아껴 규장각에서 공부하게 했고, 젊은 관료의 앞날은 밝아 보였다.</p>\n<p>1794년부터 1796년까지 수원 화성을 쌓는 일에 참여했다. 중국의 『기기도설』을 참고해 거중기를 만들었고, 벽돌과 기와의 규격을 정리했다. 조선 후기 최대의 토목 공사에 이론과 실무를 함께 낸 셈이다.</p>\n<p>1800년 정조가 세상을 떠나고, 이듬해 신유박해가 일어났다. 천주교 신자였던 그는 유배형을 받았다. 경상도와 전라도를 거쳐 강진에 정착했고, 그곳에서 18년을 살았다.</p>\n<p>유배는 끝이 아니라 시작이었다. 다산초당에서 그는 『목민심서』(1818), 『경세유표』, 『흠흠신서』를 비롯한 방대한 저술을 남겼다. 『목민심서』는 수령이 지켜야 할 도리와 행정의 절차를 12편으로 정리한 책이다. 청렴, 애민, 봉공, 수령의 자세가 구체적인 사례로 담겨 있다.</p>\n<p>『흠흠신서』는 살인 사건의 심리를 다룬 책이다. \"죽음을 삼가고 신중하게 하라\"는 뜻으로, 추측으로 사람을 벌하지 말라는 원칙을 담았다. 오늘의 수사와 재판 원칙과 겹치는 대목이 많다.</p>\n<p>1836년 고향에서 세상을 떠났다. 유배지에서 쓴 책들이 후대에 조선 실학의 정점으로 평가받았다. 그가 남긴 것은 지식의 양이 아니라 태도다. 조건이 아니라 무엇을 남길 것인가.</p>\n<blockquote>성긴 발로 곡식을 떠서 곧은 바람 일으키니, 한 번 부니 겨가 날고 두 번 부니 낟알 남네.<span class=\"src\">정약용, 「보리타작」</span></blockquote>",
+"quote": "성긴 발로 곡식을 떠서 곧은 바람 일으키니, 한 번 부니 겨가 날고 두 번 부니 낟알 남네.",
+"question": "지금의 조건이 내가 할 수 있는 일을 얼마나 줄이고 있는가? 그 안에서 남길 수 있는 것은 무엇인가?",
+"youtubeUrl": "https://www.youtube.com/watch?v=i3-infTZA2c",
+"youtubeLabel": "도올TV · 다산 정약용 5, 목민심서"
+},
+{
+"id": "churchill",
+"cat": "history",
+"name": "윈스턴 처칠",
+"en": "Winston Churchill",
+"life": "1874–1965",
+"nation": "영국",
+"field": "정치가",
+"hook": "절망적인 순간에 연설로 한 나라의 의지를 묶어 낸 지도자",
+"achieve": "제2차 세계대전 초 단독 항전의 연설로 자유 세계의 의지를 모았고, 전후 질서의 언어를 만들었다.",
+"keywords": "처칠 영국 총리 제2차세계대전 피와 눈물과 땀 단독항전 철의 장막 노벨문학상 연설",
+"tags": "피와 눈물과 땀 · 단독 항전 · 철의 장막 · 연설 · 지도력",
+"body": "<p>제2차 세계대전의 영국 총리. 전쟁이 끝난 뒤에도 그의 연설은 계속 인용된다. \"피와 수고와 눈물과 땀\"이라는 문장 하나로, 절망 앞에서 사람이 어떻게 말해야 하는지를 보여 준 사람이다.</p>\n<p>1874년 블레넘 궁에서 귀족 집안의 아들로 태어났다. 샌드허스트 육군사관학교를 나와 군인이 됐고, 보어전쟁에서는 특파원으로 참전했다가 포로가 됐다가 탈출했다. 그 이야기 하나로 그는 유명해졌다.</p>\n<p>제1차 세계대전 중 해군장관으로서 갈리폴리 상륙작전을 밀었다가 참패했다. 그 책임으로 자리에서 물러났다. 1930년대에는 나치의 위협을 계속 경고했지만, 전쟁을 피하고 싶어 하던 영국 정치권에서 그는 외톨이가 됐다.</p>\n<p>1940년 5월 10일, 독일이 프랑스를 침공한 날 그는 총리가 됐다. 5월 13일 하원에서 \"나는 피와 수고와 눈물과 땀밖에 드릴 것이 없습니다\"라고 말했다. 위로가 아니라 정직한 제시였다. 이어 \"우리가 해야 할 일은 승리하는 것, 어떤 대가를 치르더라도 승리하는 것입니다\"라고 했다.</p>\n<p>1940년 여름, 영국은 사실상 혼자 싸웠다. 공군전에서 버텨 내고, \"해변에서 싸울 것이다\"라는 연설로 의지를 모았다. 그는 현실을 숨기지 않으면서도 희망을 말하는 법을 알고 있었다.</p>\n<p>1945년 전쟁이 끝나자 유권자들은 그를 내쳤다. 전후 복지 국가를 만들기에는 전시 지도자가 아니라고 판단한 것이다. 1946년 미국 풀턴에서 \"철의 장막\" 연설로 냉전의 언어를 만들었고, 1953년에는 노벨문학상을 받았다.</p>\n<p>우리에게 남긴 것은 지도력의 형식이다. 어려운 상황에서 사람에게 필요한 것은 과장된 낙관이 아니라, 현실을 정확히 말하고 그다음에 할 일을 제시하는 것이다.</p>\n<blockquote>나는 피와 수고와 눈물과 땀밖에 드릴 것이 없습니다.<span class=\"src\">윈스턴 처칠, 1940년 5월 13일 하원 연설</span></blockquote>",
+"quote": "나는 피와 수고와 눈물과 땀밖에 드릴 것이 없습니다.",
+"question": "지금 누군가에게 힘이 필요한 순간, 나는 어떤 말을 하고 있나?",
+"youtubeUrl": "https://www.youtube.com/watch?v=bs7XbAlTBdw",
+"youtubeLabel": "연설저장소 · 처칠, 피와 수고와 눈물과 땀"
+}
+];
+
+  /* ---------------- daily quotes ---------------- */
+  var QUOTES = [
+{
+"t": "가격은 당신이 지불하는 것이고, 가치는 당신이 얻는 것이다.",
+"s": "워런 버핏",
+"a": "buffett"
+},
+{
+"t": "거꾸로 생각하라. 늘 거꾸로.",
+"s": "찰리 멍거",
+"a": "munger"
+},
+{
+"t": "중요한 일이라면, 성공 확률이 낮더라도 해야 한다.",
+"s": "일론 머스크",
+"a": "musk"
+},
+{
+"t": "당신의 일은 인생의 큰 부분을 차지한다. 만족하려면 사랑한다고 믿는 일을 하라.",
+"s": "스티브 잡스",
+"a": "jobs"
+},
+{
+"t": "우리가 저녁을 먹을 수 있는 것은 정육점 주인과 빵집 주인의 자비심 때문이 아니라, 그들이 자기 이익을 생각하기 때문이다.",
+"s": "애덤 스미스",
+"a": "smith"
+},
+{
+"t": "장기적으로 보면 우리는 모두 죽는다.",
+"s": "존 메이너드 케인스",
+"a": "keynes"
+},
+{
+"t": "우리는 앞을 조금밖에 볼 수 없다. 그러나 그 조금 안에도 할 일이 충분히 있다.",
+"s": "앨런 튜링",
+"a": "turing"
+},
+{
+"t": "상상력이 지식보다 중요하다. 지식은 한계가 있지만 상상력은 세상을 감싼다.",
+"s": "알베르트 아인슈타인",
+"a": "einstein"
+},
+{
+"t": "첫 번째 원칙은 스스로를 속이지 않는 것이다. 그리고 당신은 가장 속이기 쉬운 사람이다.",
+"s": "리처드 파인만",
+"a": "feynman"
+},
+{
+"t": "두려워할 것은 없습니다. 이해해야 할 것만 있습니다.",
+"s": "마리 퀴리",
+"a": "curie"
+},
+{
+"t": "저기, 저 작은 점이 바로 여기다. 그게 우리 집이고, 우리다.",
+"s": "칼 세이건",
+"a": "sagan"
+},
+{
+"t": "지능을 푸는 일은 다른 모든 문제를 푸는 가장 좋은 방법이다.",
+"s": "데미스 허사비스",
+"a": "hassabis"
+},
+{
+"t": "성찰하지 않는 삶은 살 만한 삶이 아니다.",
+"s": "소크라테스",
+"a": "socrates"
+},
+{
+"t": "네 의지의 준칙이 언제나 보편적 법칙이 되도록 행하라.",
+"s": "임마누엘 칸트",
+"a": "kant"
+},
+{
+"t": "살아야 할 이유를 아는 사람은 거의 모든 '어떻게'를 견딘다.",
+"s": "프리드리히 니체",
+"a": "nietzsche"
+},
+{
+"t": "가장 슬픈 진실은, 악의 대부분이 선도 악도 아니라고 마음을 정하지 않은 사람들에 의해 저질러진다는 것이다.",
+"s": "한나 아렌트",
+"a": "arendt"
+},
+{
+"t": "인류가 지구를 지배한 것은 진실을 알았기 때문이 아니라, 허구를 함께 믿을 수 있었기 때문이다.",
+"s": "유발 하라리",
+"a": "harari"
+},
+{
+"t": "쓰지 않는 쇠는 녹슨다. 흐르지 않는 물은 썩는다. 쓰이지 않는 지성도 마찬가지다.",
+"s": "레오나르도 다 빈치",
+"a": "leonardo"
+},
+{
+"t": "밤이 낮보다 더 살아 있고 더 풍요롭게 빛난다고 자주 생각한다.",
+"s": "빈센트 반 고흐",
+"a": "vangogh"
+},
+{
+"t": "책은 우리 안의 얼어붙은 바다를 깨는 도끼여야 한다.",
+"s": "프란츠 카프카",
+"a": "kafka"
+},
+{
+"t": "과거를 통제하는 자가 미래를 통제한다.",
+"s": "조지 오웰",
+"a": "orwell"
+},
+{
+"t": "신에게는 아직 열두 척의 배가 남아 있습니다.",
+"s": "이순신",
+"a": "yisunsin"
+},
+{
+"t": "성긴 발로 곡식을 떠서 곧은 바람 일으키니, 한 번 부니 겨가 날고 두 번 부니 낟알 남네.",
+"s": "정약용",
+"a": "jeong"
+},
+{
+"t": "나는 피와 수고와 눈물과 땀밖에 드릴 것이 없습니다.",
+"s": "윈스턴 처칠",
+"a": "churchill"
+}
+];
+
+  /* ---------------- state ---------------- */
+  var state = { cat:"all", q:"", open:null };
+  var bookmarks = read("bookmarks", []);
+  if(!Array.isArray(bookmarks)) bookmarks = [];
+  var bmSet = {};
+  bookmarks.forEach(function(id){ bmSet[id] = true; });
+  var notes = read("notes", {}) || {};
+  var daily = read("daily", []);
+  if(!Array.isArray(daily)) daily = [];
+
+  var listEl = document.getElementById("list");
+  var countEl = document.getElementById("count");
+  var chipsEl = document.getElementById("chips");
+  var searchEl = document.getElementById("search");
+  var toastEl = document.getElementById("toast");
+  var hlTipEl = document.getElementById("hlTip");
+
+  var GRID_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4.4-7 4.4v-16a1 1 0 0 1 1-1z"/></svg>';
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function stripTags(html){
+    var d = document.createElement("div");
+    d.innerHTML = html;
+    return (d.textContent || "").replace(/\s+/g," ");
+  }
+  function clip(s, n){
+    s = String(s || "");
+    return s.length > n ? s.slice(0, n).replace(/\s+$/,"") + "…" : s;
+  }
+  PEOPLE.forEach(function(a){
+    a._search = (a.name + " " + (a.en||"") + " " + a.hook + " " + (a.keywords||"") + " " + stripTags(a.body)).toLowerCase();
+    a._body = a.body;
+    var plain = stripTags(a.body).replace(/\s+/g,"");
+    a.time = Math.max(4, Math.ceil(plain.length / 200)) + "분";
+  });
+
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 1700);
+  }
+
+  /* ---------------- today ---------------- */
+  function pad(n){ return (n<10?"0":"")+n; }
+  function todayKey(d){
+    d = d || new Date();
+    return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  }
+  function dayIndex(){
+    var now = new Date();
+    var start = new Date(now.getFullYear(),0,1);
+    var diff = Math.floor((now - start) / 86400000);
+    return diff % QUOTES.length;
+  }
+  function renderToday(){
+    var q = QUOTES[dayIndex()];
+    document.getElementById("todayQuote").innerHTML =
+      '<span class="qmark">“</span>' + esc(q.t) + '<span class="qmark">”</span>';
+    var now = new Date();
+    var days = ["일","월","화","수","목","금","토"];
+    document.getElementById("todaySrc").textContent =
+      (now.getMonth()+1) + "월 " + now.getDate() + "일 " + days[now.getDay()] + "요일 · " + q.s;
+    var link = document.getElementById("todayLink");
+    if(q.a){ link.setAttribute("data-go", q.a); link.hidden = false; }
+    else { link.hidden = true; link.removeAttribute("data-go"); }
+    var todayEntry = daily.filter(function(e){ return e.d === todayKey(); })[0];
+    document.getElementById("dailyNote").value = todayEntry ? todayEntry.t : "";
+  }
+  function renderDaily(){
+    var box = document.getElementById("dailyList");
+    if(!daily.length){ box.innerHTML = ""; return; }
+    box.innerHTML = daily.slice(0,8).map(function(e,i){
+      var d = e.d.slice(5).replace("-","/");
+      return '<li><span class="d">'+esc(d)+'</span><span class="t">'+esc(e.t)+'</span>'+
+             '<button class="x" type="button" data-del="'+esc(e.d)+'" aria-label="삭제">×</button></li>';
+    }).join("");
+  }
+  document.getElementById("dailySave").addEventListener("click", function(){
+    var input = document.getElementById("dailyNote");
+    var v = input.value.trim();
+    var hint = document.getElementById("dailyHint");
+    if(!v){ input.focus(); return; }
+    var k = todayKey();
+    var idx = -1;
+    daily.forEach(function(e,i){ if(e.d === k) idx = i; });
+    if(idx >= 0) daily[idx].t = v; else daily.unshift({ d:k, t:v });
+    write("daily", daily);
+    renderDaily();
+    hint.textContent = "오늘의 한 줄을 남겼어요.";
+    hint.classList.add("on");
+    setTimeout(function(){ hint.classList.remove("on"); }, 2400);
+  });
+  document.getElementById("dailyNote").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); document.getElementById("dailySave").click(); }
+  });
+  document.getElementById("dailyList").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-del]");
+    if(!btn) return;
+    var k = btn.getAttribute("data-del");
+    daily = daily.filter(function(en){ return en.d !== k; });
+    write("daily", daily);
+    renderDaily();
+    renderToday();
+    toast("기록을 지웠어요");
+  });
+
+  /* ---------------- chips ---------------- */
+  function bmCount(){ return PEOPLE.filter(function(a){ return bmSet[a.id]; }).length; }
+  function renderChips(){
+    var html = CATS.map(function(c){
+      var n = c.id === "all" ? PEOPLE.length : PEOPLE.filter(function(a){ return a.cat === c.id; }).length;
+      return '<button class="chip" type="button" data-cat="'+c.id+'" aria-pressed="'+(state.cat===c.id?'true':'false')+'">'+
+             c.label+'<span class="n">'+n+'</span></button>';
+    }).join("");
+    html += '<button class="chip" type="button" data-cat="__bm" aria-pressed="'+(state.cat==="__bm"?'true':'false')+'">'+
+            '북마크<span class="n">'+bmCount()+'</span></button>';
+    chipsEl.innerHTML = html;
+  }
+  chipsEl.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-cat]");
+    if(!btn) return;
+    state.cat = btn.getAttribute("data-cat");
+    state.open = null;
+    renderChips();
+    renderList();
+    updateHlUI();
+  });
+
+  /* ---------------- filtering ---------------- */
+  function matched(){
+    var q = state.q.trim().toLowerCase();
+    return PEOPLE.filter(function(a){
+      if(state.cat === "__bm"){ if(!bmSet[a.id]) return false; }
+      else if(state.cat !== "all" && a.cat !== state.cat) return false;
+      if(q && a._search.indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+
+  function barOffset(){
+    var t = document.getElementById("toolbar");
+    return (t ? t.offsetHeight : 0) + 12;
+  }
+
+  function cardHTML(a, idx){
+    var cat = CATS.filter(function(c){ return c.id === a.cat; })[0] || {label:""};
+    var on = state.open === a.id;
+    var marked = !!bmSet[a.id];
+    var body = a._body;
+    var noteVal = notes[a.id] || "";
+    return '<article class="card'+(on?' open':'')+'" data-id="'+a.id+'">'+
+      '<div class="card-head">'+
+        '<button class="card-toggle" type="button" aria-expanded="'+(on?'true':'false')+'">'+
+          '<span class="meta"><span class="badge b-'+a.cat+'">'+cat.label+'</span>'+
+            '<span class="life">'+esc(a.life)+' · '+esc(a.nation)+' · '+esc(a.field)+'</span>'+
+          '</span>'+
+          '<h2 class="card-title">'+esc(a.name)+(a.en?'<span class="en">'+esc(a.en)+'</span>':'')+'</h2>'+
+          '<p class="card-hook"><span class="hk">한 줄 정의</span>'+esc(a.hook)+'</p>'+
+          '<p class="card-achieve"><span class="ak">핵심 업적</span>'+esc(a.achieve||"")+'</p>'+
+          (a.quote ? '<p class="card-quote">“'+esc(clip(a.quote, 52))+'”</p>' : '')+
+        '</button>'+
+        '<button class="mark'+(marked?' on':'')+'" type="button" data-bm="'+a.id+'" aria-label="북마크" aria-pressed="'+(marked?'true':'false')+'">'+GRID_ICON+'</button>'+
+      '</div>'+
+      '<div class="panel"><div class="panel-inner">'+
+        '<div class="body">'+body+'</div>'+
+        (a.youtubeUrl ? '<a class="yt-link" href="'+a.youtubeUrl+'" target="_blank" rel="noopener noreferrer">▶ '+esc(a.youtubeLabel)+'</a>' : '')+
+        (a.question ? '<div class="ponder"><span class="lab">곱씹어 보기</span><p>'+esc(a.question)+'</p></div>' : '')+
+        (a.tags ? '<p class="taglist"><b>키워드</b>'+esc(a.tags)+'</p>' : '')+
+        '<div class="note">'+
+          '<label for="note-'+a.id+'">이 사람에 남기는 한 줄</label>'+
+          '<textarea id="note-'+a.id+'" data-note="'+a.id+'" rows="2" placeholder="떠오른 생각, 수업에서 쓸 이야기, 더 찾아볼 것">'+esc(noteVal)+'</textarea>'+
+          '<span class="note-state" data-state="'+a.id+'"></span>'+
+        '</div>'+
+        '<div class="card-foot"><button class="close-btn" type="button" data-close="1">접어 두기 ↑</button><span class="read">'+a.time+'</span></div>'+
+      '</div></div>'+
+    '</article>';
+  }
+
+  function renderList(){
+    if(state.cat === "__hl"){ renderHighlights(); return; }
+    var items = matched();
+    var label = state.cat === "__bm" ? "북마크한 인물" : "인물";
+    countEl.textContent = items.length ? items.length + "명의 " + label : "";
+    if(hlTipEl) hlTipEl.hidden = !(highlights.length === 0 && !state.q.trim());
+    if(!items.length){
+      var isBm = state.cat === "__bm";
+      var q = state.q.trim();
+      listEl.innerHTML = '<div class="empty"><b>아직 여기엔 사람이 없어요</b>'+
+        (q ? '“'+esc(q)+'”에 해당하는 인물을 찾지 못했어요.<br>다른 이름이나 단어로 찾아보실래요?' :
+         (isBm ? '인물 오른쪽의 책갈피 표시를 누르면<br>여기에 모아 둘 수 있어요.' :
+          '다른 분류를 눌러 보세요.'))+'</div>';
+      return;
+    }
+    listEl.innerHTML = items.map(cardHTML).join("");
+    paintAll();
+  }
+
+  /* ---------------- interactions on list ---------------- */
+  listEl.addEventListener("click", function(e){
+    var bmBtn = e.target.closest("[data-bm]");
+    if(bmBtn){
+      e.preventDefault();
+      var id = bmBtn.getAttribute("data-bm");
+      if(bmSet[id]){ delete bmSet[id]; }
+      else { bmSet[id] = true; }
+      var arr = Object.keys(bmSet);
+      write("bookmarks", arr);
+      bmBtn.classList.toggle("on", !!bmSet[id]);
+      bmBtn.setAttribute("aria-pressed", bmSet[id] ? "true" : "false");
+      renderChips();
+      if(state.cat === "__bm"){ renderList(); }
+      toast(bmSet[id] ? "책갈피에 꽂아 두었어요" : "책갈피에서 뺐어요");
+      return;
+    }
+    var closeBtn = e.target.closest("[data-close]");
+    if(closeBtn){
+      var card0 = closeBtn.closest(".card");
+      card0.classList.remove("open");
+      var t0 = card0.querySelector(".card-toggle");
+      if(t0) t0.setAttribute("aria-expanded","false");
+      state.open = null;
+      return;
+    }
+    var toggle = e.target.closest(".card-toggle");
+    if(toggle){
+      var card = toggle.closest(".card");
+      var wasOpen = card.classList.contains("open");
+      Array.prototype.forEach.call(listEl.querySelectorAll(".card.open"), function(c){
+        c.classList.remove("open");
+        var t = c.querySelector(".card-toggle");
+        if(t) t.setAttribute("aria-expanded","false");
+      });
+      if(!wasOpen){
+        card.classList.add("open");
+        toggle.setAttribute("aria-expanded","true");
+        state.open = card.getAttribute("data-id");
+        setTimeout(function(){
+          var r2 = card.getBoundingClientRect();
+          if(r2.top < barOffset() || r2.top > window.innerHeight - 170){
+            window.scrollTo({ top: window.pageYOffset + r2.top - barOffset(), behavior: "smooth" });
+          }
+        }, 430);
+      } else {
+        state.open = null;
+      }
+    }
+  });
+
+  var noteTimers = {};
+  listEl.addEventListener("input", function(e){
+    var ta = e.target.closest("[data-note]");
+    if(!ta) return;
+    var id = ta.getAttribute("data-note");
+    var val = ta.value;
+    clearTimeout(noteTimers[id]);
+    noteTimers[id] = setTimeout(function(){
+      if(val.trim()) notes[id] = val.trim(); else delete notes[id];
+      write("notes", notes);
+      var s = listEl.querySelector('[data-state="'+id+'"]');
+      if(s){ s.textContent = "저장했어요"; s.classList.add("on");
+        setTimeout(function(){ s.classList.remove("on"); }, 1500); }
+    }, 450);
+  });
+
+  searchEl.addEventListener("input", function(){
+    state.q = searchEl.value;
+    state.open = null;
+    renderList();
+  });
+
+  function focusCard(id){
+    state.q = ""; searchEl.value = "";
+    if(state.cat === "__bm" && !bmSet[id]) state.cat = "all";
+    if(state.cat === "__hl") state.cat = "all";
+    state.open = id;
+    renderChips();
+    renderList();
+    setTimeout(function(){
+      var card = listEl.querySelector('.card[data-id="'+id+'"]');
+      if(!card) return;
+      var top = card.getBoundingClientRect().top + window.pageYOffset - barOffset();
+      window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
+    }, 60);
+  }
+
+  document.getElementById("pickBtn").addEventListener("click", function(){
+    var pool = matched();
+    if(!pool.length) pool = PEOPLE;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    focusCard(pick.id);
+  });
+
+  document.getElementById("todayLink").addEventListener("click", function(){
+    var id = this.getAttribute("data-go");
+    if(id) focusCard(id);
+  });
+
+  /* ---------------- highlights ---------------- */
+  var highlights = read("highlights", []);
+  if(!Array.isArray(highlights)) highlights = [];
+  highlights = highlights.filter(function(h){
+    return h && typeof h.id === "string" && typeof h.a === "string" &&
+      typeof h.b === "number" && typeof h.s === "number" && typeof h.e === "number" && h.e > h.s;
+  });
+
+  var hlMode = false;
+  var pendingSel = null;
+  var hlBarEl = document.getElementById("hlBar");
+  var hlPrevEl = document.getElementById("hlPrev");
+  var hlPopEl = document.getElementById("hlPop");
+  var hlModeBtn = document.getElementById("hlModeBtn");
+  var hlAllBtn = document.getElementById("hlAllBtn");
+  var popTarget = null;
+
+  function hlNewId(){ return "h" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function hlSave(){ write("highlights", highlights); }
+  function personOf(id){
+    return PEOPLE.filter(function(a){ return a.id === id; })[0] || null;
+  }
+
+  function updateHlUI(){
+    if(hlTipEl) hlTipEl.hidden = !(highlights.length === 0 && state.cat !== "__hl" && !state.q.trim());
+    var c = document.getElementById("hlCount");
+    if(c) c.textContent = String(highlights.length);
+    if(hlAllBtn) hlAllBtn.setAttribute("aria-pressed", state.cat === "__hl" ? "true" : "false");
+    if(hlModeBtn) hlModeBtn.setAttribute("aria-pressed", hlMode ? "true" : "false");
+  }
+
+  function hlBlocks(card){
+    var body = card.querySelector(".body");
+    if(!body) return [];
+    var out = [];
+    Array.prototype.forEach.call(body.children, function(el){
+      if(el.tagName === "P" || el.tagName === "BLOCKQUOTE"){
+        el.setAttribute("data-blk", String(out.length));
+        out.push(el);
+      }
+    });
+    return out;
+  }
+  function blockOfNode(node){
+    var el = node && node.nodeType === 3 ? node.parentNode : node;
+    while(el && el !== document){
+      if(el.nodeType === 1 && el.hasAttribute && el.hasAttribute("data-blk")) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  function textNodesOf(el){
+    var out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false), n;
+    while((n = w.nextNode())){ if(n.data.length) out.push(n); }
+    return out;
+  }
+  function wrapRange(el, start, end, hid){
+    if(end <= start) return false;
+    var nodes = textNodesOf(el);
+    var pos = 0, jobs = [];
+    nodes.forEach(function(n){
+      var len = n.data.length;
+      var s = Math.max(start, pos), e = Math.min(end, pos + len);
+      if(e > s) jobs.push({ node:n, s:s - pos, e:e - pos });
+      pos += len;
+    });
+    if(!jobs.length) return false;
+    jobs.reverse().forEach(function(j){
+      var n = j.node;
+      n.splitText(j.e);
+      var target = j.s > 0 ? n.splitText(j.s) : n;
+      var m = document.createElement("mark");
+      m.className = "hl";
+      m.setAttribute("data-hl", hid);
+      target.parentNode.insertBefore(m, target);
+      m.appendChild(target);
+    });
+    return true;
+  }
+  function paintCard(card){
+    var aid = card.getAttribute("data-id");
+    var blocks = hlBlocks(card);
+    if(!blocks.length) return;
+    highlights.forEach(function(h){
+      if(h.a !== aid) return;
+      var b = blocks[h.b];
+      if(!b) return;
+      wrapRange(b, h.s, h.e, h.id);
+    });
+  }
+  function paintAll(){
+    Array.prototype.forEach.call(listEl.querySelectorAll(".card"), paintCard);
+  }
+
+  function localOffset(block, container, offset){
+    try{
+      var r = document.createRange();
+      r.setStart(block, 0);
+      r.setEnd(container, offset);
+      return r.toString().length;
+    }catch(e){ return -1; }
+  }
+
+  function selectionSegments(){
+    var sel = window.getSelection ? window.getSelection() : null;
+    if(!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
+    var range = sel.getRangeAt(0);
+    if(range.collapsed) return null;
+    var sBlock = blockOfNode(range.startContainer);
+    var eBlock = blockOfNode(range.endContainer);
+    if(!sBlock || !eBlock) return null;
+    var card = sBlock.closest(".card");
+    if(!card || eBlock.closest(".card") !== card) return null;
+    var body = sBlock.parentNode;
+    if(!body || body !== eBlock.parentNode) return null;
+    var blocks = Array.prototype.slice.call(body.children).filter(function(el){
+      return el.tagName === "P" || el.tagName === "BLOCKQUOTE";
+    });
+    var i1 = blocks.indexOf(sBlock), i2 = blocks.indexOf(eBlock);
+    if(i1 < 0 || i2 < 0) return null;
+    var aid = card.getAttribute("data-id");
+    var segs = [];
+    for(var i = Math.min(i1, i2); i <= Math.max(i1, i2); i++){
+      var b = blocks[i];
+      var full = b.textContent || "";
+      var s = (i === i1) ? localOffset(b, range.startContainer, range.startOffset) : 0;
+      var e = (i === i2) ? localOffset(b, range.endContainer, range.endOffset) : full.length;
+      if(s < 0) s = 0;
+      if(e < 0 || e > full.length) e = full.length;
+      if(e <= s) continue;
+      var t = full.slice(s, e).replace(/\s+/g, " ").trim();
+      if(!t) continue;
+      segs.push({ a:aid, b:i, s:s, e:e, t:t });
+    }
+    return segs.length ? segs : null;
+  }
+
+  function addSegments(segs){
+    var added = 0;
+    segs.forEach(function(seg){
+      var dup = highlights.some(function(h){
+        return h.a === seg.a && h.b === seg.b && h.s === seg.s && h.e === seg.e;
+      });
+      if(dup) return;
+      highlights.push({ id:hlNewId(), a:seg.a, b:seg.b, s:seg.s, e:seg.e, t:seg.t, at:Date.now() });
+      added++;
+    });
+    if(!added){ toast("이미 밑줄이 그어진 곳이에요"); return; }
+    hlSave();
+    renderList();
+    updateHlUI();
+    toast(added > 1 ? added + "곳에 밑줄을 그었어요" : "밑줄을 그었어요 · ‘밑줄 모음’에서 보기");
+  }
+
+  var hlSelTimer = null;
+  document.addEventListener("selectionchange", function(){
+    if(hlMode) return;
+    clearTimeout(hlSelTimer);
+    hlSelTimer = setTimeout(function(){
+      var segs = selectionSegments();
+      if(segs){
+        pendingSel = segs;
+        var txt = segs.map(function(s){ return s.t; }).join(" ");
+        hlPrevEl.textContent = txt.length > 22 ? txt.slice(0, 22) + "…" : txt;
+        hlBarEl.classList.add("on");
+      } else {
+        pendingSel = null;
+        hlBarEl.classList.remove("on");
+      }
+    }, 120);
+  });
+
+  function closeHlBar(){
+    pendingSel = null;
+    hlBarEl.classList.remove("on");
+    var sel = window.getSelection ? window.getSelection() : null;
+    if(sel && sel.removeAllRanges) sel.removeAllRanges();
+  }
+  function makeFromSelection(){
+    var segs = pendingSel;
+    if(!segs) return;
+    closeHlBar();
+    addSegments(segs);
+  }
+  var hlMakeEl = document.getElementById("hlMake");
+  var hlNoEl = document.getElementById("hlNo");
+  hlMakeEl.addEventListener("pointerdown", function(e){ e.preventDefault(); makeFromSelection(); });
+  hlMakeEl.addEventListener("click", function(e){ e.preventDefault(); makeFromSelection(); });
+  hlNoEl.addEventListener("pointerdown", function(e){ e.preventDefault(); closeHlBar(); });
+  hlNoEl.addEventListener("click", function(e){ e.preventDefault(); closeHlBar(); });
+
+  function hideHlPop(){ hlPopEl.classList.remove("on"); }
+  listEl.addEventListener("click", function(e){
+    if(e.target.closest("[data-hlx]")) return;
+    var m = e.target.closest("mark.hl");
+    if(!m){ hideHlPop(); return; }
+    e.preventDefault();
+    e.stopPropagation();
+    popTarget = m.getAttribute("data-hl");
+    var r = m.getBoundingClientRect();
+    var left = Math.min(Math.max(r.left + r.width / 2, 70), window.innerWidth - 70);
+    hlPopEl.style.left = left + "px";
+    hlPopEl.style.top = Math.max(r.top - 8, 48) + "px";
+    hlPopEl.classList.add("on");
+  });
+  hlPopEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-hlx]");
+    if(!b){ return; }
+    hideHlPop();
+    if(b.getAttribute("data-hlx") !== "del" || !popTarget) return;
+    highlights = highlights.filter(function(h){ return h.id !== popTarget; });
+    popTarget = null;
+    hlSave();
+    renderList();
+    updateHlUI();
+    toast("밑줄을 지웠어요");
+  });
+  document.addEventListener("pointerdown", function(e){
+    if(!hlPopEl.classList.contains("on")) return;
+    if(hlPopEl.contains(e.target)) return;
+    if(e.target.closest && e.target.closest("mark.hl")) return;
+    hideHlPop();
+  }, true);
+  window.addEventListener("scroll", hideHlPop, { passive:true });
+
+  var SENT_END = /[.!?。？！…]/;
+  var SENT_TAIL = /["'”’）)\]]/;
+
+  function caretPoint(x, y){
+    try{
+      if(document.caretRangeFromPoint){
+        var r = document.caretRangeFromPoint(x, y);
+        if(r) return { node:r.startContainer, offset:r.startOffset };
+      }
+      if(document.caretPositionFromPoint){
+        var p = document.caretPositionFromPoint(x, y);
+        if(p) return { node:p.offsetNode, offset:p.offset };
+      }
+    }catch(e){}
+    return null;
+  }
+  function sentenceAt(block, node, offset){
+    var text = block.textContent || "";
+    if(!text) return null;
+    var local = localOffset(block, node, offset);
+    if(local < 0) return null;
+    if(local > text.length) local = text.length;
+    var s = local, e = local;
+    while(s > 0){
+      var c = text.charAt(s - 1);
+      if(SENT_END.test(c)){
+        while(s < text.length && (SENT_TAIL.test(text.charAt(s)) || /\s/.test(text.charAt(s)))) s++;
+        break;
+      }
+      if(c === "\n") break;
+      s--;
+    }
+    while(e < text.length){
+      var c2 = text.charAt(e);
+      e++;
+      if(SENT_END.test(c2)){
+        while(e < text.length && SENT_TAIL.test(text.charAt(e))) e++;
+        break;
+      }
+    }
+    while(s < e && /\s/.test(text.charAt(s))) s++;
+    while(e > s && /\s/.test(text.charAt(e - 1))) e--;
+    if(e <= s) return null;
+    var t = text.slice(s, e).replace(/\s+/g, " ").trim();
+    if(!t) return null;
+    return { s:s, e:e, t:t };
+  }
+  function setHlMode(on){
+    hlMode = !!on;
+    document.body.classList.toggle("hl-mode", hlMode);
+    updateHlUI();
+    if(hlMode){
+      closeHlBar();
+      toast("밑줄 모드 · 문장을 한 번 탭하면 밑줄이 그어져요");
+    }
+  }
+  hlModeBtn.addEventListener("click", function(){ setHlMode(!hlMode); });
+
+  listEl.addEventListener("click", function(e){
+    if(!hlMode) return;
+    if(e.target.closest("mark.hl")) return;
+    var block = e.target.closest("[data-blk]");
+    if(!block) return;
+    var card = block.closest(".card");
+    if(!card) return;
+    var aid = card.getAttribute("data-id");
+    var idx = parseInt(block.getAttribute("data-blk"), 10);
+    if(isNaN(idx)) return;
+    var pos = caretPoint(e.clientX, e.clientY);
+    var seg = pos ? sentenceAt(block, pos.node, pos.offset) : null;
+    if(!seg){
+      var full = block.textContent || "";
+      var tt = full.replace(/\s+/g, " ").trim();
+      if(tt) seg = { s:0, e:full.length, t:tt };
+    }
+    if(!seg) return;
+    var hit = highlights.filter(function(h){
+      return h.a === aid && h.b === idx && h.s < seg.e && h.e > seg.s;
+    })[0];
+    if(hit){
+      highlights = highlights.filter(function(h){ return h.id !== hit.id; });
+      hlSave();
+      renderList();
+      updateHlUI();
+      toast("밑줄을 지웠어요");
+      return;
+    }
+    highlights.push({ id:hlNewId(), a:aid, b:idx, s:seg.s, e:seg.e, t:seg.t, at:Date.now() });
+    hlSave();
+    renderList();
+    updateHlUI();
+    toast("밑줄을 그었어요 · ‘밑줄 모음’에서 보기");
+  });
+
+  function hlDate(ts){
+    var d = new Date(ts);
+    if(!d || isNaN(d.getTime())) return "";
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+  }
+  function renderHighlights(){
+    var q = state.q.trim().toLowerCase();
+    var items = highlights.slice().sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+    if(q){
+      items = items.filter(function(h){
+        var art = personOf(h.a);
+        var hay = (h.t || "") + " " + (art ? art.name : "");
+        return hay.toLowerCase().indexOf(q) !== -1;
+      });
+    }
+    countEl.textContent = items.length ? items.length + "개의 밑줄" : "";
+    if(hlTipEl) hlTipEl.hidden = true;
+    if(!items.length){
+      listEl.innerHTML = '<div class="empty"><b>' +
+        (q ? "찾는 밑줄이 없어요" : "아직 모아 둔 밑줄이 없어요") + '</b>' +
+        (q ? '다른 단어로 찾아보실래요?' :
+          '인물을 읽다가 마음에 드는 문장을 선택해<br>🖍️ 밑줄을 그어 보세요.<br>‘밑줄 모드’를 켜면 탭 한 번으로도 그을 수 있어요.') +
+        '</div>';
+      return;
+    }
+    listEl.innerHTML = '<div class="hlview">' + items.map(function(h){
+      var art = personOf(h.a);
+      var cat = art ? (CATS.filter(function(c){ return c.id === art.cat; })[0] || { label:"" }) : { label:"" };
+      return '<article class="hl-card" data-hcard="' + esc(h.id) + '">' +
+        '<div class="hl-meta">' +
+          (art ? '<span class="badge b-' + art.cat + '">' + cat.label + '</span>' +
+                 '<span class="hl-src">' + esc(art.name) + '</span>' :
+                 '<span class="hl-src">지난 기록</span>') +
+        '</div>' +
+        '<blockquote class="hl-quote">' + esc(h.t || "") + '</blockquote>' +
+        '<div class="hl-card-foot">' +
+          '<span class="d">' + esc(hlDate(h.at)) + '</span>' +
+          '<span class="acts">' +
+            (art ? '<button class="go" type="button" data-hlgo="' + esc(h.a) + '">원문 보기 →</button>' : '') +
+            '<button type="button" data-hldel="' + esc(h.id) + '">삭제</button>' +
+          '</span>' +
+        '</div>' +
+      '</article>';
+    }).join("") + '</div>';
+  }
+
+  listEl.addEventListener("click", function(e){
+    var del = e.target.closest("[data-hldel]");
+    if(del){
+      var hid = del.getAttribute("data-hldel");
+      highlights = highlights.filter(function(h){ return h.id !== hid; });
+      hlSave();
+      renderList();
+      updateHlUI();
+      toast("밑줄을 지웠어요");
+      return;
+    }
+    var go = e.target.closest("[data-hlgo]");
+    if(go){
+      state.cat = "all";
+      state.q = "";
+      searchEl.value = "";
+      renderChips();
+      focusCard(go.getAttribute("data-hlgo"));
+      updateHlUI();
+    }
+  });
+
+  hlAllBtn.addEventListener("click", function(){
+    if(state.cat === "__hl"){ state.cat = "all"; }
+    else { state.cat = "__hl"; state.open = null; }
+    renderChips();
+    renderList();
+    updateHlUI();
+  });
+
+  /* ---------------- init ---------------- */
+  renderChannels();
+  renderToday();
+  renderDaily();
+  renderChips();
+  updateHlUI();
+  renderList();
+})();
+</script>
+</body>
+</html>
