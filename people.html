@@ -251,8 +251,13 @@
     padding:2px 5px;margin-right:6px;vertical-align:1px;line-height:1.3;font-weight:500;
   }
   .card-quote{
-    font-family:var(--serif);font-size:14.5px;color:var(--ink-3);
+    font-family:var(--serif);font-size:14.5px;color:#5F5749;
     line-height:1.78;margin:7px 0 0;letter-spacing:-.01em;text-wrap:pretty;
+  }
+  .card-quote .qk{
+    display:inline-block;font-family:var(--sans);font-size:9.5px;letter-spacing:.12em;
+    color:var(--gold);border:1px solid rgba(134,112,58,.28);border-radius:2px;
+    padding:2px 5px;margin-right:6px;vertical-align:1px;line-height:1.3;font-weight:500;
   }
   .card.open .card-quote{color:var(--ink-2)}
   .mark{
@@ -1301,7 +1306,7 @@
           '<h2 class="card-title">'+esc(a.name)+(a.en?'<span class="en">'+esc(a.en)+'</span>':'')+'</h2>'+
           '<p class="card-hook"><span class="hk">한 줄 정의</span>'+esc(a.hook)+'</p>'+
           '<p class="card-achieve"><span class="ak">핵심 업적</span>'+esc(a.achieve||"")+'</p>'+
-          (a.quote ? '<p class="card-quote">“'+esc(clip(a.quote, 52))+'”</p>' : '')+
+          (a.quote ? '<p class="card-quote"><span class="qk">대표 명언</span>“'+esc(clip(a.quote, 52))+'”</p>' : '')+
         '</button>'+
         '<button class="mark'+(marked?' on':'')+'" type="button" data-bm="'+a.id+'" aria-label="북마크" aria-pressed="'+(marked?'true':'false')+'">'+GRID_ICON+'</button>'+
       '</div>'+
