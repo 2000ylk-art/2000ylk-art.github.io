@@ -1901,6 +1901,23 @@
   });
 
   /* ---------------- init ---------------- */
+  /* 나만의 집에서 ?view=highlights 로 들어오면 곧바로 밑줄 모음 뷰로 연다 */
+  function openViewFromQuery(){
+    var qs = "";
+    try { qs = String(location.search || "").replace(/^\?/, ""); } catch(e){ qs = ""; }
+    if(!qs) return;
+    var parts = qs.split("&");
+    for(var i = 0; i < parts.length; i++){
+      var kv = parts[i].split("=");
+      if(kv[0] !== "view") continue;
+      var v = kv.length > 1 ? kv[1] : "";
+      try { v = decodeURIComponent(v); } catch(e){}
+      v = String(v).replace(/\+$/, "").toLowerCase();
+      if(v === "highlights"){ state.cat = "__hl"; state.open = null; }
+      break;
+    }
+  }
+  openViewFromQuery();
   renderChannels();
   renderToday();
   renderDaily();
