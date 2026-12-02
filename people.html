@@ -376,6 +376,12 @@
     -webkit-box-decoration-break:clone;box-decoration-break:clone;
   }
   .body mark.hl:hover{background:linear-gradient(transparent 52%,rgba(216,189,101,.74) 52%)}
+  .body mark.hl-anchor{
+    background:rgba(216,189,101,.26);
+    border-bottom:1px dashed rgba(74,92,62,.8);
+    color:inherit;padding:0 1px;border-radius:2px;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  }
 
   .hlbar{
     position:fixed;left:50%;bottom:16px;transform:translate(-50%,16px);
@@ -508,7 +514,7 @@
   </div>
 
   <p class="result-count" id="count"></p>
-  <p class="hl-tip" id="hlTip" hidden>🖍️ 마음에 드는 문장을 드래그(휴대폰은 길게 누르기)하면 밑줄을 그을 수 있어요. ‘밑줄 모드’를 켜면 탭 한 번으로도 그어집니다.</p>
+  <p class="hl-tip" id="hlTip" hidden>🖍️ 마음에 드는 부분을 드래그(휴대폰은 길게 누르기)하면 그 부분만 밑줄이 그어져요. ‘밑줄 모드’를 켜면 시작할 곳과 끝낼 곳을 두 번 눌러 원하는 구간만 그을 수 있어요.</p>
   <main id="list"></main>
 
   <footer class="foot">
@@ -1326,11 +1332,12 @@
   }
 
   function renderList(){
+    hlSeed = null;
     if(state.cat === "__hl"){ renderHighlights(); return; }
     var items = matched();
     var label = state.cat === "__bm" ? "북마크한 인물" : "인물";
     countEl.textContent = items.length ? items.length + "명의 " + label : "";
-    if(hlTipEl) hlTipEl.hidden = !(highlights.length === 0 && !state.q.trim());
+    if(hlTipEl && !hlMode) hlTipEl.hidden = !(highlights.length === 0 && !state.q.trim());
     if(!items.length){
       var isBm = state.cat === "__bm";
       var q = state.q.trim();
@@ -1467,8 +1474,18 @@
     return PEOPLE.filter(function(a){ return a.id === id; })[0] || null;
   }
 
+  var HL_TIP_TEXT = hlTipEl ? hlTipEl.textContent : "";
+  var HL_MODE_TIP = "🖍️ 시작할 부분을 누르고, 끝낼 부분을 눌러 주세요. 같은 곳을 두 번 누르면 그 한 어절만 그어져요. 드래그해서 골라도 됩니다.";
   function updateHlUI(){
-    if(hlTipEl) hlTipEl.hidden = !(highlights.length === 0 && state.cat !== "__hl" && !state.q.trim());
+    if(hlTipEl){
+      if(hlMode){
+        if(hlTipEl.textContent !== HL_MODE_TIP) hlTipEl.textContent = HL_MODE_TIP;
+        hlTipEl.hidden = false;
+      } else {
+        if(hlTipEl.textContent !== HL_TIP_TEXT) hlTipEl.textContent = HL_TIP_TEXT;
+        hlTipEl.hidden = !(highlights.length === 0 && state.cat !== "__hl" && !state.q.trim());
+      }
+    }
     var c = document.getElementById("hlCount");
     if(c) c.textContent = String(highlights.length);
     if(hlAllBtn) hlAllBtn.setAttribute("aria-pressed", state.cat === "__hl" ? "true" : "false");
@@ -1500,7 +1517,7 @@
     while((n = w.nextNode())){ if(n.data.length) out.push(n); }
     return out;
   }
-  function wrapRange(el, start, end, hid){
+  function wrapRange(el, start, end, hid, cls){
     if(end <= start) return false;
     var nodes = textNodesOf(el);
     var pos = 0, jobs = [];
@@ -1516,8 +1533,8 @@
       n.splitText(j.e);
       var target = j.s > 0 ? n.splitText(j.s) : n;
       var m = document.createElement("mark");
-      m.className = "hl";
-      m.setAttribute("data-hl", hid);
+      m.className = cls || "hl";
+      if(hid) m.setAttribute("data-hl", hid);
       target.parentNode.insertBefore(m, target);
       m.appendChild(target);
     });
@@ -1600,7 +1617,6 @@
 
   var hlSelTimer = null;
   document.addEventListener("selectionchange", function(){
-    if(hlMode) return;
     clearTimeout(hlSelTimer);
     hlSelTimer = setTimeout(function(){
       var segs = selectionSegments();
@@ -1626,6 +1642,7 @@
     var segs = pendingSel;
     if(!segs) return;
     closeHlBar();
+    hlGuardUntil = Date.now() + 400;
     addSegments(segs);
   }
   var hlMakeEl = document.getElementById("hlMake");
@@ -1669,8 +1686,9 @@
   }, true);
   window.addEventListener("scroll", hideHlPop, { passive:true });
 
-  var SENT_END = /[.!?。？！…]/;
-  var SENT_TAIL = /["'”’）)\]]/;
+  /* --- 밑줄 모드: 시작 어절 → 끝 어절, 두 번 톡톡 --- */
+  var hlSeed = null;
+  var hlGuardUntil = 0;
 
   function caretPoint(x, y){
     try{
@@ -1685,44 +1703,82 @@
     }catch(e){}
     return null;
   }
-  function sentenceAt(block, node, offset){
+
+  function wordAt(block, node, offset){
     var text = block.textContent || "";
     if(!text) return null;
     var local = localOffset(block, node, offset);
     if(local < 0) return null;
     if(local > text.length) local = text.length;
-    var s = local, e = local;
-    while(s > 0){
-      var c = text.charAt(s - 1);
-      if(SENT_END.test(c)){
-        while(s < text.length && (SENT_TAIL.test(text.charAt(s)) || /\s/.test(text.charAt(s)))) s++;
-        break;
-      }
-      if(c === "\n") break;
-      s--;
-    }
-    while(e < text.length){
-      var c2 = text.charAt(e);
-      e++;
-      if(SENT_END.test(c2)){
-        while(e < text.length && SENT_TAIL.test(text.charAt(e))) e++;
-        break;
-      }
-    }
-    while(s < e && /\s/.test(text.charAt(s))) s++;
-    while(e > s && /\s/.test(text.charAt(e - 1))) e--;
-    if(e <= s) return null;
-    var t = text.slice(s, e).replace(/\s+/g, " ").trim();
-    if(!t) return null;
+    var i = local;
+    if(i > 0 && (i >= text.length || /\s/.test(text.charAt(i))) && !/\s/.test(text.charAt(i - 1))) i--;
+    while(i < text.length && /\s/.test(text.charAt(i))) i++;
+    if(i >= text.length) return null;
+    var s = i, e = i + 1;
+    while(s > 0 && !/\s/.test(text.charAt(s - 1))) s--;
+    while(e < text.length && !/\s/.test(text.charAt(e))) e++;
+    var t = text.slice(s, e);
+    if(!t || !/\S/.test(t)) return null;
     return { s:s, e:e, t:t };
   }
+
+  function clearHlSeed(){
+    hlSeed = null;
+    Array.prototype.forEach.call(listEl.querySelectorAll("mark.hl-anchor"), function(m){
+      var p = m.parentNode;
+      if(!p) return;
+      while(m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m);
+    });
+    Array.prototype.forEach.call(listEl.querySelectorAll("[data-blk]"), function(b){
+      if(b.normalize) b.normalize();
+    });
+  }
+
+  function pushSeg(blocks, i, s, e, out){
+    var full = blocks[i].textContent || "";
+    if(s < 0) s = 0;
+    if(e > full.length) e = full.length;
+    while(s < e && /\s/.test(full.charAt(s))) s++;
+    while(e > s && /\s/.test(full.charAt(e - 1))) e--;
+    if(e <= s) return;
+    var t = full.slice(s, e).replace(/\s+/g, " ").trim();
+    if(!t) return;
+    out.push({ b:i, s:s, e:e, t:t });
+  }
+  function spanSegments(blocks, p, q){
+    var out = [];
+    if(p.i === q.i){
+      pushSeg(blocks, p.i, Math.min(p.s, q.s), Math.max(p.e, q.e), out);
+      return out;
+    }
+    var first = p.i < q.i ? p : q, last = p.i < q.i ? q : p;
+    pushSeg(blocks, first.i, first.s, (blocks[first.i].textContent || "").length, out);
+    for(var i = first.i + 1; i < last.i; i++) pushSeg(blocks, i, 0, (blocks[i].textContent || "").length, out);
+    pushSeg(blocks, last.i, 0, last.e, out);
+    return out;
+  }
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && hlSeed){
+      clearHlSeed();
+      toast("시작점을 지웠어요");
+    }
+  });
+  document.addEventListener("pointerdown", function(e){
+    if(!hlSeed) return;
+    if(e.target.closest && e.target.closest("#list")) return;
+    clearHlSeed();
+  }, true);
+
   function setHlMode(on){
     hlMode = !!on;
     document.body.classList.toggle("hl-mode", hlMode);
+    if(!hlMode) clearHlSeed();
     updateHlUI();
     if(hlMode){
       closeHlBar();
-      toast("밑줄 모드 · 문장을 한 번 탭하면 밑줄이 그어져요");
+      toast("밑줄 모드 · 시작할 부분을 누르고, 끝낼 부분을 눌러 주세요");
     }
   }
   hlModeBtn.addEventListener("click", function(){ setHlMode(!hlMode); });
@@ -1730,37 +1786,42 @@
   listEl.addEventListener("click", function(e){
     if(!hlMode) return;
     if(e.target.closest("mark.hl")) return;
+    if(Date.now() < hlGuardUntil) return;
+    var sel = window.getSelection ? window.getSelection() : null;
+    if(sel && !sel.isCollapsed) return;
     var block = e.target.closest("[data-blk]");
     if(!block) return;
     var card = block.closest(".card");
     if(!card) return;
     var aid = card.getAttribute("data-id");
-    var idx = parseInt(block.getAttribute("data-blk"), 10);
+    var blocks = hlBlocks(card);
+    var idx = blocks.indexOf(block);
+    if(idx < 0) idx = parseInt(block.getAttribute("data-blk"), 10);
     if(isNaN(idx)) return;
     var pos = caretPoint(e.clientX, e.clientY);
-    var seg = pos ? sentenceAt(block, pos.node, pos.offset) : null;
-    if(!seg){
-      var full = block.textContent || "";
-      var tt = full.replace(/\s+/g, " ").trim();
-      if(tt) seg = { s:0, e:full.length, t:tt };
-    }
-    if(!seg) return;
-    var hit = highlights.filter(function(h){
-      return h.a === aid && h.b === idx && h.s < seg.e && h.e > seg.s;
-    })[0];
-    if(hit){
-      highlights = highlights.filter(function(h){ return h.id !== hit.id; });
-      hlSave();
-      renderList();
-      updateHlUI();
-      toast("밑줄을 지웠어요");
+    if(!pos){
+      toast("글자 위를 정확히 눌러 주세요");
       return;
     }
-    highlights.push({ id:hlNewId(), a:aid, b:idx, s:seg.s, e:seg.e, t:seg.t, at:Date.now() });
-    hlSave();
-    renderList();
-    updateHlUI();
-    toast("밑줄을 그었어요 · ‘밑줄 모음’에서 보기");
+    var seg = wordAt(block, pos.node, pos.offset);
+    if(!seg) return;
+    if(hlSeed && hlSeed.a !== aid){
+      clearHlSeed();
+      toast("시작점을 지웠어요 · 새로 시작할 부분을 눌러 주세요");
+      return;
+    }
+    if(hlSeed){
+      var segs = spanSegments(blocks, { i:hlSeed.b, s:hlSeed.s, e:hlSeed.e }, { i:idx, s:seg.s, e:seg.e });
+      clearHlSeed();
+      if(!segs.length){ toast("그을 곳을 찾지 못했어요"); return; }
+      segs.forEach(function(x){ x.a = aid; });
+      addSegments(segs);
+      return;
+    }
+    clearHlSeed();
+    hlSeed = { a:aid, b:idx, s:seg.s, e:seg.e, t:seg.t };
+    wrapRange(block, seg.s, seg.e, null, "hl-anchor");
+    toast("여기서부터예요 · 끝낼 부분을 눌러 주세요");
   });
 
   function hlDate(ts){
@@ -1779,12 +1840,12 @@
       });
     }
     countEl.textContent = items.length ? items.length + "개의 밑줄" : "";
-    if(hlTipEl) hlTipEl.hidden = true;
+    if(hlTipEl) hlTipEl.hidden = !hlMode;
     if(!items.length){
       listEl.innerHTML = '<div class="empty"><b>' +
         (q ? "찾는 밑줄이 없어요" : "아직 모아 둔 밑줄이 없어요") + '</b>' +
         (q ? '다른 단어로 찾아보실래요?' :
-          '인물을 읽다가 마음에 드는 문장을 선택해<br>🖍️ 밑줄을 그어 보세요.<br>‘밑줄 모드’를 켜면 탭 한 번으로도 그을 수 있어요.') +
+          '인물을 읽다가 마음에 드는 부분을 선택해<br>🖍️ 밑줄을 그어 보세요.<br>‘밑줄 모드’를 켜면 시작과 끝을 두 번 눌러 그을 수 있어요.') +
         '</div>';
       return;
     }
